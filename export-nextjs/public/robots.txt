@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://worldcalculator.org/sitemap-index.xml
+Sitemap: https://worldcalculator.org/sitemap.xml

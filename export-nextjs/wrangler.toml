@@ -1,0 +1,4 @@
+# Cloudflare Pages Static Export Configuration (₹0 Free Tier)
+name = "world-calculator"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "out"

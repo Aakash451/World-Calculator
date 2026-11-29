@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://ais-dev-l3oghzowys7qiovhtsvwjw-20605361064.asia-east1.run.app/sitemap-static.xml</loc>
+    <lastmod>2026-11-26</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://ais-dev-l3oghzowys7qiovhtsvwjw-20605361064.asia-east1.run.app/sitemap-categories.xml</loc>
+    <lastmod>2026-11-26</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://ais-dev-l3oghzowys7qiovhtsvwjw-20605361064.asia-east1.run.app/sitemap-tools-1.xml</loc>
+    <lastmod>2026-11-26</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://ais-dev-l3oghzowys7qiovhtsvwjw-20605361064.asia-east1.run.app/sitemap-tools-2.xml</loc>
+    <lastmod>2026-11-26</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://ais-dev-l3oghzowys7qiovhtsvwjw-20605361064.asia-east1.run.app/sitemap-tools-3.xml</loc>
+    <lastmod>2026-11-26</lastmod>
+  </sitemap>
+</sitemapindex>
