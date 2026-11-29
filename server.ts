@@ -9,6 +9,8 @@ import {
   CATEGORIES,
   applyAdminOverrides,
   getAllTools,
+  getCategoryBySlug,
+  getToolByPath,
   validateRegistry,
 } from './src/core/registry';
 import {
@@ -45,7 +47,7 @@ import {
 } from './src/core/serverSecurity';
 import { analyzeInventoryAndDiscovery, checkToolDuplicate } from './src/core/discovery/toolDiscovery';
 import { sendSmtpMail } from './src/core/smtpClient';
-import { generateMultiSitemaps, generateRobotsTxt } from './src/core/seo';
+import { DEFAULT_PRODUCTION_SITE_URL, STATIC_PUBLIC_PATHS, generateMultiSitemaps, generateRobotsTxt, stripHiPrefix } from './src/core/seo';
 import { runSeoAndInventoryGeneration } from './scripts/generate-seo-and-inventory';
 
 const ROOT = process.cwd();
@@ -85,10 +87,10 @@ interface StoredSiteExtension {
 }
 
 const DEFAULT_SITE_CONFIG: OwnerSiteConfig = {
-  siteName: 'Omni Tools Pro',
-  defaultTitleSuffix: ' | Omni Tools Pro',
+  siteName: 'WORLD CALCULATOR',
+  defaultTitleSuffix: ' | WORLD CALCULATOR',
   defaultSeoDescription:
-    'Video Downloader, HD Song Editor & Image Editing Studio plus 1,280+ precision calculators, unit converters, PDF, and developer tools at ₹0.',
+    'WORLD CALCULATOR offers 1,320+ free calculators, unit converters, video & audio studios, image tools, PDF utilities, and developer tools.',
   defaultCurrency: 'USD',
   defaultLanguage: 'en',
   maintenanceNotice: '',
@@ -146,11 +148,20 @@ function readReports(): ProblemReport[] {
 }
 
 function readSiteExtension(): StoredSiteExtension {
-  return readJsonFile<StoredSiteExtension>(SITE_CONFIG_FILE, {
+  const ext = readJsonFile<StoredSiteExtension>(SITE_CONFIG_FILE, {
     siteConfig: DEFAULT_SITE_CONFIG,
     categoryOverrides: {},
     translations: [],
   });
+  if (!ext.siteConfig?.siteName || ext.siteConfig.siteName.toLowerCase().includes('omni tools pro')) {
+    ext.siteConfig = {
+      ...DEFAULT_SITE_CONFIG,
+      ...ext.siteConfig,
+      siteName: DEFAULT_SITE_CONFIG.siteName,
+      defaultTitleSuffix: DEFAULT_SITE_CONFIG.defaultTitleSuffix,
+    };
+  }
+  return ext;
 }
 
 function appendAuditLog(entry: Omit<AuditLogEntry, 'id' | 'createdAt'>) {
@@ -182,7 +193,7 @@ async function trySendSmtpReport(report: ProblemReport): Promise<boolean> {
         timeoutMs: 6000,
       },
       {
-        subject: `[Omni Tools Pro ${report.type.toUpperCase()}] ${report.category}`,
+        subject: `[WORLD CALCULATOR ${report.type.toUpperCase()}] ${report.category}`,
         body: `Type: ${report.type}\nTool: ${report.toolName}\nURL: ${report.pageUrl}\nFrom: ${report.name} <${report.email}>\n\n${report.description}`,
       }
     );
@@ -220,10 +231,10 @@ async function startServer() {
     const envSetup = (process.env.ADMIN_SETUP_TOKEN ?? '').trim();
     if (envSetup && envSetup.length >= 12 && envSetup !== 'CHANGE_ME' && envSetup !== 'MY_ADMIN_SETUP_TOKEN') {
       activeSetupToken = envSetup;
-      console.log('[Omni Tools Pro] Owner console unclaimed: ADMIN_SETUP_TOKEN from server environment is required for initial setup.');
+      console.log('[WORLD CALCULATOR] Owner console unclaimed: ADMIN_SETUP_TOKEN from server environment is required for initial setup.');
     } else {
       activeSetupToken = createAdminSetupToken();
-      console.log(`[Omni Tools Pro] Owner console unclaimed. One-time server setup token (console only): ${activeSetupToken}`);
+      console.log(`[WORLD CALCULATOR] Owner console unclaimed. One-time server setup token (console only): ${activeSetupToken}`);
     }
   }
 
@@ -278,7 +289,7 @@ async function startServer() {
 
   // Preview & Cloud Run readiness health endpoint
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, service: 'omni-tools-pro', port: 3000 });
+    res.json({ ok: true, service: 'world-calculator', port: 3000 });
   });
 
   // Public override & site configuration endpoints (NEVER returns secrets)
@@ -332,7 +343,7 @@ async function startServer() {
         method: 'HEAD',
         redirect: 'manual',
         signal: controller.signal,
-        headers: { 'User-Agent': 'OmniToolsProMediaInspector/1.0' },
+        headers: { 'User-Agent': 'WorldCalculatorMediaInspector/1.0' },
       });
       const contentType = upstream.headers.get('content-type') || 'unknown';
       const contentLengthRaw = upstream.headers.get('content-length');
@@ -403,7 +414,7 @@ async function startServer() {
           method: 'GET',
           redirect: 'manual',
           signal: controller.signal,
-          headers: { 'User-Agent': 'OmniToolsProMediaProxy/1.0' },
+          headers: { 'User-Agent': 'WorldCalculatorMediaProxy/1.0' },
         });
         if (resp.status >= 300 && resp.status < 400) {
           const loc = resp.headers.get('location');
@@ -464,7 +475,7 @@ async function startServer() {
       }
 
       const urlObj = new URL(currentUrl);
-      const safeName = (urlObj.pathname.split('/').pop() || 'omni-media.mp4').replace(/[^a-zA-Z0-9._-]/g, '_');
+      const safeName = (urlObj.pathname.split('/').pop() || 'worldcalc-media.mp4').replace(/[^a-zA-Z0-9._-]/g, '_');
       res.setHeader('Content-Type', mimeOnly);
       if (Number.isFinite(contentLen) && contentLen > 0) {
         res.setHeader('Content-Length', String(contentLen));
@@ -561,7 +572,7 @@ async function startServer() {
       targetEmail: TARGET_CONTACT_EMAIL,
       note: emailDelivered
         ? `Delivered via configured SMTP relay to ${TARGET_CONTACT_EMAIL} and saved in owner inbox.`
-        : `Saved in Omni Tools Pro Owner Inbox. Automatic SMTP relay is not configured on this runtime—use the mailto button to send directly from your email client to ${TARGET_CONTACT_EMAIL}.`,
+        : `Saved in WORLD CALCULATOR Owner Inbox. Automatic SMTP relay is not configured on this runtime—use the mailto button to send directly from your email client to ${TARGET_CONTACT_EMAIL}.`,
     });
   });
 
@@ -767,7 +778,7 @@ async function startServer() {
   app.post('/api/admin/mfa/enroll', requireOwner, async (req, res) => {
     const stored = readAuth();
     const secret = generateTotpSecret();
-    const otpauthUri = buildTotpUri(secret, 'owner@omnitoolspro.app', 'Omni Tools Pro');
+    const otpauthUri = buildTotpUri(secret, 'owner@worldcalculator.app', 'WORLD CALCULATOR');
     stored.totpPendingSecret = secret;
     writeJsonFile(AUTH_FILE, stored);
     const qrDataUrl = await QRCode.toDataURL(otpauthUri, { width: 200, margin: 1 });
@@ -1004,7 +1015,7 @@ async function startServer() {
     const ext = readSiteExtension();
     ext.siteConfig = {
       ...ext.siteConfig,
-      ...(body.siteName !== undefined ? { siteName: sanitizeField(body.siteName, 80) || 'Omni Tools Pro' } : {}),
+      ...(body.siteName !== undefined ? { siteName: sanitizeField(body.siteName, 80) || 'WORLD CALCULATOR' } : {}),
       ...(body.defaultTitleSuffix !== undefined ? { defaultTitleSuffix: sanitizeField(body.defaultTitleSuffix, 60) } : {}),
       ...(body.defaultSeoDescription !== undefined ? { defaultSeoDescription: sanitizeField(body.defaultSeoDescription, 240) } : {}),
       ...(body.defaultCurrency !== undefined ? { defaultCurrency: sanitizeField(body.defaultCurrency, 10).toUpperCase() || 'USD' } : {}),
@@ -1197,17 +1208,23 @@ async function startServer() {
     res.json({ ok: true, ...result });
   });
 
-  // Dynamic Live-Domain Robots & Chunked Sitemaps (Google Search Console Ready, never hardcoded domain)
+  // Dynamic Live-Domain Robots & Chunked Sitemaps (Google Search Console Ready, never hardcoded stale domain)
   function resolveLiveDomain(req: express.Request): string {
     const explicit = (process.env.NEXT_PUBLIC_SITE_URL || process.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
     if (explicit) return explicit;
     const rawHost = String(req.get('x-forwarded-host') || req.get('host') || '').split(',')[0].trim();
+    if (rawHost && !rawHost.startsWith('localhost') && !rawHost.startsWith('127.0.0.1') && !rawHost.startsWith('0.0.0.0')) {
+      const forwardedProto = String(req.get('x-forwarded-proto') || '').split(',')[0].trim();
+      const rawProto = forwardedProto || (rawHost.endsWith('.run.app') ? 'https' : req.protocol || 'https');
+      return `${rawProto}://${rawHost}`;
+    }
+    const appUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
+    if (appUrl) return appUrl;
     if (rawHost) {
       const rawProto = String(req.get('x-forwarded-proto') || req.protocol || 'http').split(',')[0].trim();
       return `${rawProto}://${rawHost}`;
     }
-    const appUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
-    return appUrl || 'http://localhost:3000';
+    return DEFAULT_PRODUCTION_SITE_URL;
   }
 
   const SITEMAP_LASTMOD = new Date().toISOString().slice(0, 10);
@@ -1256,14 +1273,23 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.join(ROOT, 'dist');
+    const staticRouteSet = new Set(STATIC_PUBLIC_PATHS);
     app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+    app.get('*', (req, res) => {
+      const cleanPath = stripHiPrefix(req.path || '/');
+      const data = readOverrides();
+      const effective = applyAdminOverrides(getAllTools(), data.overrides, data.customTools);
+      const isKnownRoute =
+        staticRouteSet.has(cleanPath) ||
+        cleanPath === '/admin' ||
+        (cleanPath.startsWith('/category/') && Boolean(getCategoryBySlug(cleanPath.slice('/category/'.length)))) ||
+        Boolean(getToolByPath(cleanPath, effective));
+      res.status(isKnownRoute ? 200 : 404).sendFile(path.join(distDir, 'index.html'));
     });
   }
 
   app.listen(3000, '0.0.0.0', () => {
-    console.log('Omni Tools Pro server running on http://0.0.0.0:3000');
+    console.log('WORLD CALCULATOR server running on http://0.0.0.0:3000');
   });
 }
 

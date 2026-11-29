@@ -956,7 +956,7 @@ const StructuredQrStudio: React.FC = () => {
   const [fullName, setFullName] = useState('Aarav Sharma');
   const [phone, setPhone] = useState('+91-98111-00000');
   const [email, setEmail] = useState('aarav@example.org');
-  const [org, setOrg] = useState('Omni Tools Pro');
+  const [org, setOrg] = useState('WORLD CALCULATOR');
   const [evTitle, setEvTitle] = useState('Quarterly Planning Review');
   const [evStart, setEvStart] = useState('2026-12-01T10:00');
   const [evDuration, setEvDuration] = useState(60);

@@ -2,8 +2,8 @@ import { Locale } from '../types';
 
 export const enDictionary = {
   locale: 'en' as Locale,
-  siteName: 'Omni Tools Pro',
-  tagline: 'Video Downloader, HD/3D/6D/8D Audio & Song Studio, Photo & Image Editors, and 1,280+ precision calculators in one ₹0 browser suite.',
+  siteName: 'WORLD CALCULATOR',
+  tagline: '1,320+ free browser-local precision calculators, unit converters, authorized video downloaders, HD/3D/6D/8D audio editors, and image studios.',
   nav: {
     calculators: 'Calculators',
     categories: 'Categories',
@@ -17,9 +17,9 @@ export const enDictionary = {
     suggestTool: 'Suggest a Tool',
   },
   home: {
-    heroTitle: 'VIDEO DOWNLOADER, HD SONG EDITOR & IMAGE EDITING STUDIO',
-    heroSubtitle: 'Stream authorized full-length videos (360p–1080p), master audio in Web Audio 3D/6D/8D & 10-band EQ, edit photos locally, and run 1,280+ precision calculators.',
-    searchPlaceholder: 'Search 1,320+ video, song, image, and calculator tools...',
+    heroTitle: 'WORLD CALCULATOR — PRECISION CALCULATORS & MEDIA STUDIO',
+    heroSubtitle: 'Run 1,280+ precision calculators and unit converters alongside authorized video downloaders, Web Audio HD/3D/6D/8D song editors, and local image editors.',
+    searchPlaceholder: 'Search 1,320+ calculators, converters, video, audio & image tools...',
     basicTab: 'Basic',
     scientificTab: 'Scientific',
     popularTools: 'Popular Calculators',
@@ -62,9 +62,9 @@ export const enDictionary = {
     hindi: 'हिन्दी (Hindi)',
   },
   footer: {
-    copyright: 'Omni Tools Pro. Built for private browser-local media editing, authorized streaming, and precision calculations.',
+    copyright: 'WORLD CALCULATOR. Built for precision calculations, browser-local media editing, and open technical transparency.',
     privacy: 'Privacy Policy',
-    terms: 'Terms of Use',
+    terms: 'Terms and Conditions',
     disclaimer: 'Disclaimer',
     cookies: 'Cookie Policy',
     accessibility: 'Accessibility',

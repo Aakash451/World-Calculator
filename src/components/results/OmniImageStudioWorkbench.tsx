@@ -84,7 +84,7 @@ export const OmniImageStudioWorkbench: React.FC<{ preset?: string }> = ({
 
   // Watermark
   const [watermarkMode, setWatermarkMode] = useState<'text' | 'logo'>('text');
-  const [watermarkText, setWatermarkText] = useState<string>('OMNI TOOLS PRO');
+  const [watermarkText, setWatermarkText] = useState<string>('WORLD CALCULATOR');
   const [watermarkOpacity, setWatermarkOpacity] = useState<number>(0.45);
   const [watermarkSize, setWatermarkSize] = useState<number>(28);
   const [watermarkPosition, setWatermarkPosition] = useState<'bottom-right' | 'center' | 'top-left' | 'tiled'>('bottom-right');

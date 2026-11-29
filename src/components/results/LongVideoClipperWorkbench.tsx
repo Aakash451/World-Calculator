@@ -563,7 +563,7 @@ export const LongVideoClipperWorkbench: React.FC<{ preset?: string }> = ({ prese
     const url = URL.createObjectURL(zipBlob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${sanitizeFileSlug(meta?.name.replace(/\.[^.]+$/, '') || 'omnitools-clips')}-clips.zip`;
+    a.download = `${sanitizeFileSlug(meta?.name.replace(/\.[^.]+$/, '') || 'worldcalc-clips')}-clips.zip`;
     document.body.appendChild(a);
     a.click();
     a.remove();

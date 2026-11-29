@@ -421,7 +421,7 @@ function buildAudioAndImageSpecs(): StudioToolSpec[] {
       hiName: 'ट्रैक वॉल्यूम कंट्रोलर और पीक लिमिटर',
       subcategory: 'Audio Studio',
       shortDescription:
-        'Scale music or vocal loudness from 20% whisper attenuation up to 400% boost inside Omni Studio with automatic soft true-peak protection.',
+        'Scale music or vocal loudness from 20% whisper attenuation up to 400% boost inside World Calculator with automatic soft true-peak protection.',
       hiShort: 'सॉफ्ट पीक प्रोटेक्शन के साथ गाने या वॉयस ट्रैक की वॉल्यूम 20% से 400% तक नियंत्रित करें।',
       fullDescription:
         'Precision percentage gain stage paired with soft true-peak limiting so you can boost quiet phone recordings or attenuate loud stems safely without harsh digital clipping.',
@@ -454,7 +454,7 @@ function buildAudioAndImageSpecs(): StudioToolSpec[] {
       keywords: ['extract song from video', 'video to audio extractor', 'mp4 to wav'],
       related: ['omni-audio-converter', 'omni-hd-song-editor'],
       faqQ: 'Can I apply EQ or Bass Boost after extracting audio from a video?',
-      faqA: 'Yes—because it opens inside Omni Audio Studio, all 10-band EQ, Fade, Trim, and WAV download controls work on extracted audio too.',
+      faqA: 'Yes—because it opens inside the World Calculator Audio Studio, all 10-band EQ, Fade, Trim, and WAV download controls work on extracted audio too.',
     },
   ];
 
@@ -825,7 +825,7 @@ function makeVideoTool(profile: (typeof OMNI_VIDEO_PROFILES)[number]): ToolDefin
       },
     ],
     relatedTools: OMNI_VIDEO_PROFILES.filter((p) => p.id !== profile.id).slice(0, 3).map((p) => p.id),
-    seoTitle: `${profile.name} | Omni Tools Pro`.slice(0, 68),
+    seoTitle: `${profile.name} | World Calculator`.slice(0, 68),
     seoDescription: `${profile.shortDescription} Live download progress, 360p–1080p quality options & legally compliant browser preview.`.slice(0, 155),
     keywords: [profile.platformName.toLowerCase(), 'video downloader', 'full length video downloader', 'mp4 saver'],
     canonicalUrl,
@@ -939,7 +939,7 @@ function makeStudioTool(spec: StudioToolSpec): ToolDefinition {
     commonMistakes: ['Keep file sizes reasonable on mobile browsers for smooth real-time playback.'],
     faqs: [{ question: spec.faqQ, answer: spec.faqA }],
     relatedTools: spec.related,
-    seoTitle: `${spec.name} | Omni Tools Pro`.slice(0, 68),
+    seoTitle: `${spec.name} | World Calculator`.length <= 75 ? `${spec.name} | World Calculator` : spec.name.slice(0, 75),
     seoDescription: `${spec.shortDescription}`.slice(0, 155),
     keywords: spec.keywords,
     canonicalUrl,

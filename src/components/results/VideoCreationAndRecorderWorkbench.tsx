@@ -88,7 +88,7 @@ export const VideoCreationAndRecorderWorkbench: React.FC<{ preset?: string }> = 
       ? 'Thanks for Watching!'
       : preset === 'video-meme'
         ? 'WHEN THE CODE COMPILES ON FIRST TRY'
-        : 'OMNI TOOLS PRO'
+        : 'WORLD CALCULATOR'
   );
   const [sublineText, setSublineText] = useState(
     preset === 'outro-maker'

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { buildCanonicalUrl, buildHreflangLinks } from '../core/seo';
+import { buildCanonicalUrl, buildHreflangLinks, SITE_BRAND_NAME } from '../core/seo';
 
 interface SeoHeadOptions {
   title: string;
@@ -7,9 +7,10 @@ interface SeoHeadOptions {
   canonicalPath: string;
   jsonLd?: Record<string, unknown>;
   noIndex?: boolean;
+  ogType?: 'website' | 'article';
 }
 
-export function useSeoHead({ title, description, canonicalPath, jsonLd, noIndex }: SeoHeadOptions) {
+export function useSeoHead({ title, description, canonicalPath, jsonLd, noIndex, ogType = 'website' }: SeoHeadOptions) {
   useEffect(() => {
     document.title = title;
 
@@ -24,8 +25,11 @@ export function useSeoHead({ title, description, canonicalPath, jsonLd, noIndex 
     };
 
     setMeta('name', 'description', description);
+    setMeta('property', 'og:type', ogType);
+    setMeta('property', 'og:site_name', SITE_BRAND_NAME);
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', description);
+    setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', description);
     setMeta('name', 'robots', noIndex ? 'noindex, nofollow' : 'index, follow');
@@ -53,8 +57,10 @@ export function useSeoHead({ title, description, canonicalPath, jsonLd, noIndex 
       }
     }
 
-    // Update dynamic page JSON-LD
-    document.querySelectorAll('script[data-wc-jsonld="true"]').forEach((n) => n.remove());
+    // Update dynamic page JSON-LD (removing initial fallback when dynamic graph mounts)
+    document
+      .querySelectorAll('script[data-wc-jsonld="true"], script[data-wc-initial-jsonld="true"]')
+      .forEach((n) => n.remove());
     if (jsonLd) {
       const script = document.createElement('script');
       script.type = 'application/ld+json';
@@ -62,5 +68,5 @@ export function useSeoHead({ title, description, canonicalPath, jsonLd, noIndex 
       script.textContent = JSON.stringify(jsonLd);
       document.head.appendChild(script);
     }
-  }, [title, description, canonicalPath, jsonLd, noIndex]);
+  }, [title, description, canonicalPath, jsonLd, noIndex, ogType]);
 }

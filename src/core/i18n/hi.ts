@@ -3,8 +3,8 @@ import { PHASE2_HI_ENTRIES } from '../phase2/index';
 
 export const hiDictionary: Partial<TranslationDictionary> = {
   locale: 'hi',
-  siteName: 'ओमनी टूल्स प्रो',
-  tagline: 'वीडियो डाउनलोडर, HD/3D/6D/8D ऑडियो व सॉन्ग स्टूडियो, इमेज एडिटर्स और 1,280+ सटीक कैलकुलेटर ₹0 ब्राउज़र सूट में।',
+  siteName: 'WORLD CALCULATOR',
+  tagline: '1,320+ सटीक कैलकुलेटर, यूनिट कन्वर्टर, अधिकृत वीडियो डाउनलोडर, HD/3D/6D/8D ऑडियो स्टूडियो और इमेज एडिटर एक ब्राउज़र सूट में।',
   nav: {
     calculators: 'कैलकुलेटर',
     categories: 'श्रेणियाँ',
@@ -18,9 +18,9 @@ export const hiDictionary: Partial<TranslationDictionary> = {
     suggestTool: 'टूल सुझाएँ',
   },
   home: {
-    heroTitle: 'वीडियो डाउनलोडर, HD सॉन्ग एडिटर और इमेज एडिटिंग स्टूडियो',
-    heroSubtitle: 'अधिकृत फुल-लेंथ वीडियो (360p–1080p) डाउनलोड करें, 10-बैंड EQ व 3D/6D/8D ऑडियो मास्टर करें, फ़ोटो एडिट करें और 1,280+ सटीक कैलकुलेटर चलाएँ।',
-    searchPlaceholder: '1,320+ वीडियो, ऑडियो, इमेज और कैलकुलेटर टूल खोजें...',
+    heroTitle: 'WORLD CALCULATOR — सटीक कैलकुलेटर और मीडिया स्टूडियो',
+    heroSubtitle: '1,280+ सटीक कैलकुलेटर और यूनिट कन्वर्टर के साथ अधिकृत वीडियो डाउनलोडर, 10-बैंड EQ व 3D/6D/8D ऑडियो स्टूडियो और लोकल इमेज एडिटर चलाएँ।',
+    searchPlaceholder: '1,320+ कैलकुलेटर, कन्वर्टर, वीडियो, ऑडियो और इमेज टूल खोजें...',
     basicTab: 'साधारण',
     scientificTab: 'वैज्ञानिक',
     popularTools: 'लोकप्रिय कैलकुलेटर',
@@ -63,9 +63,9 @@ export const hiDictionary: Partial<TranslationDictionary> = {
     hindi: 'हिन्दी (Hindi)',
   },
   footer: {
-    copyright: 'ओमनी टूल्स प्रो। तेज़ ब्राउज़र-लोकल मीडिया एडिटिंग और सटीक गणना के लिए निर्मित।',
+    copyright: 'WORLD CALCULATOR। सटीक गणना, ब्राउज़र-लोकल मीडिया संपादन और खुली पारदर्शिता के लिए निर्मित।',
     privacy: 'गोपनीयता नीति',
-    terms: 'उपयोग की शर्तें',
+    terms: 'नियम एवं शर्तें (Terms & Conditions)',
     disclaimer: 'अस्वीकरण',
     cookies: 'कुकी नीति',
     accessibility: 'सुगम्यता (Accessibility)',

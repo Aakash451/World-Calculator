@@ -1,4 +1,4 @@
-// Multi-format browser audio encoders for Omni Tools Pro Audio Studio
+// Multi-format browser audio encoders for World Calculator Audio Studio
 // Zero external APIs or paid services:
 // - WAV: 16-bit PCM RIFF
 // - MP3: Pure JS MPEG-1 Layer III via @breezystack/lamejs (LGPL-3.0)

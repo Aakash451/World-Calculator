@@ -1,11 +1,11 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { ArrowRight, Bookmark, Clock, Film, Image as ImageIcon, Music, Sparkles } from 'lucide-react';
 import { CATEGORIES } from '../core/registry';
 import { Locale, ToolDefinition } from '../core/types';
 import { TranslationDictionary } from '../core/i18n/en';
 import { getToolLocalizedMeta } from '../core/i18n';
 import { HomeCalculatorWidget } from '../components/HomeCalculatorWidget';
-import { buildLocalizedPath } from '../core/seo';
+import { buildLocalizedPath, buildPageJsonLd } from '../core/seo';
 import { useSeoHead } from '../hooks/useSeoHead';
 import { useToolPreferences } from '../hooks/useToolPreferences';
 
@@ -45,16 +45,35 @@ export const HomePage: React.FC<HomePageProps> = ({ tools, locale, dict, navigat
     .filter((t): t is ToolDefinition => Boolean(t))
     .slice(0, 8);
 
+  const seoTitle =
+    locale === 'hi'
+      ? `${dict.siteName} — ऑनलाइन कैलकुलेटर, कन्वर्टर, वीडियो, ऑडियो व इमेज टूल`
+      : `${dict.siteName} — Online Calculators, Converters, Video, Audio & Image Tools`;
+  const seoDesc =
+    locale === 'hi'
+      ? dict.home.heroSubtitle
+      : `${publishedTools.length.toLocaleString('en-US')}+ free browser-local precision calculators, unit converters, authorized video downloaders, Web Audio HD/3D/6D/8D song editors, and image editors.`;
+  const canonicalPath = buildLocalizedPath('/', locale);
+
+  const jsonLd = useMemo(
+    () =>
+      buildPageJsonLd({
+        title: seoTitle,
+        description: seoDesc,
+        canonicalPath,
+        locale,
+        pageType: 'WebPage',
+        includeSoftwareApp: true,
+        breadcrumbs: [{ name: locale === 'hi' ? 'होम' : 'Home', path: canonicalPath }],
+      }),
+    [seoTitle, seoDesc, canonicalPath, locale]
+  );
+
   useSeoHead({
-    title:
-      locale === 'hi'
-        ? `${dict.siteName} — वीडियो डाउनलोडर, HD सॉन्ग एडिटर और इमेज एडिटिंग स्टूडियो`
-        : `${dict.siteName} — Video Downloader, HD Song Editor & Image Editing Studio`,
-    description:
-      locale === 'hi'
-        ? dict.home.heroSubtitle
-        : `${publishedTools.length.toLocaleString('en-US')}+ video downloaders, Web Audio HD/3D/6D/8D song editors, photo editors, and precision calculators at ₹0.`,
-    canonicalPath: buildLocalizedPath('/', locale),
+    title: seoTitle,
+    description: seoDesc,
+    canonicalPath,
+    jsonLd,
   });
 
   const handleLink = (e: React.MouseEvent, path: string) => {

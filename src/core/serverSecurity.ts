@@ -151,7 +151,7 @@ export function generateTotpSecret(byteLength = 20): string {
   return base32Encode(crypto.randomBytes(byteLength));
 }
 
-export function buildTotpUri(secret: string, accountLabel = 'owner@omnitoolspro.app', issuer = 'Omni Tools Pro'): string {
+export function buildTotpUri(secret: string, accountLabel = 'owner@worldcalculator.app', issuer = 'WORLD CALCULATOR'): string {
   const label = encodeURIComponent(`${issuer}:${accountLabel}`);
   return `otpauth://totp/${label}?secret=${encodeURIComponent(secret)}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=30`;
 }

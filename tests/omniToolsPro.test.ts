@@ -7,7 +7,7 @@ import { PHASE2_HI_ENTRIES } from '../src/core/phase2';
 import { checkToolDuplicate } from '../src/core/discovery/toolDiscovery';
 import { generateMultiSitemaps, generateRobotsTxt, STATIC_PUBLIC_PATHS } from '../src/core/seo';
 
-describe('Omni Tools Pro Upgrade: 40 Media Studios, Live-Domain Sitemaps & Blank Basic Calculator', () => {
+describe('WORLD CALCULATOR Media Studios, Live-Domain Sitemaps & Blank Basic Calculator', () => {
   it('registers all 40 unique studio tools across /video-tools, /audio-tools, and /image-tools with Hindi coverage', () => {
     const studio = buildOmniStudioTools();
     expect(studio.tools.length).toBe(40);
@@ -56,7 +56,7 @@ describe('Omni Tools Pro Upgrade: 40 Media Studios, Live-Domain Sitemaps & Blank
     expect(bundle.sitemapAllXml).toContain(`${liveOrigin}/audio-tools/120d-audio-editor`);
     expect(bundle.sitemapAllXml).toContain(`${liveOrigin}/image-tools/background-remover`);
     expect(bundle.sitemapAllXml).toContain('hreflang="hi"');
-    expect(bundle.sitemapAllXml).not.toContain('worldcalculator.org');
+    expect(bundle.sitemapAllXml).not.toContain('omnitoolspro.app');
 
     const totalUrlCount = bundle.toolSitemaps.reduce((s, c) => s + c.urlCount, 0);
     expect(totalUrlCount).toBe(1321);

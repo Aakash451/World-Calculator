@@ -121,7 +121,7 @@ test('sendSmtpMail completes multi-line EHLO + STARTTLS upgrade on port 587 beha
     );
     assert.equal(ok, true);
     assert.ok(transcript.includes('plain:STARTTLS'));
-    assert.ok(transcript.includes('tls:EHLO omnitoolspro.local'));
+    assert.ok(transcript.includes('tls:EHLO worldcalculator.local'));
     assert.ok(transcript.includes('tls:AUTH LOGIN'));
     assert.ok(receivedBody.includes('..dot line'));
   } finally {

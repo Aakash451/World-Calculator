@@ -30,7 +30,27 @@ function main() {
     }
   }
 
-  const allErrors = [...report.errors, ...exampleErrors];
+  const seoTitleSet = new Set<string>();
+  const seoDescSet = new Set<string>();
+  const canonicalSet = new Set<string>();
+  const seoErrors: string[] = [];
+
+  for (const tool of tools) {
+    if (!tool.seoTitle?.trim()) seoErrors.push(`[${tool.id}] Empty seoTitle`);
+    if (!tool.seoDescription?.trim()) seoErrors.push(`[${tool.id}] Empty seoDescription`);
+    if (!tool.canonicalUrl?.trim()) seoErrors.push(`[${tool.id}] Empty canonicalUrl`);
+    if (seoTitleSet.has(tool.seoTitle)) seoErrors.push(`[${tool.id}] Duplicate seoTitle: "${tool.seoTitle}"`);
+    seoTitleSet.add(tool.seoTitle);
+    if (seoDescSet.has(tool.seoDescription)) seoErrors.push(`[${tool.id}] Duplicate seoDescription: "${tool.seoDescription}"`);
+    seoDescSet.add(tool.seoDescription);
+    if (canonicalSet.has(tool.canonicalUrl)) seoErrors.push(`[${tool.id}] Duplicate canonicalUrl: "${tool.canonicalUrl}"`);
+    canonicalSet.add(tool.canonicalUrl);
+    if (/omni ?tools ?pro/i.test(`${tool.name} ${tool.seoTitle} ${tool.seoDescription}`)) {
+      seoErrors.push(`[${tool.id}] Legacy Omni Tools Pro brand found in SEO metadata`);
+    }
+  }
+
+  const allErrors = [...report.errors, ...seoErrors, ...exampleErrors];
 
   if (report.warnings.length > 0) {
     console.log(`\nWarnings (${report.warnings.length}):`);

@@ -29,7 +29,7 @@ export const ImageAdvancedStudioWidget: React.FC<{ preset?: string }> = ({ prese
   const [collageLayout, setCollageLayout] = useState<'2x2' | '1x2' | '2x1'>('2x2');
   const [collageGap, setCollageGap] = useState(16);
   const [sliderPct, setSliderPct] = useState(50);
-  const [shotCaption, setShotCaption] = useState('Omni Tools Pro Local Preview');
+  const [shotCaption, setShotCaption] = useState('WORLD CALCULATOR Local Preview');
   const [shotBg, setShotBg] = useState('#1e3a8a');
   const [outUrl, setOutUrl] = useState('');
   const [sheetUrl, setSheetUrl] = useState('');
@@ -403,12 +403,12 @@ export const ImageAdvancedStudioWidget: React.FC<{ preset?: string }> = ({ prese
         <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 space-y-2">
           <img src={outUrl} alt="Rendered studio result" className="max-h-60 rounded border border-slate-200 dark:border-slate-800" />
           <div className="flex flex-wrap gap-2">
-            <a href={outUrl} download={`omnitools-${preset}.png`} className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+            <a href={outUrl} download={`worldcalc-${preset}.png`} className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
               <Download className="w-3.5 h-3.5" />
               <span>Download Primary PNG</span>
             </a>
             {sheetUrl && (
-              <a href={sheetUrl} download="omnitools-passport-4x6-sheet.png" className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+              <a href={sheetUrl} download="worldcalc-passport-4x6-sheet.png" className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
                 <Download className="w-3.5 h-3.5" />
                 <span>Download 4×6 Printable Sheet (6 Photos)</span>
               </a>

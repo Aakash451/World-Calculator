@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getAllTools } from '../src/core/registry';
-import { generateMultiSitemaps, generateRobotsTxt } from '../src/core/seo';
+import { DEFAULT_PRODUCTION_SITE_URL, generateMultiSitemaps, generateRobotsTxt } from '../src/core/seo';
 import { analyzeInventoryAndDiscovery, NON_CALCULATOR_DISCOVERY_BACKLOG } from '../src/core/discovery/toolDiscovery';
 
 function csvEscape(val: string): string {
@@ -22,7 +22,7 @@ export function runSeoAndInventoryGeneration(root = process.cwd()) {
     process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.VITE_SITE_URL ||
     process.env.APP_URL ||
-    'http://localhost:3000';
+    DEFAULT_PRODUCTION_SITE_URL;
 
   // Clean up any stale sitemap-tools-*.xml before regenerating
   for (const file of fs.readdirSync(publicDir)) {
@@ -32,7 +32,8 @@ export function runSeoAndInventoryGeneration(root = process.cwd()) {
   }
 
   // 1. Multi-sitemap + robots.txt
-  const bundle = generateMultiSitemaps(domain, '2026-11-26', 500);
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const bundle = generateMultiSitemaps(domain, todayIso, 500);
   fs.writeFileSync(path.join(publicDir, 'robots.txt'), generateRobotsTxt(domain), 'utf8');
   fs.writeFileSync(path.join(publicDir, 'sitemap-index.xml'), bundle.sitemapIndexXml, 'utf8');
   fs.writeFileSync(path.join(publicDir, 'sitemap-static.xml'), bundle.sitemapStaticXml, 'utf8');

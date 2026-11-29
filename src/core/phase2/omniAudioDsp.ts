@@ -1,4 +1,4 @@
-// Pure deterministic DSP helpers for Omni Tools Pro Audio & Song Editing Studio
+// Pure deterministic DSP helpers for World Calculator Audio & Song Editing Studio
 // Shared by unit tests (node:test) and Web Audio API browser workbenches.
 
 export const EQ_BAND_FREQUENCIES = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000] as const;

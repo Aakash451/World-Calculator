@@ -11,8 +11,10 @@ import {
 } from '../types';
 
 export function clampSeoTitle(raw: string): string {
-  const full = `${raw} | Omni Tools Pro`;
+  const full = `${raw} | World Calculator`;
   if (full.length <= 75) return full;
+  const compact = `${raw} - World Calculator`;
+  if (compact.length <= 75) return compact;
   if (raw.length <= 75) return raw;
   return `${raw.slice(0, 72).trim()}...`;
 }

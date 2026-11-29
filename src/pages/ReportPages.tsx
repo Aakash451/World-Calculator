@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Mail, Send, AlertTriangle, Lightbulb, Headphones } from 'lucide-react';
 import { Locale } from '../core/types';
 import { TranslationDictionary } from '../core/i18n/en';
-import { buildLocalizedPath } from '../core/seo';
+import { buildLocalizedPath, buildPageJsonLd } from '../core/seo';
 import { useSeoHead } from '../hooks/useSeoHead';
 
 const TARGET_EMAIL = 'aakashsuryavanshi860@gmail.com';
@@ -127,7 +127,7 @@ const ReportSubmissionForm: React.FC<ReportFormProps> = ({
   };
 
   const mailtoHref = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(
-    `[Omni Tools Pro ${type.toUpperCase()}] ${category}${toolName ? ` - ${toolName}` : ''}`
+    `[WORLD CALCULATOR ${type.toUpperCase()}] ${category}${toolName ? ` - ${toolName}` : ''}`
   )}&body=${encodeURIComponent(
     `Tool: ${toolName || 'N/A'}\nURL: ${pageUrl || '/'}\nFrom: ${name || 'Visitor'} (${email || 'no email provided'})\n\n${description}`
   )}`;
@@ -327,12 +327,17 @@ const ReportSubmissionForm: React.FC<ReportFormProps> = ({
 
 export const ContactPage: React.FC<ReportPageProps> = ({ locale, dict }) => {
   const isHi = locale === 'hi';
+  const title = isHi ? `संपर्क करें | ${dict.siteName}` : `Contact ${dict.siteName} — Feedback & Support`;
+  const description = isHi
+    ? `प्रश्नों, सूत्र समीक्षा या सुझावों के लिए WORLD CALCULATOR सहायता (${TARGET_EMAIL}) से संपर्क करें।`
+    : `Contact WORLD CALCULATOR support (${TARGET_EMAIL}) for questions, formula reviews, or general inquiries.`;
+  const canonicalPath = buildLocalizedPath('/contact', locale);
+
   useSeoHead({
-    title: isHi ? `संपर्क करें | ${dict.siteName}` : `Contact ${dict.siteName} — Feedback & Support`,
-    description: isHi
-      ? `प्रश्नों, सूत्र समीक्षा या सुझावों के लिए ओमनी टूल्स प्रो सहायता (${TARGET_EMAIL}) से संपर्क करें।`
-      : `Contact Omni Tools Pro support (${TARGET_EMAIL}) for questions, formula reviews, or partnerships.`,
-    canonicalPath: buildLocalizedPath('/contact', locale),
+    title,
+    description,
+    canonicalPath,
+    jsonLd: buildPageJsonLd({ title, description, canonicalPath, locale, pageType: 'ContactPage' }),
   });
 
   return (
@@ -361,12 +366,17 @@ export const ReportProblemPage: React.FC<ReportPageProps> = ({ locale, dict }) =
   const prefillTool = params.get('tool') || '';
   const prefillUrl = params.get('url') || '';
 
+  const rpTitle = isHi ? `समस्या की रिपोर्ट करें | ${dict.siteName}` : `Report a Problem | ${dict.siteName}`;
+  const rpDesc = isHi
+    ? 'WORLD CALCULATOR पर गणना त्रुटियों, राउंडिंग अंतर, लेआउट समस्या या टूटे लिंक की रिपोर्ट करें।'
+    : 'Report calculation bugs, rounding discrepancies, layout defects, or broken links on WORLD CALCULATOR.';
+  const rpPath = buildLocalizedPath('/report-problem', locale);
+
   useSeoHead({
-    title: isHi ? `समस्या की रिपोर्ट करें | ${dict.siteName}` : `Report a Problem | ${dict.siteName}`,
-    description: isHi
-      ? 'ओमनी टूल्स प्रो पर गणना त्रुटियों, राउंडिंग अंतर, लेआउट समस्या या टूटे लिंक की रिपोर्ट करें।'
-      : 'Report calculation bugs, rounding discrepancies, layout defects, or broken links on Omni Tools Pro.',
-    canonicalPath: buildLocalizedPath('/report-problem', locale),
+    title: rpTitle,
+    description: rpDesc,
+    canonicalPath: rpPath,
+    jsonLd: buildPageJsonLd({ title: rpTitle, description: rpDesc, canonicalPath: rpPath, locale, pageType: 'WebPage' }),
   });
 
   return (
@@ -394,8 +404,8 @@ export const ReportProblemPage: React.FC<ReportPageProps> = ({ locale, dict }) =
         heading={isHi ? 'समस्या की रिपोर्ट करें (Report a Problem)' : 'Report a Problem'}
         subtitle={
           isHi
-            ? `रिपोर्ट सीधे ओमनी टूल्स प्रो रखरखाव टीम (${TARGET_EMAIL}) की समीक्षा के लिए दर्ज की जाती हैं।`
-            : `Reports are logged directly for review by the Omni Tools Pro maintainer (${TARGET_EMAIL}).`
+            ? `रिपोर्ट सीधे WORLD CALCULATOR रखरखाव टीम (${TARGET_EMAIL}) की समीक्षा के लिए दर्ज की जाती हैं।`
+            : `Reports are logged directly for review by the WORLD CALCULATOR maintainer (${TARGET_EMAIL}).`
         }
         submitLabel={isHi ? 'रिपोर्ट सबमिट करें' : 'Submit Problem Report'}
         prefillTool={prefillTool}
@@ -407,12 +417,17 @@ export const ReportProblemPage: React.FC<ReportPageProps> = ({ locale, dict }) =
 
 export const SuggestToolPage: React.FC<ReportPageProps> = ({ locale, dict }) => {
   const isHi = locale === 'hi';
+  const sgTitle = isHi ? `नया टूल सुझाएँ | ${dict.siteName}` : `Suggest a Calculator or Utility | ${dict.siteName}`;
+  const sgDesc = isHi
+    ? 'WORLD CALCULATOR के लिए एक नया वित्तीय, वैज्ञानिक, इंजीनियरिंग, स्वास्थ्य या डेवलपर कैलकुलेटर सुझाएँ।'
+    : 'Request a new financial, scientific, engineering, health, or developer calculator for WORLD CALCULATOR.';
+  const sgPath = buildLocalizedPath('/suggest-tool', locale);
+
   useSeoHead({
-    title: isHi ? `नया टूल सुझाएँ | ${dict.siteName}` : `Suggest a Calculator or Utility | ${dict.siteName}`,
-    description: isHi
-      ? 'ओमनी टूल्स प्रो के लिए एक नया वित्तीय, वैज्ञानिक, इंजीनियरिंग, स्वास्थ्य या डेवलपर कैलकुलेटर सुझाएँ।'
-      : 'Request a new financial, scientific, engineering, health, or developer calculator for Omni Tools Pro.',
-    canonicalPath: buildLocalizedPath('/suggest-tool', locale),
+    title: sgTitle,
+    description: sgDesc,
+    canonicalPath: sgPath,
+    jsonLd: buildPageJsonLd({ title: sgTitle, description: sgDesc, canonicalPath: sgPath, locale, pageType: 'WebPage' }),
   });
 
   return (
@@ -455,12 +470,17 @@ export const SuggestToolPage: React.FC<ReportPageProps> = ({ locale, dict }) => 
 
 export const CustomerCarePage: React.FC<ReportPageProps> = ({ locale, dict, navigate }) => {
   const isHi = locale === 'hi';
+  const ccTitle = isHi ? `ग्राहक सहायता केंद्र | ${dict.siteName}` : `Customer Care & Support Desk | ${dict.siteName}`;
+  const ccDesc = isHi
+    ? `WORLD CALCULATOR सहायता माध्यम, समस्या निवारण और ${TARGET_EMAIL} पर सीधी मदद।`
+    : `WORLD CALCULATOR support channels, troubleshooting steps, and direct assistance via ${TARGET_EMAIL}.`;
+  const ccPath = buildLocalizedPath('/customer-care', locale);
+
   useSeoHead({
-    title: isHi ? `ग्राहक सहायता केंद्र | ${dict.siteName}` : `Customer Care & Support Desk | ${dict.siteName}`,
-    description: isHi
-      ? `ओमनी टूल्स प्रो सहायता माध्यम, समस्या निवारण और ${TARGET_EMAIL} पर सीधी मदद।`
-      : `Omni Tools Pro support channels, troubleshooting steps, and direct assistance via ${TARGET_EMAIL}.`,
-    canonicalPath: buildLocalizedPath('/customer-care', locale),
+    title: ccTitle,
+    description: ccDesc,
+    canonicalPath: ccPath,
+    jsonLd: buildPageJsonLd({ title: ccTitle, description: ccDesc, canonicalPath: ccPath, locale, pageType: 'WebPage' }),
   });
 
   const handleNav = (e: React.MouseEvent, path: string) => {

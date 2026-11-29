@@ -68,8 +68,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   navigate,
 }) => {
   useSeoHead({
-    title: 'Owner Console | Omni Tools Pro',
-    description: 'Owner-only Omni Tools Pro tool management, MFA security, localization overrides, backups, and report inbox.',
+    title: 'Owner Console | WORLD CALCULATOR',
+    description: 'Owner-only WORLD CALCULATOR tool management, MFA security, localization overrides, backups, and report inbox.',
     canonicalPath: '/admin',
     noIndex: true,
   });
@@ -131,8 +131,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
   // Category & Site Config & Translation Overrides
   const [siteConfig, setSiteConfig] = useState<OwnerSiteConfig>({
-    siteName: 'Omni Tools Pro',
-    defaultTitleSuffix: ' | Omni Tools Pro',
+    siteName: 'WORLD CALCULATOR',
+    defaultTitleSuffix: ' | WORLD CALCULATOR',
     defaultSeoDescription: '',
     defaultCurrency: 'USD',
     defaultLanguage: 'en',
@@ -845,7 +845,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-300 dark:border-slate-700 pb-4">
             <div>
               <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                Omni Tools Pro Owner Console
+                WORLD CALCULATOR Owner Console
               </h1>
               <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                 Manage {allTools.length.toLocaleString('en-US')} tools, duplicate safeguards, 105-language overrides, TOTP MFA, backups &amp; reports.

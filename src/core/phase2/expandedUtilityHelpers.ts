@@ -724,9 +724,9 @@ export function buildIcsEventPayload(input: {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Omni Tools Pro//Event QR//EN',
+    'PRODID:-//WORLD CALCULATOR//Event QR//EN',
     'BEGIN:VEVENT',
-    `UID:otp-${startDt.getTime()}@omnitoolspro.local`,
+    `UID:wc-${startDt.getTime()}@worldcalculator.local`,
     `DTSTAMP:${fmtIcs(new Date())}`,
     `DTSTART:${fmtIcs(startDt)}`,
     `DTEND:${fmtIcs(endDt)}`,

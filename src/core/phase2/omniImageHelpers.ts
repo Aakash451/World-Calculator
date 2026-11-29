@@ -1,4 +1,4 @@
-// Pure deterministic pixel & geometry helpers for Omni Tools Pro Image Editing Studio
+// Pure deterministic pixel & geometry helpers for World Calculator Image Editing Studio
 // Decoupled from DOM Canvas so all math/pixel kernels can be unit-tested in Node (node:test).
 
 export interface RgbaColor {

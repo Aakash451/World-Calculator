@@ -136,7 +136,7 @@ export const VideoEffectsAndConverterWorkbench: React.FC<{ preset?: string }> = 
   const [blurPx, setBlurPx] = useState<number>(preset === 'blur-pixelate' ? 4 : 0);
   const [pixelSize, setPixelSize] = useState<number>(preset === 'blur-pixelate' ? 10 : 0);
   const [overlayText, setOverlayText] = useState<string>(
-    preset === 'watermark' ? '© Omni Tools Pro' : preset === 'text-overlay' ? 'Key Highlight' : ''
+    preset === 'watermark' ? '© WORLD CALCULATOR' : preset === 'text-overlay' ? 'Key Highlight' : ''
   );
   const [overlayPos, setOverlayPos] = useState<'top-left' | 'bottom-right' | 'bottom-center' | 'center'>(
     preset === 'watermark' ? 'bottom-right' : 'bottom-center'

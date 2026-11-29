@@ -1,4 +1,4 @@
-// Pure, side-effect-free TypeScript helpers for Omni Tools Pro Video Tools:
+// Pure, side-effect-free TypeScript helpers for WORLD CALCULATOR Video Tools:
 // Uncompressed PKZIP multi-clip packer, clip segmentation, chapter parsing,
 // Web Audio RMS energy peak & silence detection, SRT/VTT burn-in cue matcher,
 // pure RIFF MJPEG+PCM AVI binary muxer, transcript/timestamp formatters,
@@ -890,7 +890,7 @@ export function evaluatePlatformToolUrl(
       allowedDirectDownload: false,
       platformName: matchedKnown.platformName,
       statusLabel: `${matchedKnown.platformName} Webpage Link (No DRM/Login Bypass)`,
-      explanation: `${matchedKnown.platformName} watch pages are protected by platform Terms of Service and authenticated media streams. Omni Tools Pro never scrapes protected pages or bypasses DRM/logins.`,
+      explanation: `${matchedKnown.platformName} watch pages are protected by platform Terms of Service and authenticated media streams. WORLD CALCULATOR never scrapes protected pages or bypasses DRM/logins.`,
       officialGuide: matchedKnown.officialExportGuide,
       cleanUrl: parsed.toString(),
     };

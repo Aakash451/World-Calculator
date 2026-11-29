@@ -205,7 +205,7 @@ export async function sendSmtpMail(config: SmtpConfig, message: SmtpMessage): Pr
       throw new Error(`Unexpected SMTP greeting ${greeting.code}`);
     }
 
-    const ehlo = await session.command('EHLO omnitoolspro.local', [250]);
+    const ehlo = await session.command('EHLO worldcalculator.local', [250]);
 
     if (!useImplicitTls) {
       const supportsStartTls = ehlo.lines.some((l) => /STARTTLS/i.test(l));
@@ -215,7 +215,7 @@ export async function sendSmtpMail(config: SmtpConfig, message: SmtpMessage): Pr
       if (supportsStartTls) {
         await session.command('STARTTLS', [220]);
         await session.upgradeToTls(host, rejectUnauthorized);
-        await session.command('EHLO omnitoolspro.local', [250]);
+        await session.command('EHLO worldcalculator.local', [250]);
       }
     }
 
@@ -231,7 +231,7 @@ export async function sendSmtpMail(config: SmtpConfig, message: SmtpMessage): Pr
     const subject = sanitizeHeaderValue(message.subject);
     const body = dotStuffSmtpBody(message.body);
     const payload =
-      `From: Omni Tools Pro <${cleanFrom}>\r\n` +
+      `From: WORLD CALCULATOR <${cleanFrom}>\r\n` +
       `To: <${to}>\r\n` +
       `Subject: ${subject}\r\n` +
       `Content-Type: text/plain; charset=UTF-8\r\n` +

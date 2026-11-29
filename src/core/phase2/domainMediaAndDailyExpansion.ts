@@ -365,7 +365,7 @@ export function buildMediaAndDailyExpansionTools(): {
         limitations: ['Blocked when origin disallows cross-origin browser fetch (direct tab save fallback provided).'],
         accuracyNotes: ['Deterministic host & private-CIDR rejection rules mirrored on Express backend.'],
         commonMistakes: ['Pasting private localhost/intranet URLs or logged-in social stream links.'],
-        faqs: [{ question: 'Can this bypass YouTube, TikTok, or Instagram locks?', answer: 'No. Omni Tools Pro never bypasses DRM, logins, or platform Terms of Service and shows official creator download steps instead.' }],
+        faqs: [{ question: 'Can this bypass YouTube, TikTok, or Instagram locks?', answer: 'No. World Calculator never bypasses DRM, logins, or platform Terms of Service and shows official creator download steps instead.' }],
         relatedTools: cfg.relatedTools,
         keywords: cfg.keywords,
       },

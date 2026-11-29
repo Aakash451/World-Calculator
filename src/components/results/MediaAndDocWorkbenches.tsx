@@ -438,7 +438,7 @@ export const AudioStudioWidget: React.FC<{ preset?: string }> = ({ preset = 'tri
           {transcript.trim() && (
             <a
               href={`data:text/plain;charset=utf-8,${encodeURIComponent(transcript)}`}
-              download="omnitools-transcript.txt"
+              download="worldcalc-transcript.txt"
               className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white font-semibold inline-flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5" />
@@ -590,7 +590,7 @@ export const AudioStudioWidget: React.FC<{ preset?: string }> = ({ preset = 'tri
       {outUrl && (
         <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 space-y-2">
           <audio controls src={outUrl} className="w-full" />
-          <a href={outUrl} download={`omnitools-audio-${preset}.wav`} className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+          <a href={outUrl} download={`worldcalc-audio-${preset}.wav`} className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
             <Download className="w-3.5 h-3.5" />
             <span>Download Processed .WAV</span>
           </a>
@@ -1012,7 +1012,7 @@ export const VideoStudioWidget: React.FC<{ preset?: string }> = ({ preset = 'sna
       {wavUrl && (
         <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 space-y-2">
           <audio controls src={wavUrl} className="w-full" />
-          <a href={wavUrl} download="omnitools-video-audio.wav" className="min-h-[36px] px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+          <a href={wavUrl} download="worldcalc-video-audio.wav" className="min-h-[36px] px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
             <Download className="w-3.5 h-3.5" />
             <span>Download Extracted Audio .WAV</span>
           </a>
@@ -1022,7 +1022,7 @@ export const VideoStudioWidget: React.FC<{ preset?: string }> = ({ preset = 'sna
       {gifUrl && (
         <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 space-y-2">
           <img src={gifUrl} alt="Animated GIF preview" className="max-h-60 rounded border border-slate-200 dark:border-slate-800" />
-          <a href={gifUrl} download="omnitools-clip.gif" className="min-h-[36px] px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+          <a href={gifUrl} download="worldcalc-clip.gif" className="min-h-[36px] px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
             <Download className="w-3.5 h-3.5" />
             <span>Download Animated .GIF</span>
           </a>
@@ -1032,7 +1032,7 @@ export const VideoStudioWidget: React.FC<{ preset?: string }> = ({ preset = 'sna
       {snapshotUrl && (
         <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 space-y-2">
           <img src={snapshotUrl} alt="Extracted video frame" className="max-h-60 rounded border border-slate-200 dark:border-slate-800" />
-          <a href={snapshotUrl} download="omnitools-video-frame.png" className="min-h-[36px] px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+          <a href={snapshotUrl} download="worldcalc-video-frame.png" className="min-h-[36px] px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
             <Download className="w-3.5 h-3.5" />
             <span>Download Frame PNG</span>
           </a>
@@ -1042,7 +1042,7 @@ export const VideoStudioWidget: React.FC<{ preset?: string }> = ({ preset = 'sna
       {recordedUrl && (
         <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 space-y-2">
           <video controls src={recordedUrl} className="max-h-60 w-full rounded" />
-          <a href={recordedUrl} download="omnitools-edited-clip.webm" className="min-h-[36px] px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+          <a href={recordedUrl} download="worldcalc-edited-clip.webm" className="min-h-[36px] px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
             <Download className="w-3.5 h-3.5" />
             <span>Download .WebM Clip</span>
           </a>
@@ -1073,13 +1073,13 @@ export const ImageStudioWidget: React.FC<{ preset?: string }> = ({ preset = 'cro
     preset === 'format-export' ? 'image/webp' : 'image/png'
   );
   const [exportQuality, setExportQuality] = useState(0.86);
-  const [watermarkText, setWatermarkText] = useState(preset === 'watermark' ? 'Omni Tools Pro' : '');
+  const [watermarkText, setWatermarkText] = useState(preset === 'watermark' ? 'WORLD CALCULATOR' : '');
   const [chromaTolerance, setChromaTolerance] = useState(preset === 'chroma-bg' || preset === 'replace-bg' ? 35 : 0);
   const [fillBgMode, setFillBgMode] = useState<'transparent' | 'solid'>(preset === 'replace-bg' ? 'solid' : 'transparent');
   const [replaceColor, setReplaceColor] = useState('#ffffff');
   const [svgInput, setSvgInput] = useState(
     preset === 'svg-raster'
-      ? '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect width="256" height="256" rx="32" fill="#06070a"/><text x="128" y="144" font-size="72" text-anchor="middle" fill="#38bdf8" font-family="sans-serif">OTP</text></svg>'
+      ? '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect width="256" height="256" rx="32" fill="#06070a"/><text x="128" y="144" font-size="72" text-anchor="middle" fill="#38bdf8" font-family="sans-serif">WC</text></svg>'
       : ''
   );
   const [rasterScale, setRasterScale] = useState(2);
@@ -1434,7 +1434,7 @@ export const ImageStudioWidget: React.FC<{ preset?: string }> = ({ preset = 'cro
               Output: {(outBytes / 1024).toFixed(1)} KB
               {origBytes > 0 ? ` (vs ${(origBytes / 1024).toFixed(1)} KB original · ${(((origBytes - outBytes) / origBytes) * 100).toFixed(1)}% delta)` : ''}
             </span>
-            <a href={outUrl} download={`omnitools-${preset}.${outExt}`} className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white font-semibold inline-flex items-center gap-1.5">
+            <a href={outUrl} download={`worldcalc-${preset}.${outExt}`} className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white font-semibold inline-flex items-center gap-1.5">
               <Download className="w-3.5 h-3.5" />
               <span>Download .{outExt.toUpperCase()} (EXIF Stripped)</span>
             </a>
@@ -1457,9 +1457,9 @@ export const PdfStudioWidget: React.FC<{ preset?: string }> = ({ preset = 'merge
   const [pageRange, setPageRange] = useState('1-2');
   const [rotateAngle, setRotateAngle] = useState<90 | 180 | 270>(90);
   const [watermarkText, setWatermarkText] = useState('CONFIDENTIAL');
-  const [metaTitle, setMetaTitle] = useState('Omni Tools Pro Document');
+  const [metaTitle, setMetaTitle] = useState('WORLD CALCULATOR Document');
   const [metaAuthor, setMetaAuthor] = useState('');
-  const [plainText, setPlainText] = useState('Omni Tools Pro Offline PDF Export\n\nWrite notes or plain text here to compile into a clean A4 PDF directly in your browser.');
+  const [plainText, setPlainText] = useState('WORLD CALCULATOR Offline PDF Export\n\nWrite notes or plain text here to compile into a clean A4 PDF directly in your browser.');
   const [pdfUrl, setPdfUrl] = useState('');
   const [summary, setSummary] = useState('');
   const [error, setError] = useState('');
@@ -1582,7 +1582,7 @@ export const PdfStudioWidget: React.FC<{ preset?: string }> = ({ preset = 'merge
           } else if (preset === 'metadata') {
             outDoc.setTitle(metaTitle.trim());
             outDoc.setAuthor(metaAuthor.trim());
-            outDoc.setCreator('Omni Tools Pro Local PDF Studio');
+            outDoc.setCreator('WORLD CALCULATOR Local PDF Studio');
             outDoc.setProducer('pdf-lib (Client Browser)');
             setSummary(`Updated/cleaned PDF metadata (${pages.length} pages).`);
           }
@@ -1666,7 +1666,7 @@ export const PdfStudioWidget: React.FC<{ preset?: string }> = ({ preset = 'merge
             <ShieldCheck className="w-4 h-4" />
             {summary || 'PDF ready.'}
           </span>
-          <a href={pdfUrl} download={`omnitools-${preset}.pdf`} className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white font-semibold inline-flex items-center gap-1.5">
+          <a href={pdfUrl} download={`worldcalc-${preset}.pdf`} className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white font-semibold inline-flex items-center gap-1.5">
             <Download className="w-3.5 h-3.5" />
             <span>Download .PDF</span>
           </a>

@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { CATEGORIES, searchTools } from '../core/registry';
 import { CategoryDefinition, Locale, ToolCategoryId, ToolDefinition } from '../core/types';
 import { TranslationDictionary } from '../core/i18n/en';
 import { getToolLocalizedMeta } from '../core/i18n';
-import { buildLocalizedPath } from '../core/seo';
+import { buildLocalizedPath, buildPageJsonLd } from '../core/seo';
 import { useSeoHead } from '../hooks/useSeoHead';
 
 const PAGE_SIZE = 36;
@@ -116,14 +116,34 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category, allTools, 
 
   const catTitle = dict.categories[category.id];
   const catDescHi = `${catTitle} से जुड़े ${catTools.length} निःशुल्क और सटीक ऑनलाइन कैलकुलेटर व कन्वर्टर ब्राउज़र में तुरंत चलाएँ।`;
+  const catSeoTitle =
+    locale === 'hi'
+      ? `${catTitle} कैलकुलेटर (${catTools.length}) | ${dict.siteName}`
+      : `${catTitle} Calculators (${catTools.length}) | ${dict.siteName}`;
+  const catSeoDesc = locale === 'hi' ? catDescHi : category.description;
+  const catCanonical = buildLocalizedPath(`/category/${category.slug}`, locale);
+
+  const catJsonLd = useMemo(
+    () =>
+      buildPageJsonLd({
+        title: catSeoTitle,
+        description: catSeoDesc,
+        canonicalPath: catCanonical,
+        locale,
+        pageType: 'CollectionPage',
+        breadcrumbs: [
+          { name: locale === 'hi' ? 'होम' : 'Home', path: buildLocalizedPath('/', locale) },
+          { name: catTitle, path: catCanonical },
+        ],
+      }),
+    [catSeoTitle, catSeoDesc, catCanonical, locale, catTitle]
+  );
 
   useSeoHead({
-    title:
-      locale === 'hi'
-        ? `${catTitle} कैलकुलेटर (${catTools.length}) | ${dict.siteName}`
-        : `${catTitle} Calculators (${catTools.length}) | ${dict.siteName}`,
-    description: locale === 'hi' ? catDescHi : category.description,
-    canonicalPath: buildLocalizedPath(`/category/${category.slug}`, locale),
+    title: catSeoTitle,
+    description: catSeoDesc,
+    canonicalPath: catCanonical,
+    jsonLd: catJsonLd,
   });
 
   const handleNav = (e: React.MouseEvent, path: string) => {
@@ -341,16 +361,37 @@ export const AllCalculatorsPage: React.FC<AllCalculatorsPageProps> = ({ allTools
   const safePage = Math.min(page, totalPages);
   const visible = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
+  const allSeoTitle =
+    locale === 'hi'
+      ? `सभी कैलकुलेटर और टूल (${published.length}) | ${dict.siteName}`
+      : `All Calculators & Tools (${published.length}) | ${dict.siteName}`;
+  const allSeoDesc =
+    locale === 'hi'
+      ? `${published.length.toLocaleString('en-US')} निःशुल्क सटीक कैलकुलेटर, यूनिट कन्वर्टर और मीडिया टूल खोजें और फ़िल्टर करें।`
+      : `Browse, filter, and search ${published.length.toLocaleString('en-US')} free precision calculators, unit converters, media studios, and developer tools.`;
+  const allCanonical = buildLocalizedPath('/calculators', locale);
+
+  const allJsonLd = useMemo(
+    () =>
+      buildPageJsonLd({
+        title: allSeoTitle,
+        description: allSeoDesc,
+        canonicalPath: allCanonical,
+        locale,
+        pageType: 'CollectionPage',
+        breadcrumbs: [
+          { name: locale === 'hi' ? 'होम' : 'Home', path: buildLocalizedPath('/', locale) },
+          { name: dict.nav.calculators, path: allCanonical },
+        ],
+      }),
+    [allSeoTitle, allSeoDesc, allCanonical, locale, dict.nav.calculators]
+  );
+
   useSeoHead({
-    title:
-      locale === 'hi'
-        ? `सभी कैलकुलेटर और टूल (${published.length}) | ${dict.siteName}`
-        : `All Calculators (${published.length}) | ${dict.siteName}`,
-    description:
-      locale === 'hi'
-        ? '1,000+ निःशुल्क सटीक कैलकुलेटर, यूनिट कन्वर्टर और डेवलपर टूल खोजें और फ़िल्टर करें।'
-        : 'Browse, filter, and paginate through 1,000+ free precision calculators, unit converters, and developer utilities.',
-    canonicalPath: buildLocalizedPath('/calculators', locale),
+    title: allSeoTitle,
+    description: allSeoDesc,
+    canonicalPath: allCanonical,
+    jsonLd: allJsonLd,
   });
 
   const handleNav = (e: React.MouseEvent, path: string) => {

@@ -43,6 +43,9 @@ export function buildLocalizedPath(path: string, locale: Locale): string {
   return base;
 }
 
+export const SITE_BRAND_NAME = 'WORLD CALCULATOR';
+export const DEFAULT_PRODUCTION_SITE_URL = 'https://ais-pre-l3oghzowys7qiovhtsvwjw-20605361064.asia-east1.run.app';
+
 export function getSiteDomain(): string {
   if (typeof process !== 'undefined' && process.env) {
     if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, '');
@@ -52,7 +55,7 @@ export function getSiteDomain(): string {
   if (typeof window !== 'undefined' && window.location?.origin) {
     return window.location.origin;
   }
-  return 'https://omnitoolspro.app';
+  return DEFAULT_PRODUCTION_SITE_URL;
 }
 
 export function buildCanonicalUrl(path: string, domain = getSiteDomain()): string {
@@ -76,20 +79,161 @@ export function buildHreflangLinks(path: string, domain = getSiteDomain()): { hr
   return links;
 }
 
-export function buildToolJsonLd(tool: ToolDefinition, locale: Locale = 'en', domain = getSiteDomain()) {
-  const localized = getToolLocalizedMeta(tool, locale);
-  const canonical = buildCanonicalUrl(buildLocalizedPath(tool.canonicalUrl, locale), domain);
+export function buildOrganizationAndWebsiteGraph(domain = getSiteDomain(), locale: Locale = 'en') {
+  return [
+    {
+      '@type': 'Organization',
+      '@id': `${domain}/#organization`,
+      name: SITE_BRAND_NAME,
+      url: `${domain}/`,
+      logo: `${domain}/logo.svg`,
+      email: 'aakashsuryavanshi860@gmail.com',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${domain}/#website`,
+      name: SITE_BRAND_NAME,
+      url: `${domain}/`,
+      inLanguage: locale,
+      publisher: { '@id': `${domain}/#organization` },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${domain}/calculators?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
+    },
+  ];
+}
+
+export interface PageJsonLdOptions {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  locale?: Locale;
+  pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage' | 'FAQPage';
+  breadcrumbs?: { name: string; path: string }[];
+  faqs?: { question: string; answer: string }[];
+  includeSoftwareApp?: boolean;
+  domain?: string;
+}
+
+export function buildPageJsonLd({
+  title,
+  description,
+  canonicalPath,
+  locale = 'en',
+  pageType = 'WebPage',
+  breadcrumbs = [],
+  faqs = [],
+  includeSoftwareApp = false,
+  domain = getSiteDomain(),
+}: PageJsonLdOptions) {
+  const canonical = buildCanonicalUrl(canonicalPath, domain);
+  const crumbItems =
+    breadcrumbs.length > 0
+      ? breadcrumbs
+      : [
+          { name: locale === 'hi' ? 'होम' : 'Home', path: buildLocalizedPath('/', locale) },
+          ...(stripHiPrefix(canonicalPath) !== '/'
+            ? [{ name: title.split(' | ')[0].split(' — ')[0], path: canonicalPath }]
+            : []),
+        ];
+
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      ...buildOrganizationAndWebsiteGraph(domain, locale),
       {
-        '@type': 'WebApplication',
+        '@type': pageType,
+        '@id': `${canonical}#webpage`,
+        url: canonical,
+        name: title,
+        description,
+        inLanguage: locale,
+        isPartOf: { '@id': `${domain}/#website` },
+        about: { '@id': `${domain}/#organization` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: crumbItems.map((b, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: b.name,
+          item: buildCanonicalUrl(b.path, domain),
+        })),
+      },
+      ...(includeSoftwareApp
+        ? [
+            {
+              '@type': 'SoftwareApplication',
+              name: SITE_BRAND_NAME,
+              url: canonical,
+              inLanguage: locale,
+              applicationCategory: 'UtilitiesApplication',
+              operatingSystem: 'All',
+              isAccessibleForFree: true,
+              description,
+              publisher: { '@id': `${domain}/#organization` },
+              offers: {
+                '@type': 'Offer',
+                price: '0',
+                priceCurrency: 'USD',
+              },
+            },
+          ]
+        : []),
+      ...(faqs.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.answer,
+                },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+}
+
+export function buildToolJsonLd(tool: ToolDefinition, locale: Locale = 'en', domain = getSiteDomain()) {
+  const localized = getToolLocalizedMeta(tool, locale);
+  const canonical = buildCanonicalUrl(buildLocalizedPath(tool.canonicalUrl, locale), domain);
+  const description = locale === 'hi' ? localized.shortDescription : tool.seoDescription;
+  const isMedia =
+    tool.canonicalUrl.startsWith('/video-tools/') ||
+    tool.canonicalUrl.startsWith('/audio-tools/') ||
+    tool.canonicalUrl.startsWith('/image-tools/');
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...buildOrganizationAndWebsiteGraph(domain, locale),
+      {
+        '@type': 'WebPage',
+        '@id': `${canonical}#webpage`,
+        url: canonical,
+        name: locale === 'hi' ? `${localized.name} | ${SITE_BRAND_NAME}` : tool.seoTitle,
+        description,
+        inLanguage: locale,
+        isPartOf: { '@id': `${domain}/#website` },
+        publisher: { '@id': `${domain}/#organization` },
+      },
+      {
+        '@type': 'SoftwareApplication',
         name: localized.name,
         url: canonical,
         inLanguage: locale,
-        applicationCategory: 'UtilitiesApplication',
+        applicationCategory: isMedia ? 'MultimediaApplication' : 'UtilitiesApplication',
         operatingSystem: 'All',
-        description: locale === 'hi' ? localized.shortDescription : tool.seoDescription,
+        isAccessibleForFree: true,
+        description,
+        publisher: { '@id': `${domain}/#organization` },
         offers: {
           '@type': 'Offer',
           price: '0',

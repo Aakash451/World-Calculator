@@ -162,7 +162,9 @@ export const Layout: React.FC<LayoutProps> = ({
   const getCategoryTitle = (catId: keyof typeof dict.categories) =>
     categoryOverrides?.[catId]?.name || dict.categories[catId];
   const displaySiteName =
-    siteNameOverride && siteNameOverride.trim() && siteNameOverride.trim() !== 'World Calculator'
+    siteNameOverride &&
+    siteNameOverride.trim() &&
+    siteNameOverride.trim().toLowerCase() !== 'omni tools pro'
       ? siteNameOverride.trim()
       : dict.siteName;
 
@@ -321,10 +323,13 @@ export const Layout: React.FC<LayoutProps> = ({
             <svg viewBox="0 0 64 64" className="w-7 h-7 shrink-0" aria-hidden="true" fill="none">
               <rect width="64" height="64" rx="14" fill="#06070a" />
               <rect x="2" y="2" width="60" height="60" rx="12" stroke="#1e293b" strokeWidth="2.5" />
-              <path d="M32 10L51 21V43L32 54L13 43V21L32 10Z" stroke="#0ea5e9" strokeWidth="3.5" strokeLinejoin="round" />
-              <rect x="21" y="28" width="4" height="10" rx="2" fill="#38bdf8" />
-              <rect x="30" y="20" width="4" height="24" rx="2" fill="#e0f2fe" />
-              <rect x="39" y="25" width="4" height="16" rx="2" fill="#8b5cf6" />
+              <circle cx="32" cy="32" r="20" stroke="#0ea5e9" strokeWidth="3" />
+              <ellipse cx="32" cy="32" rx="10" ry="20" stroke="#38bdf8" strokeWidth="2.2" />
+              <line x1="12" y1="32" x2="52" y2="32" stroke="#38bdf8" strokeWidth="2.2" />
+              <rect x="23" y="22" width="18" height="6" rx="2" fill="#e0f2fe" />
+              <circle cx="26" cy="39" r="2.2" fill="#38bdf8" />
+              <circle cx="32" cy="39" r="2.2" fill="#e0f2fe" />
+              <circle cx="38" cy="39" r="2.2" fill="#8b5cf6" />
             </svg>
             <span>{displaySiteName}</span>
           </a>
@@ -591,10 +596,10 @@ export const Layout: React.FC<LayoutProps> = ({
             <div className="font-display text-base font-bold text-slate-950 dark:text-white inline-flex items-center gap-2">
               <svg viewBox="0 0 64 64" className="w-5 h-5 shrink-0" aria-hidden="true" fill="none">
                 <rect width="64" height="64" rx="14" fill="#06070a" />
-                <path d="M32 10L51 21V43L32 54L13 43V21L32 10Z" stroke="#0ea5e9" strokeWidth="4" strokeLinejoin="round" />
-                <rect x="21" y="28" width="4" height="10" rx="2" fill="#38bdf8" />
-                <rect x="30" y="20" width="4" height="24" rx="2" fill="#e0f2fe" />
-                <rect x="39" y="25" width="4" height="16" rx="2" fill="#8b5cf6" />
+                <circle cx="32" cy="32" r="20" stroke="#0ea5e9" strokeWidth="3.2" />
+                <ellipse cx="32" cy="32" rx="10" ry="20" stroke="#38bdf8" strokeWidth="2.4" />
+                <line x1="12" y1="32" x2="52" y2="32" stroke="#38bdf8" strokeWidth="2.4" />
+                <rect x="23" y="22" width="18" height="6" rx="2" fill="#e0f2fe" />
               </svg>
               <span>{displaySiteName}</span>
             </div>

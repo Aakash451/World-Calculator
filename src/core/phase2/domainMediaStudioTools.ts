@@ -530,7 +530,7 @@ export function buildMediaStudioTools(): { tools: ToolDefinition[]; hiEntries: R
     limitations: ['Informational checklist only; not legal representation.'],
     accuracyNotes: ['Based on Creative Commons 4.0 International core clauses.'],
     commonMistakes: ['Assuming "found on search" means copyright-free.'],
-    faqs: [{ question: 'Can Omni Tools Pro download copyrighted streaming videos?', answer: 'No. We strictly provide local tools for user-owned or lawfully licensed media only.' }],
+    faqs: [{ question: 'Can World Calculator download copyrighted streaming videos?', answer: 'No. We strictly provide local tools for user-owned or lawfully licensed media only.' }],
     relatedTools: ['video-frame-snapshot-extractor', 'audio-wav-trimmer'],
     keywords: ['creative commons checker', 'media copyright license check', 'attribution helper'],
   });

@@ -847,7 +847,7 @@ export function evaluateVideoPlatformDownload(
       allowedDirectDownload: false,
       platformName: matchedPlatform.name,
       statusLabel: `${matchedPlatform.name} Webpage Link (No Stream Scraping / No DRM Bypass)`,
-      explanation: `${matchedPlatform.name} page URLs require authentication/ToS-protected playback streams. Omni Tools Pro never bypasses DRM, logins, or platform restrictions.`,
+      explanation: `${matchedPlatform.name} page URLs require authentication/ToS-protected playback streams. World Calculator never bypasses DRM, logins, or platform restrictions.`,
       officialGuide: matchedPlatform.guide,
       cleanUrl: parsed.toString(),
     };

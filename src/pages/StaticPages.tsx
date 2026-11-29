@@ -13,7 +13,7 @@ import { Locale, ToolDefinition } from '../core/types';
 import { TranslationDictionary } from '../core/i18n/en';
 import { getToolLocalizedMeta, getTranslationCoverage, SUPPORTED_LANGUAGES } from '../core/i18n';
 import { CATEGORIES, searchTools, TOOL_REGISTRY } from '../core/registry';
-import { buildLocalizedPath, STATIC_PUBLIC_PATHS } from '../core/seo';
+import { buildLocalizedPath, buildPageJsonLd, STATIC_PUBLIC_PATHS } from '../core/seo';
 import { useSeoHead } from '../hooks/useSeoHead';
 
 interface StaticPageProps {
@@ -28,12 +28,25 @@ export const AboutPage: React.FC<StaticPageProps> = ({ locale, dict, allTools = 
   const published = allTools.filter((t) => t.status === 'published');
   const activeCategories = CATEGORIES.filter((c) => published.some((t) => t.category === c.id));
 
+  const aboutTitle = isHi
+    ? `${dict.siteName} के बारे में — संरचना और सटीकता मानक`
+    : `About ${dict.siteName} — Architecture & Accuracy Standards`;
+  const aboutDesc = isHi
+    ? 'WORLD CALCULATOR के 1,280+ ब्राउज़र-लोकल कैलकुलेटर, यूनिट कन्वर्टर, अधिकृत वीडियो डाउनलोडर, HD/3D/6D/8D ऑडियो स्टूडियो और इमेज एडिटर के बारे में जानें।'
+    : 'Learn about WORLD CALCULATOR’s 1,280+ client-side calculators, unit converters, authorized video downloaders, HD/3D/6D/8D audio studio, and 10 image editors.';
+  const aboutPath = buildLocalizedPath('/about', locale);
+
   useSeoHead({
-    title: isHi ? `${dict.siteName} के बारे में — संरचना और सटीकता मानक` : `About ${dict.siteName} — Architecture & Accuracy Standards`,
-    description: isHi
-      ? 'ओमनी टूल्स प्रो के वीडियो डाउनलोडर, HD/3D/6D/8D ऑडियो स्टूडियो, इमेज एडिटर्स और 1,280+ ब्राउज़र-लोकल कैलकुलेटर के बारे में जानें।'
-      : 'Learn about Omni Tools Pro’s authorized Video Downloaders, HD/3D/6D/8D Audio Studio, 10 Image Editors, and 1,280+ client-side calculators.',
-    canonicalPath: buildLocalizedPath('/about', locale),
+    title: aboutTitle,
+    description: aboutDesc,
+    canonicalPath: aboutPath,
+    jsonLd: buildPageJsonLd({
+      title: aboutTitle,
+      description: aboutDesc,
+      canonicalPath: aboutPath,
+      locale,
+      pageType: 'AboutPage',
+    }),
   });
 
   return (
@@ -44,8 +57,8 @@ export const AboutPage: React.FC<StaticPageProps> = ({ locale, dict, allTools = 
         </h1>
         <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
           {isHi
-            ? 'ओमनी टूल्स प्रो को वीडियो, ऑडियो मास्टरिंग, इमेज एडिटिंग तथा वित्तीय, गणितीय, वैज्ञानिक व डेवलपर गणनाओं को पारदर्शी, मोबाइल-फ़र्स्ट और 100% ब्राउज़र-निजी बनाने के लिए डिज़ाइन किया गया है।'
-            : 'Omni Tools Pro is built to deliver browser-local video inspection, HD/3D/6D/8D audio mastering, image editing, and 1,280+ financial, mathematical, scientific, and developer utilities at ₹0 cost.'}
+            ? 'WORLD CALCULATOR को वित्तीय, गणितीय, वैज्ञानिक व डेवलपर गणनाओं तथा ब्राउज़र-लोकल वीडियो, ऑडियो मास्टरिंग और इमेज एडिटिंग को पारदर्शी, मोबाइल-फ़र्स्ट और 100% निजी बनाने के लिए डिज़ाइन किया गया है।'
+            : 'WORLD CALCULATOR is built to deliver 1,280+ financial, mathematical, scientific, and developer calculators alongside browser-local video inspection, HD/3D/6D/8D audio mastering, and image editing.'}
         </p>
       </header>
 
@@ -93,8 +106,8 @@ export const AboutPage: React.FC<StaticPageProps> = ({ locale, dict, allTools = 
         </h2>
         <p className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
           {isHi
-            ? 'ओमनी टूल्स प्रो एकीकृत रूप से 10 अधिकृत वीडियो डाउनलोडर, Web Audio API आधारित 20 HD/3D/6D/8D ऑडियो और सॉन्ग स्टूडियो (MP3, FLAC व WAV एक्सपोर्ट सहित), 10 HTML5 Canvas इमेज एडिटर तथा 1,280+ कैलकुलेटर प्रदान करता है।'
-            : 'Omni Tools Pro unifies 10 authorized Video Downloaders, 20 Web Audio API HD/3D/6D/8D Audio & Song Editors (with MP3, lossless FLAC, and PCM WAV export), 10 HTML5 Canvas Image Editors, and 1,280+ precision calculators with dynamic Google Search Console sitemaps.'}
+            ? 'WORLD CALCULATOR एकीकृत रूप से 1,280+ सटीक कैलकुलेटर, 10 अधिकृत वीडियो डाउनलोडर, Web Audio API आधारित 20 HD/3D/6D/8D ऑडियो व सॉन्ग स्टूडियो (MP3, FLAC व WAV एक्सपोर्ट सहित) तथा 10 HTML5 Canvas इमेज एडिटर प्रदान करता है।'
+            : 'WORLD CALCULATOR unifies 1,280+ precision calculators, 10 authorized Video Downloaders, 20 Web Audio API HD/3D/6D/8D Audio & Song Editors (with MP3, lossless FLAC, and PCM WAV export), and 10 HTML5 Canvas Image Editors with Google Search Console ready sitemaps.'}
         </p>
       </section>
     </div>
@@ -106,14 +119,6 @@ export const FaqPage: React.FC<StaticPageProps> = ({ locale, dict, allTools = []
   const enCov = getTranslationCoverage('en');
   const hiCov = getTranslationCoverage('hi');
   const totalTools = allTools.length > 0 ? allTools.filter((t) => t.status === 'published').length : hiCov.totalPublishedTools;
-
-  useSeoHead({
-    title: isHi ? `अक्सर पूछे जाने वाले प्रश्न (FAQ) | ${dict.siteName}` : `Frequently Asked Questions | ${dict.siteName}`,
-    description: isHi
-      ? 'गणना सटीकता, ब्राउज़र गोपनीयता, Canvas इमेज प्रोसेसिंग, Web Crypto फ़ाइल हैशिंग, हिन्दी भाषा समर्थन और Cloudflare स्टैटिक एक्सपोर्ट के उत्तर।'
-      : 'Answers about calculation accuracy, browser privacy, Canvas image processing, Web Crypto file hashing, Hindi language coverage, and Cloudflare static export.',
-    canonicalPath: buildLocalizedPath('/faq', locale),
-  });
 
   const faqs = isHi
     ? [
@@ -135,7 +140,7 @@ export const FaqPage: React.FC<StaticPageProps> = ({ locale, dict, allTools = []
         },
         {
           q: 'स्टैटिक होस्टिंग पर /admin कैसे काम करता है?',
-          a: 'Node/Express प्रीव्यू मोड में /admin टूल ओवरराइड और रिपोर्ट को सर्वर डिस्क (.data/) में सहेजता है। ₹0 Cloudflare Pages स्टैटिक एक्सपोर्ट पर कोई राइट सर्वर नहीं होता—इसलिए स्थायी बदलाव Git और npm run build से किए जाते हैं।',
+          a: 'Node/Express प्रीव्यू मोड में /admin टूल ओवरराइड और रिपोर्ट को सर्वर डिस्क (.data/) में सहेजता है। स्टैटिक एक्सपोर्ट होस्टिंग पर कोई राइट सर्वर नहीं होता—इसलिए स्थायी बदलाव Git और npm run build से किए जाते हैं।',
         },
       ]
     : [
@@ -157,9 +162,29 @@ export const FaqPage: React.FC<StaticPageProps> = ({ locale, dict, allTools = []
         },
         {
           q: 'Why does /admin explain static-export limitations?',
-          a: 'In full-stack Node/Express preview mode, /admin saves tool edits and problem reports to server disk (.data/). On a pure Cloudflare Pages static export (₹0 tier), there is no stateful write server—so changes should be synced back to Git or built via npm run build.',
+          a: 'In full-stack Node/Express mode, /admin saves tool edits and problem reports to server disk (.data/). On a pure static host, there is no stateful write server—so changes should be synced back to Git or built via npm run build.',
         },
       ];
+
+  const faqTitle = isHi ? `अक्सर पूछे जाने वाले प्रश्न (FAQ) | ${dict.siteName}` : `Frequently Asked Questions | ${dict.siteName}`;
+  const faqDesc = isHi
+    ? 'WORLD CALCULATOR की गणना सटीकता, ब्राउज़र गोपनीयता, Canvas इमेज प्रोसेसिंग, Web Crypto फ़ाइल हैशिंग और हिन्दी भाषा समर्थन से जुड़े उत्तर।'
+    : 'Answers about WORLD CALCULATOR accuracy, browser privacy, Canvas image processing, Web Crypto file hashing, and language coverage.';
+  const faqPath = buildLocalizedPath('/faq', locale);
+
+  useSeoHead({
+    title: faqTitle,
+    description: faqDesc,
+    canonicalPath: faqPath,
+    jsonLd: buildPageJsonLd({
+      title: faqTitle,
+      description: faqDesc,
+      canonicalPath: faqPath,
+      locale,
+      pageType: 'FAQPage',
+      faqs: faqs.map((item) => ({ question: item.q, answer: item.a })),
+    }),
+  });
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
@@ -274,33 +299,33 @@ export const LegalPage: React.FC<{
       path: '/privacy',
       body: isHi
         ? [
-            'संचालक प्रकटीकरण: इस प्लेटफ़ॉर्म का संचालन [Owner Name / Legal Entity, Jurisdiction] द्वारा किया जाता है। गोपनीयता संपर्क: aakashsuryavanshi860@gmail.com।',
-            'ब्राउज़र-लोकल निष्पादन: ओमनी टूल्स प्रो गणित, वित्त, तिथि, टेक्स्ट, QR, रंग, HTML5 Canvas इमेज/वीडियो/ऑडियो प्रोसेसिंग, pdf-lib PDF टूल और Web Crypto SHA-256 हैशिंग सीधे आपके डिवाइस पर चलाता है। कोई भी अपलोड की गई फ़ाइल, दस्तावेज़, चित्र या संवेदनशील गणना हमारे सर्वर पर प्रेषित नहीं की जाती।',
+            'संचालक एवं संपर्क प्रकटीकरण: WORLD CALCULATOR एक स्वतंत्र वेब एप्लिकेशन के रूप में संचालित किया जाता है। गोपनीयता प्रश्नों या सबमिट किए गए डेटा को हटाने के अनुरोध के लिए संपर्क ईमेल: aakashsuryavanshi860@gmail.com या /contact पृष्ठ।',
+            'ब्राउज़र-लोकल निष्पादन: WORLD CALCULATOR गणित, वित्त, तिथि, टेक्स्ट, QR, रंग, HTML5 Canvas इमेज/वीडियो/ऑडियो प्रोसेसिंग, pdf-lib PDF टूल और Web Crypto SHA-256 हैशिंग सीधे आपके डिवाइस पर चलाता है। कोई भी अपलोड की गई फ़ाइल, दस्तावेज़, चित्र या संवेदनशील गणना हमारे सर्वर पर प्रेषित नहीं की जाती।',
             'हम आपकी थीम ("wc-theme"), भाषा ("wc-ui-lang", "wc-locale") और मुद्रा ("wc-currency") वरीयताओं को सहेजने के लिए केवल स्थानीय browser localStorage का उपयोग करते हैं।',
             'केवल Contact / Report Problem / Suggest Tool फ़ॉर्म द्वारा स्वेच्छा से भेजे गए संदेश सर्वर इनबॉक्स में सहेजे जाते हैं। आप किसी भी समय डेटा हटाने या समीक्षा के लिए aakashsuryavanshi860@gmail.com पर अनुरोध कर सकते हैं।',
           ]
         : [
-            'Data Controller & Operator: Omni Tools Pro is operated by [Owner Name / Legal Entity, Registered Address & Jurisdiction]. Privacy inquiries and data deletion requests may be sent to aakashsuryavanshi860@gmail.com.',
+            'Operator & Contact Notice: WORLD CALCULATOR is maintained as an independent web utility platform. Privacy inquiries or data deletion requests can be submitted via the Contact page or directed to aakashsuryavanshi860@gmail.com.',
             '100% Client-Side Computation: All calculators, Canvas image/video tools, Web Audio synthesis, pdf-lib document editors, PII redactors, and Web Crypto SHA-256 hashers execute strictly inside your browser sandbox. Files, PDFs, audio tracks, and financial inputs never leave your device.',
             'Local Preferences Only: We store non-identifying preference keys in browser localStorage ("wc-theme", "wc-locale", "wc-ui-lang", "wc-currency"). No advertising pixels or cross-site tracking cookies are deployed.',
-            'Voluntary Support Submissions: Only messages explicitly submitted through /contact, /report-problem, or /suggest-tool are persisted for Owner review. Write to aakashsuryavanshi860@gmail.com to request correction or deletion of any submitted correspondence.',
+            'Voluntary Support Submissions: Only messages explicitly submitted through /contact, /report-problem, or /suggest-tool are persisted for maintainer review. Write to aakashsuryavanshi860@gmail.com to request correction or deletion of any submitted correspondence.',
           ],
     },
     terms: {
-      title: isHi ? 'उपयोग की शर्तें (Terms of Use)' : 'Terms of Use',
+      title: isHi ? 'नियम और शर्तें (Terms and Conditions)' : 'Terms and Conditions',
       path: '/terms',
       body: isHi
         ? [
-            'संचालक इकाई: [Owner Name / Legal Entity, Governing Law & Jurisdiction]। संपर्क: aakashsuryavanshi860@gmail.com।',
-            'ओमनी टूल्स प्रो के सभी कैलकुलेटर और उपयोगिता टूल सूचनात्मक, शैक्षिक, इंजीनियरिंग आकलन और प्रारंभिक योजना के उद्देश्यों के लिए ₹0 शुल्क पर "जैसा है" आधार पर प्रदान किए जाते हैं।',
+            'स्वीकृति एवं सेवा दायरा: WORLD CALCULATOR तक पहुँच बनाकर और इसका उपयोग करके, आप इन नियम और शर्तों ("जैसा है" और "जैसा उपलब्ध है" आधार पर) से सहमत होते हैं। संपर्क: aakashsuryavanshi860@gmail.com।',
+            'WORLD CALCULATOR के सभी कैलकुलेटर और उपयोगिता टूल सूचनात्मक, शैक्षिक, इंजीनियरिंग आकलन और प्रारंभिक योजना के उद्देश्यों के लिए निःशुल्क ("जैसा है") प्रदान किए जाते हैं।',
             'कानूनी, कर, चिकित्सा या संरचनात्मक इंजीनियरिंग निर्णयों से पहले योग्य लाइसेंसधारी पेशेवर द्वारा स्वतंत्र सत्यापन आवश्यक है।',
-            'स्वचालित स्क्रैपिंग, DDoS प्रयास, क्लोनिंग या दुर्भावनापूर्ण अनुरोध निषिद्ध हैं। लागू कानून: [Insert Jurisdiction / Courts].',
+            'स्वचालित स्क्रैपिंग, DDoS प्रयास, क्लोनिंग या सुरक्षा नियंत्रणों को दरकिनार करने वाले दुर्भावनापूर्ण अनुरोध निषिद्ध हैं। विवाद लागू अनिवार्य स्थानीय कानूनों के अधीन होंगे।',
           ]
         : [
-            'Agreement & Operator: By accessing Omni Tools Pro (operated by [Owner Name / Legal Entity, Jurisdiction]), you agree to these Terms of Use ("as is" and "as available" without implied warranties).',
-            'Permitted Use (₹0 License): All tools are free for personal, academic, research, and lawful commercial calculation workflows. No subscription, paywall, or hidden billing applies.',
-            'Prohibited Conduct: Automated scraping, abusive traffic floods targeting support endpoints, unauthorized mirroring of proprietary source code, or circumventing security controls is prohibited.',
-            'Governing Law & Contact: Disputes shall be governed under the laws of [Owner Jurisdiction / State & Country], subject to applicable mandatory consumer protections. Legal notices: aakashsuryavanshi860@gmail.com.',
+            'Agreement & Scope of Service: By accessing WORLD CALCULATOR, you agree to these Terms and Conditions ("as is" and "as available" without implied warranties). Support and legal correspondence may be sent via /contact or aakashsuryavanshi860@gmail.com.',
+            'Permitted Free Use: All calculators, converters, and browser-local media studios on WORLD CALCULATOR are provided free of charge for personal, educational, research, and lawful commercial calculation workflows.',
+            'Prohibited Conduct: Automated scraping, abusive traffic floods targeting support endpoints, unauthorized mirroring of proprietary source code, or circumventing security or DRM controls is prohibited.',
+            'Independent Verification & Applicable Law: Results are mathematical and technical aids only and must be verified before professional engineering, medical, tax, or financial decisions. Disputes are subject to applicable laws where the user or maintainer resides.',
           ],
     },
     disclaimer: {
@@ -319,16 +344,16 @@ export const LegalPage: React.FC<{
           ],
     },
     cookies: {
-      title: isHi ? 'कुकी और लोकल स्टोरेज नीति (Cookie Policy)' : 'Cookie & Local Storage Policy',
+      title: isHi ? 'कुकी और लोकल स्टोरेज नीति (Cookie Policy)' : 'Cookie Policy & Local Storage Notice',
       path: '/cookies',
       body: isHi
         ? [
-            'ओमनी टूल्स प्रो किसी भी तृतीय-पक्ष विज्ञापन ट्रैकर, बिहेवियरल एनालिटिक्स या क्रॉस-साइट ट्रैकिंग कुकी का उपयोग नहीं करता है।',
+            'WORLD CALCULATOR किसी भी तृतीय-पक्ष विज्ञापन ट्रैकर, बिहेवियरल एनालिटिक्स या क्रॉस-साइट ट्रैकिंग कुकी का उपयोग नहीं करता है।',
             'आवश्यक कार्यक्षमता हेतु localStorage कुंजियाँ: "wc-theme", "wc-locale", "wc-ui-lang", "wc-currency", और होम कैलकुलेटर इतिहास।',
             'Owner Console सत्र टोकन केवल मेमोरी में रहते हैं और साइन-आउट या निष्क्रियता पर अमान्य (revoke) किए जाते हैं।',
           ]
         : [
-            'Zero Ad-Tech Cookies: Omni Tools Pro deploys zero advertising trackers, behavioral profiling beacons, or third-party tracking cookies.',
+            'Zero Ad-Tech Cookies: WORLD CALCULATOR deploys zero advertising trackers, behavioral profiling beacons, or third-party tracking cookies.',
             'Essential Local Storage: Strictly functional keys stored on your own browser ("wc-theme", "wc-locale", "wc-ui-lang", "wc-currency", and local calculator history) preserve user-chosen preferences across page loads.',
             'Session Security: Owner Console bearer tokens are kept strictly in runtime memory and are revoked cryptographically on logout or security rotation.',
           ],
@@ -338,27 +363,27 @@ export const LegalPage: React.FC<{
       path: '/accessibility',
       body: isHi
         ? [
-            'ओमनी टूल्स प्रो न्यूनतम 44px टच लक्ष्य, सिमैंटिक लैंडमार्क (<header>, <nav>, <main>, <article>, <footer>), RTL दिशा समर्थन और कीबोर्ड नेविगेशन के साथ बनाया गया है।',
+            'WORLD CALCULATOR न्यूनतम 44px टच लक्ष्य, सिमैंटिक लैंडमार्क (<header>, <nav>, <main>, <article>, <footer>), RTL दिशा समर्थन और कीबोर्ड नेविगेशन के साथ बनाया गया है।',
             'यदि आपको स्क्रीन-रीडर लेबल या कंट्रास्ट संबंधी कोई समस्या दिखे, तो /report-problem या aakashsuryavanshi860@gmail.com पर लिखें।',
           ]
         : [
-            'Omni Tools Pro targets WCAG 2.1 Level AA compliance with minimum 44px touch targets, semantic landmarks (<header>, <nav>, <main>, <article>, <footer>), <label htmlFor> input bindings, dir="rtl" script support, and role="alert" validation feedback.',
+            'WORLD CALCULATOR targets WCAG 2.1 Level AA compliance with minimum 44px touch targets, semantic landmarks (<header>, <nav>, <main>, <article>, <footer>), <label htmlFor> input bindings, dir="rtl" script support, and role="alert" validation feedback.',
             'Report any assistive-technology barrier, focus trap, or contrast gap via /report-problem or aakashsuryavanshi860@gmail.com.',
           ],
     },
     'copyright-dmca': {
-      title: isHi ? 'कॉपीराइट, बौद्धिक संपदा एवं DMCA नीति' : 'Copyright, Intellectual Property & DMCA Policy',
+      title: isHi ? 'कॉपीराइट, बौद्धिक संपदा एवं DMCA नीति' : 'DMCA & Copyright Policy',
       path: '/copyright-dmca',
       body: isHi
         ? [
-            'ओमनी टूल्स प्रो का स्रोत कोड, रजिस्ट्री संरचना, गाइड और मूल विवरण [Owner Name / Legal Entity] के कॉपीराइट और लागू ओपन-सोर्स लाइसेंस के अधीन हैं।',
+            'WORLD CALCULATOR का स्रोत कोड, रजिस्ट्री संरचना, गाइड और मूल विवरण WORLD CALCULATOR तथा लागू ओपन-सोर्स लाइसेंस के अधीन हैं।',
             'कॉपीराइट या DMCA टेकडाउन सूचना के लिए आवश्यक विवरण (पहचान, मूल कार्य का URL, अनधिकृत सामग्री का URL, संपर्क जानकारी और सद्भाव घोषणा) aakashsuryavanshi860@gmail.com पर भेजें।',
             'सभी मीडिया/वीडियो/PDF उपयोगिताएँ केवल उपयोगकर्ता के स्वामित्व वाली या Creative Commons / सार्वजनिक डोमेन सामग्री के लिए हैं—DRM बायपास या स्ट्रीम डाउनलोडिंग सख्त वर्जित है।',
           ]
         : [
-            'Intellectual Property Notice: Site layout, registry schemas, tool documentation, and original utilities are copyright © Omni Tools Pro / [Owner Name / Legal Entity, Registered Jurisdiction], subject to respective open-source library licenses (such as MIT/Apache for pdf-lib, Lucide, Tailwind).',
+            'Intellectual Property Notice: Site layout, registry schemas, tool documentation, and original utilities belong to WORLD CALCULATOR and its maintainers, subject to respective open-source library licenses (such as MIT/Apache for pdf-lib, Lucide, Tailwind).',
             'User-Owned & Permitted Media Strictly: Browser audio, video, image, and PDF tools exist solely for media you own, hold a license for, or confirm as Public Domain / Creative Commons. Circumventing DRM, paywalls, or copyrighted streaming services is strictly prohibited.',
-            'DMCA / Takedown Agent: Send written notices specifying the copyrighted work, allegedly infringing URL, your contact details, and a good-faith statement under penalty of perjury to Designated Agent: [Owner Name / Legal Entity], Email: aakashsuryavanshi860@gmail.com.',
+            'DMCA / Copyright Notices: Send written copyright or takedown notices specifying the copyrighted work, exact URL on the site, contact details, and a good-faith statement under penalty of perjury via /contact or Email: aakashsuryavanshi860@gmail.com.',
           ],
     },
     'acceptable-use': {
@@ -379,11 +404,11 @@ export const LegalPage: React.FC<{
       path: '/security-policy',
       body: isHi
         ? [
-            'Omni Tools Pro शून्य eval()/new Function() गणित पार्सिंग, RFC 6238 TOTP MFA, 8 एकल-उपयोग रिकवरी कोड, Same-Origin CSRF जाँच और सख्त फ़ाइल-आकार सीमा (25 MiB मीडिया / 50 MiB हैश) लागू करता है।',
+            'WORLD CALCULATOR शून्य eval()/new Function() गणित पार्सिंग, RFC 6238 TOTP MFA, 8 एकल-उपयोग रिकवरी कोड, Same-Origin CSRF जाँच और सख्त फ़ाइल-आकार सीमा (25 MiB मीडिया / 50 MiB हैश) लागू करता है।',
             'सुरक्षा शोधकर्ता किसी भी संदिग्ध कमज़ोरी की ज़िम्मेदार सूचना सीधे aakashsuryavanshi860@gmail.com पर दे सकते हैं।',
           ]
         : [
-            'Defense-in-Depth Architecture: Omni Tools Pro prohibits runtime eval()/new Function(), strips dangerous prototype keys (__proto__, constructor, prototype), enforces Same-Origin CSRF checks on mutations, caps client file buffers (25 MiB media / 50 MiB Web Crypto hash), and restricts administrative actions exclusively to Owner accounts protected by scrypt hashing, HMAC-SHA256 JTI-revocable tokens, and RFC 6238 TOTP MFA.',
+            'Defense-in-Depth Architecture: WORLD CALCULATOR prohibits runtime eval()/new Function(), strips dangerous prototype keys (__proto__, constructor, prototype), enforces Same-Origin CSRF checks on mutations, caps client file buffers (25 MiB media / 50 MiB Web Crypto hash), and restricts administrative actions exclusively to Owner accounts protected by scrypt hashing, HMAC-SHA256 JTI-revocable tokens, and RFC 6238 TOTP MFA.',
             'Responsible Disclosure: Please report suspected security vulnerabilities privately to aakashsuryavanshi860@gmail.com with reproduction steps. Do not test destructive payloads or attempt unauthorized access against live user data.',
           ],
     },
@@ -414,16 +439,16 @@ export const LegalPage: React.FC<{
           ],
     },
     disclosures: {
-      title: isHi ? 'वैधानिक, संबद्ध और AI प्रकटीकरण (Disclosures)' : 'Legal, Translation, Currency & Local-Logic Disclosures',
+      title: isHi ? 'वैधानिक, संबद्ध और तकनीकी प्रकटीकरण (Disclosures)' : 'Legal, Translation, Currency & Local-Logic Disclosures',
       path: '/disclosures',
       body: isHi
         ? [
-            '₹0 शून्य-लागत मॉडल: यह साइट बिना किसी पेड बिलिंग, विज्ञापन नेटवर्क ट्रैकर या सब्सक्रिप्शन के संचालित होती है। [Owner Disclosure: यदि भविष्य में कोई प्रायोजन या विज्ञापन जोड़ा जाता है, तो यहाँ स्पष्ट सूचना दी जाएगी।]',
+            'शून्य-लागत मॉडल: WORLD CALCULATOR बिना किसी पेड बिलिंग, विज्ञापन नेटवर्क ट्रैकर या सब्सक्रिप्शन के संचालित होता है। यदि भविष्य में कोई प्रायोजन या विज्ञापन जोड़ा जाता है, तो यहाँ स्पष्ट सूचना दी जाएगी।',
             'स्थानीय नियतात्मक तर्क (No Paid LLM Claims): लेखन, सारांश, PII गोपनीयता, अध्ययन और उत्पादकता टूल शुद्ध स्थानीय ब्राउज़र एल्गोरिदम (extractive scoring, regex redaction, AST heuristics) का उपयोग करते हैं—कोई बाहरी सशुल्क AI API कॉल नहीं।',
             'भाषा एवं मुद्रा ईमानदारी: जहाँ किसी टूल के विस्तृत अनुच्छेद अभी अनुवादित नहीं हैं, वहाँ स्पष्ट रूप से अंग्रेज़ी फ़ॉलबैक सूचना दिखाई जाती है। मुद्रा चयन केवल प्रतीक प्रारूपण बदलता है, लाइव FX दरें लागू नहीं करता।',
           ]
         : [
-            'Zero-Cost & Independence Disclosure: Omni Tools Pro operates on a ₹0 architecture with zero paid external APIs, zero subscription billing, and zero undisclosed affiliate placements. [Owner Name / Entity: update here before adding future sponsorships or ad networks.]',
+            'Independence Disclosure: WORLD CALCULATOR operates with zero paid external AI APIs, zero subscription billing, and zero undisclosed affiliate placements. Any future sponsorship or ad network change would be explicitly disclosed here.',
             'Deterministic Local Utilities (No Hidden AI APIs): Writing, summarization, PII redaction, interview/resume helpers, and developer productivity studios run 100% deterministically in browser JavaScript/TypeScript—no external paid LLM inference is claimed or invoked.',
             'Honest Translation & Currency Framing: Languages outside full/partial coverage display an explicit fallback notice and Owner-review support. All 36 currencies apply formatting symbols cleanly without pretending to fetch real-time FX conversion rates.',
           ],
@@ -431,11 +456,20 @@ export const LegalPage: React.FC<{
   };
 
   const meta = metaMap[type];
+  const legalTitle = `${meta.title} | ${dict.siteName}`;
+  const legalPath = buildLocalizedPath(meta.path, dict.locale);
 
   useSeoHead({
-    title: `${meta.title} | ${dict.siteName}`,
+    title: legalTitle,
     description: meta.body[0],
-    canonicalPath: buildLocalizedPath(meta.path, dict.locale),
+    canonicalPath: legalPath,
+    jsonLd: buildPageJsonLd({
+      title: legalTitle,
+      description: meta.body[0],
+      canonicalPath: legalPath,
+      locale: dict.locale,
+      pageType: 'WebPage',
+    }),
   });
 
   return (
@@ -463,12 +497,23 @@ export const LegalPage: React.FC<{
 
 export const HowToUsePage: React.FC<StaticPageProps> = ({ locale, dict, navigate }) => {
   const isHi = locale === 'hi';
+  const howTitle = isHi ? `${dict.siteName} का उपयोग कैसे करें — चरण-दर-चरण मार्गदर्शिका` : `How to Use ${dict.siteName} — Step-by-Step Guide`;
+  const howDesc = isHi
+    ? 'जानें कि 1,320+ टूल कैसे खोजें, DEG/RAD वैज्ञानिक मोड कैसे बदलें, सूत्र व तालिकाएँ कैसे देखें और ब्राउज़र में इमेज/फ़ाइल टूल कैसे चलाएँ।'
+    : 'Learn how to search 1,320+ tools, toggle DEG/RAD scientific math, inspect formulas & amortization schedules, and run client-side image/file utilities.';
+  const howPath = buildLocalizedPath('/how-to-use', locale);
+
   useSeoHead({
-    title: isHi ? `${dict.siteName} का उपयोग कैसे करें — चरण-दर-चरण मार्गदर्शिका` : `How to Use ${dict.siteName} — Step-by-Step Guide`,
-    description: isHi
-      ? 'जानें कि 1,000+ टूल कैसे खोजें, DEG/RAD वैज्ञानिक मोड कैसे बदलें, सूत्र व तालिकाएँ कैसे देखें और ब्राउज़र में इमेज/फ़ाइल टूल कैसे चलाएँ।'
-      : 'Learn how to search 1,000+ tools, toggle DEG/RAD scientific math, inspect formulas & amortization schedules, and run client-side image/file utilities.',
-    canonicalPath: buildLocalizedPath('/how-to-use', locale),
+    title: howTitle,
+    description: howDesc,
+    canonicalPath: howPath,
+    jsonLd: buildPageJsonLd({
+      title: howTitle,
+      description: howDesc,
+      canonicalPath: howPath,
+      locale,
+      pageType: 'WebPage',
+    }),
   });
 
   const steps = isHi
@@ -547,23 +592,34 @@ export const HowToUsePage: React.FC<StaticPageProps> = ({ locale, dict, navigate
 
 export const FeaturesPage: React.FC<StaticPageProps> = ({ locale, dict }) => {
   const isHi = locale === 'hi';
+  const featTitle = isHi ? `प्लेटफ़ॉर्म विशेषताएँ | ${dict.siteName}` : `Platform Features | ${dict.siteName}`;
+  const featDesc = isHi
+    ? 'WORLD CALCULATOR के सुरक्षित पार्सर, 16 श्रेणियों के 1,320+ टूल, वीडियो/ऑडियो/इमेज स्टूडियो, बहुभाषी समर्थन और डार्क मोड के बारे में जानें।'
+    : 'Explore WORLD CALCULATOR’s safe expression parser, 1,320+ tools across 16 calculator categories, video/audio/image studios, and dark theme speed.';
+  const featPath = buildLocalizedPath('/features', locale);
+
   useSeoHead({
-    title: isHi ? `प्लेटफ़ॉर्म विशेषताएँ | ${dict.siteName}` : `Platform Features | ${dict.siteName}`,
-    description: isHi
-      ? 'ओमनी टूल्स प्रो के सुरक्षित पार्सर, 16 श्रेणियों के 1,320+ टूल, वीडियो/ऑडियो/इमेज स्टूडियो, बहुभाषी समर्थन, डार्क मोड और ₹0 प्रदर्शन के बारे में जानें।'
-      : 'Explore Omni Tools Pro’s safe expression parser, 1,320+ tools across Video, Audio, Image & 16 calculator categories, dark studio theme, and ₹0 client speed.',
-    canonicalPath: buildLocalizedPath('/features', locale),
+    title: featTitle,
+    description: featDesc,
+    canonicalPath: featPath,
+    jsonLd: buildPageJsonLd({
+      title: featTitle,
+      description: featDesc,
+      canonicalPath: featPath,
+      locale,
+      pageType: 'WebPage',
+    }),
   });
 
   const items = isHi
     ? [
-        { icon: Sparkles, title: '1,000+ कार्यात्मक टूल', desc: 'वित्त, कर, इंजीनियरिंग, रसायन, निर्माण, स्वास्थ्य, गणित, सांख्यिकी, रंग, इमेज, फ़ाइल और डेवलपर SEO टूल।' },
+        { icon: Sparkles, title: '1,320+ कार्यात्मक टूल', desc: 'वित्त, कर, इंजीनियरिंग, रसायन, निर्माण, स्वास्थ्य, गणित, सांख्यिकी, रंग, इमेज, फ़ाइल और डेवलपर SEO टूल।' },
         { icon: ShieldCheck, title: 'शून्य eval() सुरक्षा', desc: 'सुरक्षित रिकर्सिव-डिसेंट गणित इंजन के साथ ब्राउज़र-लोकल Web Crypto हैशिंग और Canvas प्रोसेसिंग।' },
         { icon: FileCode2, title: 'चरण-दर-चरण पारदर्शिता', desc: 'हर टूल पृष्ठ पर सूत्र, मान प्रतिस्थापन, ब्रेकडाउन, उदाहरण और व्यावहारिक सीमाएँ।' },
         { icon: FolderTree, title: 'मल्टी-साइटमैप SEO संरचना', desc: 'विभाजित XML साइटमैप (<= 500 URL/फ़ाइल), Schema.org JSON-LD और सटीक hreflang टैग।' },
       ]
     : [
-        { icon: Sparkles, title: '1,000+ Functional Tools', desc: 'Finance, Tax, Engineering, Chemistry, Construction, Health, Math, Statistics, Color, Image, File, and Developer SEO tools.' },
+        { icon: Sparkles, title: '1,320+ Functional Tools', desc: 'Finance, Tax, Engineering, Chemistry, Construction, Health, Math, Statistics, Color, Image, File, Media, and Developer SEO tools.' },
         { icon: ShieldCheck, title: 'Zero eval() Security', desc: 'Deterministic recursive-descent math engine plus client-only Web Crypto hashing and Canvas processing.' },
         { icon: FileCode2, title: 'Step-by-Step Transparency', desc: 'Formulas, substituted numbers, breakdowns, worked examples, and clinical/financial limitations on every tool page.' },
         { icon: FolderTree, title: 'Multi-Sitemap SEO Architecture', desc: 'Chunked XML sitemaps (<= 500 URLs/file), JSON-LD Schema.org graphs, and strict hreflang validation.' },
@@ -577,8 +633,8 @@ export const FeaturesPage: React.FC<StaticPageProps> = ({ locale, dict }) => {
         </h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
           {isHi
-            ? 'Cloudflare Pages पर ₹0 लागत में चलते हुए उच्च सटीकता और स्पष्टता प्रदान करने के लिए निर्मित।'
-            : 'Built to run at ₹0 cost on Cloudflare Pages while delivering institutional-grade clarity.'}
+            ? 'स्पष्टता, सटीकता और तेज़ ब्राउज़र प्रदर्शन प्रदान करने के लिए निर्मित।'
+            : 'Built for browser-local speed, technical auditability, and institutional-grade clarity.'}
         </p>
       </header>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -599,26 +655,37 @@ export const FeaturesPage: React.FC<StaticPageProps> = ({ locale, dict }) => {
 
 export const WhyChooseUsPage: React.FC<StaticPageProps> = ({ locale, dict }) => {
   const isHi = locale === 'hi';
+  const whyTitle = isHi ? `${dict.siteName} क्यों चुनें?` : `Why Choose ${dict.siteName}?`;
+  const whyDesc = isHi
+    ? 'गोपनीयता-प्रथम, विज्ञापन-मुक्त, मोबाइल-अनुकूल और पारदर्शी गणितीय गणनाएँ।'
+    : 'Privacy-first, ad-clean, mobile-friendly, open mathematical derivations at zero subscription cost.';
+  const whyPath = buildLocalizedPath('/why-choose-us', locale);
+
   useSeoHead({
-    title: isHi ? `${dict.siteName} क्यों चुनें?` : `Why Choose ${dict.siteName}?`,
-    description: isHi
-      ? 'गोपनीयता-प्रथम, विज्ञापन-मुक्त, एंड्रॉइड मोबाइल-अनुकूल और ₹0 लागत पर पारदर्शी गणितीय गणनाएँ।'
-      : 'Privacy-first, ad-clean, Android mobile-friendly, open mathematical derivations at zero subscription cost.',
-    canonicalPath: buildLocalizedPath('/why-choose-us', locale),
+    title: whyTitle,
+    description: whyDesc,
+    canonicalPath: whyPath,
+    jsonLd: buildPageJsonLd({
+      title: whyTitle,
+      description: whyDesc,
+      canonicalPath: whyPath,
+      locale,
+      pageType: 'WebPage',
+    }),
   });
 
   const rows = isHi
     ? [
         ['गोपनीयता और शून्य ट्रैकिंग', 'बिना किसी विज्ञापन ट्रैकर या इनपुट लॉगिंग के 100% ब्राउज़र-लोकल निष्पादन।'],
         ['सत्यापित परीक्षण कवरेज', 'स्वचालित रजिस्ट्री सत्यापन हर डिफ़ॉल्ट और उदाहरण गणना की पुष्टि करता है।'],
-        ['मोबाइल-फ़र्स्ट एंड्रॉइड डिज़ाइन', 'सिंगल-कॉलम रिस्पॉन्सिव कार्ड, 44px टच बटन और तेज़ नेविगेशन।'],
-        ['हिन्दी भाषा समर्थन', '1,000+ टूल में हिन्दी नेविगेशन, त्रुटि संदेश और टूल शीर्षक व सारांश।'],
+        ['मोबाइल-फ़र्स्ट डिज़ाइन', 'सिंगल-कॉलम रिस्पॉन्सिव कार्ड, 44px टच बटन और तेज़ नेविगेशन।'],
+        ['हिन्दी भाषा समर्थन', '1,320+ टूल में हिन्दी नेविगेशन, त्रुटि संदेश और टूल शीर्षक व सारांश।'],
       ]
     : [
         ['Privacy & Zero Tracking', '100% browser-local execution with zero ad-tech pixels or input logging.'],
         ['Verified Test Coverage', 'Automated registry validation verifies every single default and worked example output.'],
-        ['Mobile-First Android Design', 'Single-column responsive cards, 44px touch targets, and bottom quick bar without horizontal overflow.'],
-        ['Hindi Accessibility', 'Native Hindi interface navigation and localized titles/summaries across 1,000+ tools.'],
+        ['Mobile-First Responsive Design', 'Single-column responsive cards, 44px touch targets, and bottom quick bar without horizontal overflow.'],
+        ['Hindi Accessibility', 'Native Hindi interface navigation and localized titles/summaries across 1,320+ tools.'],
       ];
 
   return (
@@ -664,12 +731,23 @@ export const HtmlSitemapPage: React.FC<StaticPageProps> = ({ locale, dict, navig
   const visible = filtered.slice((safePage - 1) * perPage, safePage * perPage);
   const xmlToolChunks = Math.max(1, Math.ceil(published.length / 500));
 
+  const sitemapTitle = isHi ? `HTML साइटमैप और निर्देशिका सूची | ${dict.siteName}` : `HTML Sitemap & Directory Index | ${dict.siteName}`;
+  const sitemapDesc = isHi
+    ? `WORLD CALCULATOR के सभी स्टैटिक पेज, 16 श्रेणियाँ, ${published.length} टूल और विभाजित XML साइटमैप लिंक की संपूर्ण HTML साइटमैप सूची।`
+    : `Complete WORLD CALCULATOR HTML sitemap covering all static pages, 16 categories, ${published.length} tools, and chunked XML sitemap links.`;
+  const sitemapPath = buildLocalizedPath('/sitemap', locale);
+
   useSeoHead({
-    title: isHi ? `HTML साइटमैप और निर्देशिका सूची | ${dict.siteName}` : `HTML Sitemap & Directory Index | ${dict.siteName}`,
-    description: isHi
-      ? `सभी स्टैटिक पेज, 16 श्रेणियाँ, ${published.length} टूल और विभाजित XML साइटमैप लिंक की संपूर्ण HTML साइटमैप सूची।`
-      : `Complete HTML sitemap covering all static pages, 16 categories, ${published.length} tools, and chunked XML sitemap links.`,
-    canonicalPath: buildLocalizedPath('/sitemap', locale),
+    title: sitemapTitle,
+    description: sitemapDesc,
+    canonicalPath: sitemapPath,
+    jsonLd: buildPageJsonLd({
+      title: sitemapTitle,
+      description: sitemapDesc,
+      canonicalPath: sitemapPath,
+      locale,
+      pageType: 'CollectionPage',
+    }),
   });
 
   const handleNav = (e: React.MouseEvent, path: string) => {

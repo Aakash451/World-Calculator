@@ -43,7 +43,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
               </h2>
             </div>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              The rest of Omni Tools Pro remains available offline. Try retrying this view or returning to the homepage.
+              The rest of WORLD CALCULATOR remains available locally in your browser. Try retrying this view or returning to the homepage.
             </p>
             {this.state.message && (
               <div className="rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-3 py-2 text-xs font-mono text-slate-600 dark:text-slate-400 break-words">
