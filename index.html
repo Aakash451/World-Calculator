@@ -1,30 +1,31 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#06070a" />
+    <meta name="theme-color" content="#232428" />
     <meta name="robots" content="index, follow" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/logo.svg" />
-    <title>WORLD CALCULATOR — Online Calculators, Converters, Video, Audio &amp; Image Tools</title>
+    <title>WORLD CALCULATOR — Online Calculators, Converters, Typing Master &amp; Creator Tools</title>
     <meta
       name="description"
-      content="WORLD CALCULATOR provides 1,320+ free browser-local precision calculators, unit converters, authorized video downloaders, Web Audio HD/3D/6D/8D song editors, and image editors."
+      content="WORLD CALCULATOR provides 1,400+ free browser-local precision calculators, unit converters, Typing Master, YouTube creator tools, Word &amp; PDF converters, WhatsApp links, Username tools, and media studios."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="WORLD CALCULATOR" />
-    <meta property="og:title" content="WORLD CALCULATOR — Online Calculators, Converters, Video, Audio &amp; Image Tools" />
+    <meta property="og:title" content="WORLD CALCULATOR — Online Calculators, Converters, Typing Master &amp; Creator Tools" />
     <meta
       property="og:description"
-      content="WORLD CALCULATOR provides 1,320+ free browser-local precision calculators, unit converters, authorized video downloaders, Web Audio HD/3D/6D/8D song editors, and image editors."
+      content="WORLD CALCULATOR provides 1,400+ free browser-local precision calculators, unit converters, Typing Master, YouTube creator tools, Word &amp; PDF converters, WhatsApp links, Username tools, and media studios."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="WORLD CALCULATOR — Online Calculators, Converters, Video, Audio &amp; Image Tools" />
+    <meta name="twitter:title" content="WORLD CALCULATOR — Online Calculators, Converters, Typing Master &amp; Creator Tools" />
     <meta
       name="twitter:description"
-      content="WORLD CALCULATOR provides 1,320+ free browser-local precision calculators, unit converters, authorized video downloaders, Web Audio HD/3D/6D/8D song editors, and image editors."
+      content="WORLD CALCULATOR provides 1,400+ free browser-local precision calculators, unit converters, Typing Master, YouTube creator tools, Word &amp; PDF converters, WhatsApp links, Username tools, and media studios."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -36,10 +37,10 @@
       (function () {
         try {
           var theme = localStorage.getItem('wc-theme');
-          if (theme === 'light') {
-            document.documentElement.classList.remove('dark');
-          } else {
+          if (theme === 'dark') {
             document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
           }
         } catch (e) {}
       })();
@@ -50,23 +51,23 @@
         "@graph": [
           {
             "@type": "Organization",
-            "@id": "https://ais-pre-l3oghzowys7qiovhtsvwjw-20605361064.asia-east1.run.app/#organization",
+            "@id": "https://world-calculator.aakashsuryavanshi834.workers.dev/#organization",
             "name": "WORLD CALCULATOR",
-            "url": "https://ais-pre-l3oghzowys7qiovhtsvwjw-20605361064.asia-east1.run.app/",
-            "logo": "https://ais-pre-l3oghzowys7qiovhtsvwjw-20605361064.asia-east1.run.app/logo.svg",
+            "url": "https://world-calculator.aakashsuryavanshi834.workers.dev/",
+            "logo": "https://world-calculator.aakashsuryavanshi834.workers.dev/logo.svg",
             "email": "aakashsuryavanshi860@gmail.com"
           },
           {
             "@type": "WebSite",
-            "@id": "https://ais-pre-l3oghzowys7qiovhtsvwjw-20605361064.asia-east1.run.app/#website",
+            "@id": "https://world-calculator.aakashsuryavanshi834.workers.dev/#website",
             "name": "WORLD CALCULATOR",
-            "url": "https://ais-pre-l3oghzowys7qiovhtsvwjw-20605361064.asia-east1.run.app/",
+            "url": "https://world-calculator.aakashsuryavanshi834.workers.dev/",
             "publisher": {
-              "@id": "https://ais-pre-l3oghzowys7qiovhtsvwjw-20605361064.asia-east1.run.app/#organization"
+              "@id": "https://world-calculator.aakashsuryavanshi834.workers.dev/#organization"
             },
             "potentialAction": {
               "@type": "SearchAction",
-              "target": "https://ais-pre-l3oghzowys7qiovhtsvwjw-20605361064.asia-east1.run.app/calculators?q={search_term_string}",
+              "target": "https://world-calculator.aakashsuryavanshi834.workers.dev/calculators?q={search_term_string}",
               "query-input": "required name=search_term_string"
             }
           },
@@ -76,7 +77,7 @@
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "All",
             "isAccessibleForFree": true,
-            "description": "Free browser-local precision calculators, unit converters, authorized video downloaders, Web Audio HD/3D/6D/8D song editors, and HTML5 Canvas image editors.",
+            "description": "Free browser-local precision calculators, unit converters, Typing Master, YouTube creator tools, Word & PDF converters, WhatsApp links, Username tools, and media studios.",
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -87,7 +88,7 @@
       }
     </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 dark:bg-[#06070a] dark:text-zinc-100 antialiased selection:bg-sky-600 selection:text-white">
+  <body class="bg-[#FFFFFF] text-[#38678B] dark:bg-[#0d1117] dark:text-zinc-100 antialiased selection:bg-[#4C95D5] selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

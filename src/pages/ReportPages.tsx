@@ -161,7 +161,7 @@ const ReportSubmissionForm: React.FC<ReportFormProps> = ({
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
               href={mailtoHref}
-              className="min-h-[42px] px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
+              className="min-h-[42px] px-4 py-2 rounded-xl bg-[#4C95D5] hover:bg-[#38678B] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
             >
               <Mail className="w-4 h-4" />
               <span>{isHi ? `सीधा ईमेल: ${TARGET_EMAIL}` : `Email ${TARGET_EMAIL}`}</span>
@@ -306,7 +306,7 @@ const ReportSubmissionForm: React.FC<ReportFormProps> = ({
             <button
               type="submit"
               disabled={submitting}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#4C95D5] hover:bg-[#38678B] disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
             >
               <Send className="w-4 h-4" />
               <span>{submitting ? (isHi ? 'भेजा जा रहा है...' : 'Submitting...') : submitLabel}</span>

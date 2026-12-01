@@ -141,6 +141,46 @@ export const CATEGORIES: CategoryDefinition[] = [
     resultLayout: 'mathematics',
     iconName: 'Compass',
   },
+  {
+    id: 'typing-master',
+    slug: 'typing-master',
+    name: 'Typing Master & Speed Tutor',
+    description: 'Interactive QWERTY typing tutor with finger-zone highlights, Beginner/Intermediate/Advanced drills, English & Hindi practice, and timed WPM tests.',
+    resultLayout: 'text-utilities',
+    iconName: 'Keyboard',
+  },
+  {
+    id: 'youtube-tools',
+    slug: 'youtube-tools',
+    name: 'YouTube Creator & SEO Tools',
+    description: 'YouTube title, description, tags, hashtags, SEO checkers, Shorts copy, scripts, chapters, checklists, and channel planning tools.',
+    resultLayout: 'text-utilities',
+    iconName: 'Youtube',
+  },
+  {
+    id: 'pdf-word-tools',
+    slug: 'pdf-word-tools',
+    name: 'Word & PDF Converter Tools',
+    description: 'Browser-local Word (.docx) to PDF, PDF to Word (.docx), PDF to text, compression, page counting, inspection, and cross-linked PDF workbench tools.',
+    resultLayout: 'file-utilities',
+    iconName: 'FileText',
+  },
+  {
+    id: 'whatsapp-tools',
+    slug: 'whatsapp-tools',
+    name: 'WhatsApp Link & Text Utilities',
+    description: 'Official wa.me link builder, click-to-chat, QR codes, E.164 country codes, bold/italic/strikethrough/stylish text, and message templates.',
+    resultLayout: 'developer-utilities',
+    iconName: 'MessageCircle',
+  },
+  {
+    id: 'username-tools',
+    slug: 'username-tools',
+    name: 'Username & Social Media Utilities',
+    description: 'Gaming, Instagram, YouTube, TikTok, Facebook, X, and brand username generators with format validation, character cleaner, and handle tools.',
+    resultLayout: 'text-utilities',
+    iconName: 'AtSign',
+  },
 ];
 
 // Combined Phase 1 (30 core tools) + Phase 2 (1,000+ tools) central registry

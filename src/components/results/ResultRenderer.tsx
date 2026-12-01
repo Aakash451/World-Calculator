@@ -48,6 +48,21 @@ const OmniAudioStudioWorkbench = lazy(() =>
 const OmniImageStudioWorkbench = lazy(() =>
   import('./OmniImageStudioWorkbench').then((m) => ({ default: m.OmniImageStudioWorkbench }))
 );
+const TypingMasterWorkbench = lazy(() =>
+  import('./TypingMasterWorkbench').then((m) => ({ default: m.TypingMasterWorkbench }))
+);
+const YoutubeCreatorWorkbench = lazy(() =>
+  import('./YoutubeCreatorWorkbench').then((m) => ({ default: m.YoutubeCreatorWorkbench }))
+);
+const PdfWordWorkbench = lazy(() =>
+  import('./PdfWordWorkbench').then((m) => ({ default: m.PdfWordWorkbench }))
+);
+const WhatsappToolsWorkbench = lazy(() =>
+  import('./WhatsappToolsWorkbench').then((m) => ({ default: m.WhatsappToolsWorkbench }))
+);
+const UsernameToolsWorkbench = lazy(() =>
+  import('./UsernameToolsWorkbench').then((m) => ({ default: m.UsernameToolsWorkbench }))
+);
 
 export const InteractiveWorkbenchSlot: React.FC<{ result: DetailedCalculationResult }> = ({ result }) => {
   if (!result.interactiveWidget) return null;
@@ -96,6 +111,21 @@ export const InteractiveWorkbenchSlot: React.FC<{ result: DetailedCalculationRes
       {result.interactiveWidget === 'omni-image-studio' && (
         <OmniImageStudioWorkbench preset={result.interactivePreset} />
       )}
+      {result.interactiveWidget === 'typing-master' && (
+        <TypingMasterWorkbench preset={result.interactivePreset} />
+      )}
+      {result.interactiveWidget === 'youtube-studio' && (
+        <YoutubeCreatorWorkbench preset={result.interactivePreset} />
+      )}
+      {result.interactiveWidget === 'pdf-word-studio' && (
+        <PdfWordWorkbench preset={result.interactivePreset} />
+      )}
+      {result.interactiveWidget === 'whatsapp-studio' && (
+        <WhatsappToolsWorkbench preset={result.interactivePreset} />
+      )}
+      {result.interactiveWidget === 'username-studio' && (
+        <UsernameToolsWorkbench preset={result.interactivePreset} />
+      )}
     </Suspense>
   );
 };
@@ -112,12 +142,12 @@ const MetricGrid: React.FC<{ metrics: DetailedCalculationResult['secondaryMetric
         key={m.label}
         className={`p-3.5 rounded-lg border ${
           m.highlight
-            ? 'border-blue-400 dark:border-blue-700 bg-blue-50 dark:bg-blue-950/40'
-            : 'border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/70'
+            ? 'border-[#4C95D5] dark:border-sky-700 bg-[#EAF5FA] dark:bg-sky-950/40'
+            : 'border-[#B8D7EE] dark:border-slate-700 bg-[#FFFFFF] dark:bg-slate-950/70'
         }`}
       >
-        <div className="text-xs font-medium text-slate-700 dark:text-slate-300">{m.label}</div>
-        <div className="mt-1 font-mono text-sm sm:text-base font-bold text-slate-950 dark:text-white tabular-nums break-words">
+        <div className="text-xs font-medium text-[#38678B] dark:text-slate-300">{m.label}</div>
+        <div className="mt-1 font-mono text-sm sm:text-base font-bold text-[#232428] dark:text-white tabular-nums break-words">
           {m.value}
         </div>
       </div>
@@ -126,12 +156,12 @@ const MetricGrid: React.FC<{ metrics: DetailedCalculationResult['secondaryMetric
 );
 
 const PrimaryBanner: React.FC<{ primary: DetailedCalculationResult['primary'] }> = ({ primary }) => (
-  <div className="rounded-xl bg-blue-700 dark:bg-blue-800 text-white p-5 border border-blue-800 dark:border-blue-600 shadow-xs">
-    <div className="text-xs font-semibold text-blue-100">{primary.label}</div>
+  <div className="rounded-xl bg-[#4C95D5] dark:bg-sky-700 text-[#FFFFFF] p-5 border border-[#38678B] dark:border-sky-600 shadow-xs">
+    <div className="text-xs font-semibold text-[#EAF5FA]">{primary.label}</div>
     <div className="mt-1 text-2xl sm:text-3xl font-bold font-mono tracking-tight tabular-nums break-words">
       {primary.value}
     </div>
-    {primary.subtitle && <p className="mt-1.5 text-xs sm:text-sm text-blue-50">{primary.subtitle}</p>}
+    {primary.subtitle && <p className="mt-1.5 text-xs sm:text-sm text-[#EAF5FA]">{primary.subtitle}</p>}
   </div>
 );
 
@@ -343,6 +373,7 @@ export const TextUtilityResultView: React.FC<ResultProps> = ({ result, dict }) =
   return (
     <div>
       <PrimaryBanner primary={result.primary} />
+      <InteractiveWorkbenchSlot result={result} />
       <MetricGrid metrics={result.secondaryMetrics} />
 
       {result.textPayload?.variants && (
@@ -435,8 +466,8 @@ export const ImageUtilityResultView: React.FC<ResultProps> = ({ result, dict }) 
 export const FileUtilityResultView: React.FC<ResultProps> = ({ result, dict }) => (
   <div>
     <PrimaryBanner primary={result.primary} />
-    <MetricGrid metrics={result.secondaryMetrics} />
     <InteractiveWorkbenchSlot result={result} />
+    <MetricGrid metrics={result.secondaryMetrics} />
     <CommonResultDetails result={result} dict={dict} />
   </div>
 );

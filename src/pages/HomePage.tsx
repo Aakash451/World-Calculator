@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ArrowRight, Bookmark, Clock, Film, Image as ImageIcon, Music, Sparkles } from 'lucide-react';
+import { ArrowRight, AtSign, Bookmark, Clock, FileText, Film, Image as ImageIcon, Keyboard, MessageCircle, Music, Sparkles, Youtube } from 'lucide-react';
 import { CATEGORIES } from '../core/registry';
 import { Locale, ToolDefinition } from '../core/types';
 import { TranslationDictionary } from '../core/i18n/en';
@@ -17,6 +17,7 @@ interface HomePageProps {
 }
 
 const POPULAR_IDS = [
+  'typing-master',
   'omni-youtube-downloader',
   'omni-hd-song-editor',
   'omni-8d-audio-editor',
@@ -25,7 +26,6 @@ const POPULAR_IDS = [
   'percentage-calculator',
   'age-calculator',
   'bmi-calculator',
-  'json-formatter',
   'qr-code-generator',
 ];
 
@@ -144,6 +144,39 @@ export const HomePage: React.FC<HomePageProps> = ({ tools, locale, dict, navigat
     },
   ];
 
+  const productivitySuites = [
+    {
+      title: locale === 'hi' ? 'टाइपिंग मास्टर' : 'Typing Master',
+      desc: locale === 'hi' ? 'विज़ुअल कीबोर्ड, WPM और 13 पाठ' : 'Visual keyboard, live WPM & 13 lessons',
+      path: '/typing-master',
+      icon: Keyboard,
+    },
+    {
+      title: locale === 'hi' ? 'YouTube क्रिएटर (35)' : 'YouTube Studio (35)',
+      desc: locale === 'hi' ? 'शीर्षक, टैग, SEO और कमाई टूल' : 'Titles, tags, SEO & earnings tools',
+      path: '/category/youtube-tools',
+      icon: Youtube,
+    },
+    {
+      title: locale === 'hi' ? 'Word और PDF (9+10)' : 'Word & PDF (9+10)',
+      desc: locale === 'hi' ? 'PDF ⇄ DOCX, इमेज और कम्प्रेशन' : 'PDF ⇄ Word DOCX, image & compress',
+      path: '/category/pdf-word-tools',
+      icon: FileText,
+    },
+    {
+      title: locale === 'hi' ? 'WhatsApp टूल (14)' : 'WhatsApp Tools (14)',
+      desc: locale === 'hi' ? 'wa.me लिंक, QR कोड और फ़ॉन्ट्स' : 'wa.me links, QR codes & formatting',
+      path: '/category/whatsapp-tools',
+      icon: MessageCircle,
+    },
+    {
+      title: locale === 'hi' ? 'यूज़रनेम टूल (18)' : 'Username Tools (18)',
+      desc: locale === 'hi' ? 'Instagram, YouTube और गेमिंग हैंडल' : 'Instagram, YouTube & gaming handles',
+      path: '/category/username-tools',
+      icon: AtSign,
+    },
+  ];
+
   return (
     <div className="py-6 sm:py-8 px-4 sm:px-6 lg:px-0 space-y-10">
       {/* Above-the-fold Hero + Blank Calculator */}
@@ -154,21 +187,24 @@ export const HomePage: React.FC<HomePageProps> = ({ tools, locale, dict, navigat
 
         <div className="xl:col-span-6 space-y-6">
           <div className="space-y-3">
-            <div className="text-xs font-mono font-semibold tracking-wider uppercase text-sky-600 dark:text-sky-400">
-              {locale === 'hi'
-                ? `${publishedTools.length.toLocaleString('en-US')} सक्रिय टूल · ${activeCategories.length} श्रेणियाँ · ₹0 ब्राउज़र-निजी`
-                : `${publishedTools.length.toLocaleString('en-US')} Active Tools · 4 Media Studios · ₹0 Browser-Local`}
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold tracking-wider uppercase text-[#4C95D5]">
+              <span className="w-2 h-2 rounded-full bg-[#F5B82E]" aria-hidden="true" />
+              <span>
+                {locale === 'hi'
+                  ? `${publishedTools.length.toLocaleString('en-US')} सक्रिय टूल · ${activeCategories.length} श्रेणियाँ · ₹0 ब्राउज़र-निजी`
+                  : `${publishedTools.length.toLocaleString('en-US')} Active Tools · ${activeCategories.length} Categories · ₹0 Browser-Local`}
+              </span>
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl xl:text-4xl font-bold tracking-tight text-slate-950 dark:text-white text-balance leading-tight">
+            <h1 className="font-display text-2xl sm:text-3xl xl:text-4xl font-bold tracking-tight text-[#38678B] dark:text-white text-balance leading-tight">
               {dict.home.heroTitle}
             </h1>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-zinc-300">
+            <p className="text-sm sm:text-base leading-relaxed text-[#38678B]/90 dark:text-zinc-300">
               {dict.home.heroSubtitle}
             </p>
           </div>
 
-          <div className="border-t border-slate-300 dark:border-zinc-800 pt-5">
-            <h2 className="text-sm font-semibold text-slate-950 dark:text-zinc-100 mb-3">
+          <div className="border-t border-[#4C95D5]/25 dark:border-zinc-800 pt-5">
+            <h2 className="text-sm font-semibold text-[#38678B] dark:text-zinc-100 mb-3">
               {dict.home.popularTools}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -179,12 +215,12 @@ export const HomePage: React.FC<HomePageProps> = ({ tools, locale, dict, navigat
                     key={tool.id}
                     href={tool.canonicalUrl}
                     onClick={(e) => handleLink(e, tool.canonicalUrl)}
-                    className="min-h-[46px] px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-800 bg-white dark:bg-[#0d1017] shadow-xs hover:border-sky-500 transition-colors flex items-center justify-between gap-2 group"
+                    className="min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#4C95D5]/30 dark:border-zinc-800 bg-[#FFFFFF] dark:bg-[#0d1017] shadow-xs hover:border-[#4C95D5] hover:bg-[#EAF5FA]/50 transition-colors flex items-center justify-between gap-2 group"
                   >
-                    <span className="text-[13px] leading-snug font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 truncate">
+                    <span className="text-[13px] leading-snug font-semibold text-[#38678B] dark:text-zinc-100 group-hover:text-[#4C95D5] truncate">
                       {loc.name}
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400 group-hover:text-sky-600 dark:group-hover:text-sky-400 shrink-0" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#4C95D5] shrink-0" />
                   </a>
                 );
               })}
@@ -193,14 +229,57 @@ export const HomePage: React.FC<HomePageProps> = ({ tools, locale, dict, navigat
         </div>
       </section>
 
+      {/* Typing, YouTube, Word/PDF, WhatsApp & Username Quick Suites */}
+      <section aria-labelledby="creator-suites-heading" className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#4C95D5]/25 dark:border-zinc-800 pb-3">
+          <div>
+            <h2 id="creator-suites-heading" className="font-display text-xl sm:text-2xl font-bold text-[#38678B] dark:text-white">
+              {locale === 'hi' ? 'टाइपिंग, क्रिएटर, PDF और सोशल यूटिलिटी स्टूडियो' : 'Typing, Creator, Document & Social Suites'}
+            </h2>
+            <p className="text-xs sm:text-sm text-[#38678B]/85 dark:text-zinc-400 mt-1">
+              {locale === 'hi'
+                ? '77 नए ब्राउज़र-लोकल टूल: विज़ुअल टाइपिंग मास्टर, YouTube क्रिएटर सूट, Word ⇄ PDF, WhatsApp QR व यूज़रनेम स्टूडियो।'
+                : '77 dedicated client-side tools covering Visual Typing Master, YouTube Creator SEO, Word ⇄ PDF conversion, WhatsApp links & QR, and social usernames.'}
+            </p>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+          {productivitySuites.map((item) => {
+            const Icon = item.icon;
+            return (
+              <a
+                key={item.path}
+                href={item.path}
+                onClick={(e) => handleLink(e, item.path)}
+                className="rounded-2xl border border-[#4C95D5]/30 dark:border-zinc-800 bg-[#EAF5FA]/70 dark:bg-[#0d1017] hover:bg-[#EAF5FA] hover:border-[#4C95D5] p-4 flex flex-col justify-between gap-3 transition-colors group"
+              >
+                <div className="space-y-2">
+                  <div className="w-9 h-9 rounded-xl bg-[#FFFFFF] dark:bg-zinc-900 border border-[#4C95D5]/30 flex items-center justify-center">
+                    <Icon className="w-4 h-4 text-[#4C95D5]" />
+                  </div>
+                  <h3 className="font-display text-sm font-bold text-[#38678B] dark:text-white group-hover:text-[#4C95D5]">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#38678B]/85 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
+                </div>
+                <span className="text-xs font-semibold text-[#4C95D5] inline-flex items-center gap-1">
+                  <span>{locale === 'hi' ? 'खोलें' : 'Launch'}</span>
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Dedicated 4-Studio Launch Grid */}
       <section aria-labelledby="studios-heading" className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-300 dark:border-zinc-800 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#4C95D5]/25 dark:border-zinc-800 pb-3">
           <div>
-            <h2 id="studios-heading" className="font-display text-xl sm:text-2xl font-bold text-slate-950 dark:text-white">
+            <h2 id="studios-heading" className="font-display text-xl sm:text-2xl font-bold text-[#38678B] dark:text-white">
               {locale === 'hi' ? 'वीडियो, ऑडियो व इमेज क्रिएटिव स्टूडियो' : 'Video, Audio & Image Creative Studios'}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-700 dark:text-zinc-400 mt-1">
+            <p className="text-xs sm:text-sm text-[#38678B]/85 dark:text-zinc-400 mt-1">
               {locale === 'hi'
                 ? '40 समर्पित मीडिया टूल — हर टूल अपने स्थायी SEO URL, लाइव प्रीव्यू और डाउनलोड बटन के साथ।'
                 : '40 dedicated media studio tools — each with its own permanent URL, live browser preview, and working download output.'}
@@ -214,36 +293,36 @@ export const HomePage: React.FC<HomePageProps> = ({ tools, locale, dict, navigat
             return (
               <div
                 key={suite.title}
-                className="rounded-2xl border border-slate-300 dark:border-zinc-800 bg-white dark:bg-[#0d1017] p-5 flex flex-col justify-between gap-4"
+                className="rounded-2xl border border-[#4C95D5]/30 dark:border-zinc-800 bg-[#FFFFFF] dark:bg-[#0d1017] p-5 flex flex-col justify-between gap-4 shadow-xs"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-base font-bold text-slate-950 dark:text-white inline-flex items-center gap-2">
-                      <Icon className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
+                    <h3 className="font-display text-base font-bold text-[#38678B] dark:text-white inline-flex items-center gap-2">
+                      <Icon className="w-4 h-4 text-[#4C95D5] shrink-0" />
                       <span>{suite.title}</span>
                     </h3>
                     <a
                       href={suite.primaryPath}
                       onClick={(e) => handleLink(e, suite.primaryPath)}
-                      className="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1 shrink-0"
+                      className="text-xs font-semibold text-[#4C95D5] hover:text-[#38678B] hover:underline inline-flex items-center gap-1 shrink-0"
                     >
                       <span>{locale === 'hi' ? 'खोलें' : 'Open Studio'}</span>
                       <ArrowRight className="w-3 h-3" />
                     </a>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">{suite.subtitle}</p>
+                  <p className="text-xs text-[#38678B]/85 dark:text-zinc-400 leading-relaxed">{suite.subtitle}</p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200 dark:border-zinc-800/80">
+                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#4C95D5]/20 dark:border-zinc-800/80">
                   {suite.links.map((lnk) => (
                     <a
                       key={lnk.path}
                       href={lnk.path}
                       onClick={(e) => handleLink(e, lnk.path)}
-                      className="px-3 py-2 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-[#06070a] hover:border-sky-500 text-xs font-semibold text-slate-800 dark:text-zinc-200 hover:text-sky-600 dark:hover:text-sky-400 flex items-center justify-between gap-1.5 truncate transition-colors"
+                      className="px-3 py-2 rounded-lg border border-[#4C95D5]/25 dark:border-zinc-800 bg-[#EAF5FA]/70 dark:bg-[#06070a] hover:border-[#4C95D5] text-xs font-semibold text-[#38678B] dark:text-zinc-200 hover:text-[#4C95D5] flex items-center justify-between gap-1.5 truncate transition-colors"
                     >
                       <span className="truncate">{lnk.label}</span>
-                      <ArrowRight className="w-3 h-3 shrink-0 opacity-70" />
+                      <ArrowRight className="w-3 h-3 shrink-0 opacity-75 text-[#4C95D5]" />
                     </a>
                   ))}
                 </div>
@@ -257,13 +336,13 @@ export const HomePage: React.FC<HomePageProps> = ({ tools, locale, dict, navigat
       {(favoriteTools.length > 0 || recentTools.length > 0) && (
         <section aria-label={locale === 'hi' ? 'सहेजे गए और हालिया टूल' : 'Saved and Recently Used Tools'} className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {favoriteTools.length > 0 && (
-            <div className="rounded-2xl border border-slate-300 dark:border-zinc-800 bg-white dark:bg-[#0d1017] p-5 shadow-xs space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-2.5">
-                <h2 className="font-display text-base font-bold text-slate-950 dark:text-white inline-flex items-center gap-2">
-                  <Bookmark className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+            <div className="rounded-2xl border border-[#4C95D5]/30 dark:border-zinc-800 bg-[#FFFFFF] dark:bg-[#0d1017] p-5 shadow-xs space-y-3">
+              <div className="flex items-center justify-between border-b border-[#4C95D5]/20 dark:border-zinc-800 pb-2.5">
+                <h2 className="font-display text-base font-bold text-[#38678B] dark:text-white inline-flex items-center gap-2">
+                  <Bookmark className="w-4 h-4 text-[#F5B82E]" />
                   <span>{locale === 'hi' ? 'सहेजे गए पसंदीदा टूल' : 'Saved Favorites'}</span>
                 </h2>
-                <span className="font-mono text-xs font-semibold text-slate-700 dark:text-zinc-400 tabular-nums">
+                <span className="font-mono text-xs font-semibold text-[#38678B]/80 dark:text-zinc-400 tabular-nums">
                   {favoriteTools.length}
                 </span>
               </div>
@@ -275,10 +354,10 @@ export const HomePage: React.FC<HomePageProps> = ({ tools, locale, dict, navigat
                       key={tool.id}
                       href={tool.canonicalUrl}
                       onClick={(e) => handleLink(e, tool.canonicalUrl)}
-                      className="px-3 py-2 rounded-lg border border-slate-300 dark:border-zinc-800 bg-slate-50 dark:bg-[#06070a] hover:border-sky-500 text-xs font-semibold text-slate-900 dark:text-zinc-100 hover:text-sky-600 dark:hover:text-sky-400 flex items-center justify-between gap-2 truncate"
+                      className="px-3 py-2 rounded-lg border border-[#4C95D5]/25 dark:border-zinc-800 bg-[#EAF5FA]/70 dark:bg-[#06070a] hover:border-[#4C95D5] text-xs font-semibold text-[#38678B] dark:text-zinc-100 hover:text-[#4C95D5] flex items-center justify-between gap-2 truncate"
                     >
                       <span className="truncate">{loc.name}</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#4C95D5] shrink-0" />
                     </a>
                   );
                 })}
@@ -287,13 +366,13 @@ export const HomePage: React.FC<HomePageProps> = ({ tools, locale, dict, navigat
           )}
 
           {recentTools.length > 0 && (
-            <div className="rounded-2xl border border-slate-300 dark:border-zinc-800 bg-white dark:bg-[#0d1017] p-5 shadow-xs space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-2.5">
-                <h2 className="font-display text-base font-bold text-slate-950 dark:text-white inline-flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+            <div className="rounded-2xl border border-[#4C95D5]/30 dark:border-zinc-800 bg-[#FFFFFF] dark:bg-[#0d1017] p-5 shadow-xs space-y-3">
+              <div className="flex items-center justify-between border-b border-[#4C95D5]/20 dark:border-zinc-800 pb-2.5">
+                <h2 className="font-display text-base font-bold text-[#38678B] dark:text-white inline-flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-[#4C95D5]" />
                   <span>{locale === 'hi' ? 'हाल ही में उपयोग किए गए' : 'Recently Used'}</span>
                 </h2>
-                <span className="font-mono text-xs font-semibold text-slate-700 dark:text-zinc-400 tabular-nums">
+                <span className="font-mono text-xs font-semibold text-[#38678B]/80 dark:text-zinc-400 tabular-nums">
                   {recentTools.length}
                 </span>
               </div>
@@ -305,10 +384,10 @@ export const HomePage: React.FC<HomePageProps> = ({ tools, locale, dict, navigat
                       key={tool.id}
                       href={tool.canonicalUrl}
                       onClick={(e) => handleLink(e, tool.canonicalUrl)}
-                      className="px-3 py-2 rounded-lg border border-slate-300 dark:border-zinc-800 bg-slate-50 dark:bg-[#06070a] hover:border-sky-500 text-xs font-semibold text-slate-900 dark:text-zinc-100 hover:text-sky-600 dark:hover:text-sky-400 flex items-center justify-between gap-2 truncate"
+                      className="px-3 py-2 rounded-lg border border-[#4C95D5]/25 dark:border-zinc-800 bg-[#EAF5FA]/70 dark:bg-[#06070a] hover:border-[#4C95D5] text-xs font-semibold text-[#38678B] dark:text-zinc-100 hover:text-[#4C95D5] flex items-center justify-between gap-2 truncate"
                     >
                       <span className="truncate">{loc.name}</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#4C95D5] shrink-0" />
                     </a>
                   );
                 })}
@@ -318,19 +397,19 @@ export const HomePage: React.FC<HomePageProps> = ({ tools, locale, dict, navigat
         </section>
       )}
 
-      {/* 16-Discipline Category Directory */}
+      {/* Full Category Directory */}
       <section aria-labelledby="directory-heading" className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-300 dark:border-zinc-800 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#4C95D5]/25 dark:border-zinc-800 pb-4">
           <div>
-            <h2 id="directory-heading" className="font-display text-xl sm:text-2xl font-bold text-slate-950 dark:text-white">
+            <h2 id="directory-heading" className="font-display text-xl sm:text-2xl font-bold text-[#38678B] dark:text-white">
               {dict.home.directoryTitle}
             </h2>
-            <p className="text-sm text-slate-700 dark:text-zinc-400 mt-1">{dict.home.directorySubtitle}</p>
+            <p className="text-sm text-[#38678B]/85 dark:text-zinc-400 mt-1">{dict.home.directorySubtitle}</p>
           </div>
           <a
             href="/calculators"
             onClick={(e) => handleLink(e, '/calculators')}
-            className="text-sm font-semibold text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0"
+            className="text-sm font-semibold text-[#4C95D5] hover:text-[#38678B] hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0"
           >
             <span>
               {dict.home.viewAllCategory} ({publishedTools.length.toLocaleString('en-US')})
@@ -346,18 +425,18 @@ export const HomePage: React.FC<HomePageProps> = ({ tools, locale, dict, navigat
             return (
               <div
                 key={cat.id}
-                className="rounded-2xl border border-slate-300 dark:border-zinc-800 bg-white dark:bg-[#0d1017] p-5 shadow-xs flex flex-col justify-between"
+                className="rounded-2xl border border-[#4C95D5]/30 dark:border-zinc-800 bg-[#FFFFFF] dark:bg-[#0d1017] p-5 shadow-xs flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-slate-200 dark:border-zinc-800">
+                  <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#4C95D5]/20 dark:border-zinc-800">
                     <a
                       href={`/category/${cat.slug}`}
                       onClick={(e) => handleLink(e, `/category/${cat.slug}`)}
-                      className="font-display text-base font-bold text-slate-950 dark:text-white hover:text-sky-600 dark:hover:text-sky-400"
+                      className="font-display text-base font-bold text-[#38678B] dark:text-white hover:text-[#4C95D5]"
                     >
                       {dict.categories[cat.id]}
                     </a>
-                    <span className="font-mono text-xs font-semibold text-slate-700 dark:text-zinc-400 tabular-nums shrink-0">
+                    <span className="font-mono text-xs font-semibold text-[#4C95D5] dark:text-zinc-400 tabular-nums shrink-0">
                       {catTools.length}
                     </span>
                   </div>
@@ -370,7 +449,7 @@ export const HomePage: React.FC<HomePageProps> = ({ tools, locale, dict, navigat
                           <a
                             href={tool.canonicalUrl}
                             onClick={(e) => handleLink(e, tool.canonicalUrl)}
-                            className="block py-1 text-sm font-medium text-slate-800 dark:text-zinc-300 hover:text-sky-600 dark:hover:text-sky-400 hover:underline truncate"
+                            className="block py-1 text-sm font-medium text-[#38678B] dark:text-zinc-300 hover:text-[#4C95D5] hover:underline truncate"
                           >
                             {loc.name}
                           </a>
@@ -380,11 +459,11 @@ export const HomePage: React.FC<HomePageProps> = ({ tools, locale, dict, navigat
                   </ul>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-200 dark:border-zinc-800">
+                <div className="mt-4 pt-3 border-t border-[#4C95D5]/20 dark:border-zinc-800">
                   <a
                     href={`/category/${cat.slug}`}
                     onClick={(e) => handleLink(e, `/category/${cat.slug}`)}
-                    className="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1"
+                    className="text-xs font-semibold text-[#4C95D5] hover:text-[#38678B] hover:underline inline-flex items-center gap-1"
                   >
                     <span>
                       {catTools.length > preview.length

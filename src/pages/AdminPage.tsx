@@ -496,7 +496,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `omni-tools-pro-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `world-calculator-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     setActionNotice('Downloaded JSON configuration & reports backup (credentials excluded for safety).');

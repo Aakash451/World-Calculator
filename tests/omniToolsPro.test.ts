@@ -22,8 +22,8 @@ describe('WORLD CALCULATOR Media Studios, Live-Domain Sitemaps & Blank Basic Cal
 
     const studioIdSet = new Set(studio.tools.map((t) => t.id));
     const allTools = getAllTools();
-    const prior1281 = allTools.filter((t) => !studioIdSet.has(t.id));
-    expect(prior1281.length).toBe(1281);
+    const priorTools = allTools.filter((t) => !studioIdSet.has(t.id));
+    expect(priorTools.length).toBe(1358);
 
     for (const t of studio.tools) {
       expect(getToolByPath(t.canonicalUrl)?.id).toBe(t.id);
@@ -39,27 +39,29 @@ describe('WORLD CALCULATOR Media Studios, Live-Domain Sitemaps & Blank Basic Cal
           formula: t.formula,
           category: t.category,
         },
-        prior1281
+        priorTools
       );
       expect(dup.duplicate, `Studio tool ${t.id} collided with prior registry: ${dup.reason}`).toBe(false);
     }
   });
 
   it('generates Google Search Console ready sitemaps & robots.txt dynamically for the live runtime domain', () => {
-    const liveOrigin = 'https://ais-dev-live-check.asia-east1.run.app';
-    const bundle = generateMultiSitemaps(liveOrigin, '2026-11-28', 500);
+    const liveOrigin = 'https://world-calculator.aakashsuryavanshi834.workers.dev';
+    const bundle = generateMultiSitemaps(liveOrigin, '2026-11-30', 500);
 
     expect(bundle.sitemapIndexXml).toContain(`${liveOrigin}/sitemap-tools-1.xml`);
     expect(bundle.sitemapIndexXml).toContain(`${liveOrigin}/sitemap-tools-3.xml`);
+    expect(bundle.sitemapAllXml).toContain(`${liveOrigin}/typing-master`);
     expect(bundle.sitemapAllXml).toContain(`${liveOrigin}/video-tools/youtube-downloader`);
     expect(bundle.sitemapAllXml).toContain(`${liveOrigin}/audio-tools/hd-song-editor`);
     expect(bundle.sitemapAllXml).toContain(`${liveOrigin}/audio-tools/120d-audio-editor`);
     expect(bundle.sitemapAllXml).toContain(`${liveOrigin}/image-tools/background-remover`);
     expect(bundle.sitemapAllXml).toContain('hreflang="hi"');
     expect(bundle.sitemapAllXml).not.toContain('omnitoolspro.app');
+    expect(bundle.sitemapAllXml).not.toContain('run.app');
 
     const totalUrlCount = bundle.toolSitemaps.reduce((s, c) => s + c.urlCount, 0);
-    expect(totalUrlCount).toBe(1321);
+    expect(totalUrlCount).toBe(1398);
     expect(STATIC_PUBLIC_PATHS.length).toBe(23);
 
     const robots = generateRobotsTxt(liveOrigin);

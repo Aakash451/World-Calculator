@@ -90,7 +90,7 @@ const DEFAULT_SITE_CONFIG: OwnerSiteConfig = {
   siteName: 'WORLD CALCULATOR',
   defaultTitleSuffix: ' | WORLD CALCULATOR',
   defaultSeoDescription:
-    'WORLD CALCULATOR offers 1,320+ free calculators, unit converters, video & audio studios, image tools, PDF utilities, and developer tools.',
+    'WORLD CALCULATOR offers 1,398+ free calculators, Typing Master, YouTube creator tools, Word & PDF converters, WhatsApp utilities, video & audio studios, and developer tools.',
   defaultCurrency: 'USD',
   defaultLanguage: 'en',
   maintenanceNotice: '',
@@ -1213,17 +1213,23 @@ async function startServer() {
     const explicit = (process.env.NEXT_PUBLIC_SITE_URL || process.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
     if (explicit) return explicit;
     const rawHost = String(req.get('x-forwarded-host') || req.get('host') || '').split(',')[0].trim();
-    if (rawHost && !rawHost.startsWith('localhost') && !rawHost.startsWith('127.0.0.1') && !rawHost.startsWith('0.0.0.0')) {
+    if (
+      rawHost &&
+      !rawHost.startsWith('localhost') &&
+      !rawHost.startsWith('127.0.0.1') &&
+      !rawHost.startsWith('0.0.0.0') &&
+      !rawHost.includes('run.app')
+    ) {
       const forwardedProto = String(req.get('x-forwarded-proto') || '').split(',')[0].trim();
-      const rawProto = forwardedProto || (rawHost.endsWith('.run.app') ? 'https' : req.protocol || 'https');
+      const rawProto =
+        forwardedProto ||
+        (rawHost.endsWith('.workers.dev') || rawHost.endsWith('.pages.dev')
+          ? 'https'
+          : req.protocol || 'https');
       return `${rawProto}://${rawHost}`;
     }
     const appUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
-    if (appUrl) return appUrl;
-    if (rawHost) {
-      const rawProto = String(req.get('x-forwarded-proto') || req.protocol || 'http').split(',')[0].trim();
-      return `${rawProto}://${rawHost}`;
-    }
+    if (appUrl && !appUrl.includes('run.app') && !appUrl.includes('localhost')) return appUrl;
     return DEFAULT_PRODUCTION_SITE_URL;
   }
 
@@ -1261,6 +1267,24 @@ async function startServer() {
       return;
     }
     res.type('application/xml; charset=utf-8').send(hit.xml);
+  });
+
+  app.get('/googlefcea08d8ad23b712.html', (_req, res) => {
+    const pubFile = path.join(ROOT, 'public', 'googlefcea08d8ad23b712.html');
+    if (fs.existsSync(pubFile)) {
+      res.type('text/html; charset=utf-8').status(200).sendFile(pubFile);
+      return;
+    }
+    res.type('text/html; charset=utf-8').status(200).send('google-site-verification: googlefcea08d8ad23b712.html\n');
+  });
+
+  app.get('/manifest.webmanifest', (_req, res) => {
+    const pubManifest = path.join(ROOT, 'public', 'manifest.webmanifest');
+    if (fs.existsSync(pubManifest)) {
+      res.type('application/manifest+json; charset=utf-8').status(200).sendFile(pubManifest);
+      return;
+    }
+    res.status(404).end();
   });
 
   // Frontend serving: Vite middleware in dev, dist/ in production

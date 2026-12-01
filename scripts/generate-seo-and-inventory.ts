@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getAllTools } from '../src/core/registry';
-import { DEFAULT_PRODUCTION_SITE_URL, generateMultiSitemaps, generateRobotsTxt } from '../src/core/seo';
+import { getSiteDomain, generateMultiSitemaps, generateRobotsTxt } from '../src/core/seo';
 import { analyzeInventoryAndDiscovery, NON_CALCULATOR_DISCOVERY_BACKLOG } from '../src/core/discovery/toolDiscovery';
 
 function csvEscape(val: string): string {
@@ -18,11 +18,7 @@ export function runSeoAndInventoryGeneration(root = process.cwd()) {
   fs.mkdirSync(publicDir, { recursive: true });
   fs.mkdirSync(docsDir, { recursive: true });
 
-  const domain =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    process.env.VITE_SITE_URL ||
-    process.env.APP_URL ||
-    DEFAULT_PRODUCTION_SITE_URL;
+  const domain = getSiteDomain();
 
   // Clean up any stale sitemap-tools-*.xml before regenerating
   for (const file of fs.readdirSync(publicDir)) {

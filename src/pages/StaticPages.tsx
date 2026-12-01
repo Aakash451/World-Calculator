@@ -32,8 +32,8 @@ export const AboutPage: React.FC<StaticPageProps> = ({ locale, dict, allTools = 
     ? `${dict.siteName} के बारे में — संरचना और सटीकता मानक`
     : `About ${dict.siteName} — Architecture & Accuracy Standards`;
   const aboutDesc = isHi
-    ? 'WORLD CALCULATOR के 1,280+ ब्राउज़र-लोकल कैलकुलेटर, यूनिट कन्वर्टर, अधिकृत वीडियो डाउनलोडर, HD/3D/6D/8D ऑडियो स्टूडियो और इमेज एडिटर के बारे में जानें।'
-    : 'Learn about WORLD CALCULATOR’s 1,280+ client-side calculators, unit converters, authorized video downloaders, HD/3D/6D/8D audio studio, and 10 image editors.';
+    ? 'WORLD CALCULATOR के 1,398+ ब्राउज़र-लोकल कैलकुलेटर, टाइपिंग मास्टर, YouTube/PDF/WhatsApp टूल, वीडियो/ऑडियो/इमेज स्टूडियो के बारे में जानें।'
+    : 'Learn about WORLD CALCULATOR’s 1,398+ client-side calculators, Typing Master, YouTube/Word-PDF/WhatsApp/Username suites, and media studios.';
   const aboutPath = buildLocalizedPath('/about', locale);
 
   useSeoHead({
@@ -52,13 +52,13 @@ export const AboutPage: React.FC<StaticPageProps> = ({ locale, dict, allTools = 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <header className="space-y-2">
-        <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">
+        <h1 className="font-display text-3xl font-bold text-[#38678B] dark:text-white">
           {isHi ? `${dict.siteName} के बारे में` : `About ${dict.siteName}`}
         </h1>
-        <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p className="text-base text-[#38678B]/90 dark:text-slate-300 leading-relaxed">
           {isHi
-            ? 'WORLD CALCULATOR को वित्तीय, गणितीय, वैज्ञानिक व डेवलपर गणनाओं तथा ब्राउज़र-लोकल वीडियो, ऑडियो मास्टरिंग और इमेज एडिटिंग को पारदर्शी, मोबाइल-फ़र्स्ट और 100% निजी बनाने के लिए डिज़ाइन किया गया है।'
-            : 'WORLD CALCULATOR is built to deliver 1,280+ financial, mathematical, scientific, and developer calculators alongside browser-local video inspection, HD/3D/6D/8D audio mastering, and image editing.'}
+            ? 'WORLD CALCULATOR को वित्तीय, गणितीय, वैज्ञानिक व डेवलपर गणनाओं तथा टाइपिंग मास्टर, YouTube, PDF/Word, WhatsApp, वीडियो, ऑडियो व इमेज एडिटिंग को 100% निजी और निःशुल्क बनाने के लिए डिज़ाइन किया गया है।'
+            : 'WORLD CALCULATOR delivers 1,398+ client-side calculators alongside Typing Master, YouTube Creator tools, Word & PDF converters, WhatsApp & Username tools, video inspection, HD/3D/6D/8D audio mastering, and image editors.'}
         </p>
       </header>
 
@@ -104,10 +104,10 @@ export const AboutPage: React.FC<StaticPageProps> = ({ locale, dict, allTools = 
         <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
           {isHi ? 'मल्टी-स्टूडियो मीडिया और इंडेक्सिंग तैयार प्लेटफ़ॉर्म' : 'Multi-Studio Media & Search-Ready Architecture'}
         </h2>
-        <p className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+        <p className="text-sm text-[#38678B]/90 dark:text-zinc-300 leading-relaxed">
           {isHi
-            ? 'WORLD CALCULATOR एकीकृत रूप से 1,280+ सटीक कैलकुलेटर, 10 अधिकृत वीडियो डाउनलोडर, Web Audio API आधारित 20 HD/3D/6D/8D ऑडियो व सॉन्ग स्टूडियो (MP3, FLAC व WAV एक्सपोर्ट सहित) तथा 10 HTML5 Canvas इमेज एडिटर प्रदान करता है।'
-            : 'WORLD CALCULATOR unifies 1,280+ precision calculators, 10 authorized Video Downloaders, 20 Web Audio API HD/3D/6D/8D Audio & Song Editors (with MP3, lossless FLAC, and PCM WAV export), and 10 HTML5 Canvas Image Editors with Google Search Console ready sitemaps.'}
+            ? 'WORLD CALCULATOR एकीकृत रूप से 1,398+ सटीक कैलकुलेटर व यूटिलिटी, Typing Master, 35 YouTube क्रिएटर टूल, Word व PDF कन्वर्टर, 14 WhatsApp व 18 Username टूल, 10 वीडियो डाउनलोडर, 20 Web Audio स्टूडियो और 10 Canvas इमेज एडिटर प्रदान करता है।'
+            : 'WORLD CALCULATOR unifies 1,398+ precision calculators & utilities, Visual Typing Master, 35 YouTube Creator tools, Word & PDF converters, 14 WhatsApp & 18 Username utilities, 10 authorized Video Downloaders, 20 Web Audio Editors, and 10 HTML5 Canvas Image Editors with Google Search Console ready sitemaps.'}
         </p>
       </section>
     </div>
@@ -499,8 +499,8 @@ export const HowToUsePage: React.FC<StaticPageProps> = ({ locale, dict, navigate
   const isHi = locale === 'hi';
   const howTitle = isHi ? `${dict.siteName} का उपयोग कैसे करें — चरण-दर-चरण मार्गदर्शिका` : `How to Use ${dict.siteName} — Step-by-Step Guide`;
   const howDesc = isHi
-    ? 'जानें कि 1,320+ टूल कैसे खोजें, DEG/RAD वैज्ञानिक मोड कैसे बदलें, सूत्र व तालिकाएँ कैसे देखें और ब्राउज़र में इमेज/फ़ाइल टूल कैसे चलाएँ।'
-    : 'Learn how to search 1,320+ tools, toggle DEG/RAD scientific math, inspect formulas & amortization schedules, and run client-side image/file utilities.';
+    ? 'जानें कि 1,398+ टूल कैसे खोजें, DEG/RAD वैज्ञानिक मोड कैसे बदलें, सूत्र व तालिकाएँ कैसे देखें और ब्राउज़र में इमेज/फ़ाइल टूल कैसे चलाएँ।'
+    : 'Learn how to search 1,398+ tools, toggle DEG/RAD scientific math, practice Typing Master, and run client-side Word/PDF/image utilities.';
   const howPath = buildLocalizedPath('/how-to-use', locale);
 
   useSeoHead({
@@ -520,7 +520,7 @@ export const HowToUsePage: React.FC<StaticPageProps> = ({ locale, dict, navigate
     ? [
         {
           title: '1. तुरंत कोई भी टूल खोजें',
-          body: 'ऊपर दिए गए वैश्विक खोज बार का उपयोग करें, /calculators पर सभी टूल फ़िल्टर करें, या होमपेज की 16 श्रेणियों में से चुनें।',
+          body: 'ऊपर दिए गए वैश्विक खोज बार का उपयोग करें, /calculators पर सभी टूल फ़िल्टर करें, या होमपेज की 21 श्रेणियों में से चुनें।',
         },
         {
           title: '2. मान दर्ज करें और लाइव जाँच देखें',
@@ -538,7 +538,7 @@ export const HowToUsePage: React.FC<StaticPageProps> = ({ locale, dict, navigate
     : [
         {
           title: '1. Find Any Tool Instantly',
-          body: 'Use the top global search bar, filter all calculators on /calculators, or open one of the 16 specialized disciplines from the homepage directory.',
+          body: 'Use the top global search bar, filter all calculators on /calculators, or open one of the 21 specialized disciplines from the homepage directory.',
         },
         {
           title: '2. Enter Inputs & Inspect Live Validation',
@@ -557,10 +557,10 @@ export const HowToUsePage: React.FC<StaticPageProps> = ({ locale, dict, navigate
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <header className="space-y-2">
-        <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">
+        <h1 className="font-display text-3xl font-bold text-[#38678B] dark:text-white">
           {isHi ? 'उपयोग कैसे करें (How to Use)' : `How to Use ${dict.siteName}`}
         </h1>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <p className="text-sm sm:text-base text-[#38678B]/85 dark:text-slate-300">
           {isHi
             ? 'एंड्रॉइड मोबाइल या डेस्कटॉप पर पारदर्शी और सत्यापित परिणाम पाने के चार आसान चरण।'
             : 'Four fast steps to get transparent, verified outputs on Android mobile or desktop.'}
@@ -568,9 +568,9 @@ export const HowToUsePage: React.FC<StaticPageProps> = ({ locale, dict, navigate
       </header>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {steps.map((s) => (
-          <div key={s.title} className="rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 space-y-2">
-            <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">{s.title}</h2>
-            <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{s.body}</p>
+          <div key={s.title} className="rounded-2xl border border-[#4C95D5]/30 dark:border-slate-700 bg-[#FFFFFF] dark:bg-slate-900 p-5 space-y-2">
+            <h2 className="font-display text-base font-bold text-[#38678B] dark:text-white">{s.title}</h2>
+            <p className="text-xs sm:text-sm text-[#38678B]/85 dark:text-slate-300 leading-relaxed">{s.body}</p>
           </div>
         ))}
       </div>
@@ -581,7 +581,7 @@ export const HowToUsePage: React.FC<StaticPageProps> = ({ locale, dict, navigate
             e.preventDefault();
             navigate('/calculators');
           }}
-          className="min-h-[44px] px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold inline-flex items-center"
+          className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#4C95D5] hover:bg-[#38678B] text-white text-sm font-semibold inline-flex items-center"
         >
           {isHi ? 'सभी कैलकुलेटर देखें' : 'Browse All Calculators'}
         </a>
@@ -594,8 +594,8 @@ export const FeaturesPage: React.FC<StaticPageProps> = ({ locale, dict }) => {
   const isHi = locale === 'hi';
   const featTitle = isHi ? `प्लेटफ़ॉर्म विशेषताएँ | ${dict.siteName}` : `Platform Features | ${dict.siteName}`;
   const featDesc = isHi
-    ? 'WORLD CALCULATOR के सुरक्षित पार्सर, 16 श्रेणियों के 1,320+ टूल, वीडियो/ऑडियो/इमेज स्टूडियो, बहुभाषी समर्थन और डार्क मोड के बारे में जानें।'
-    : 'Explore WORLD CALCULATOR’s safe expression parser, 1,320+ tools across 16 calculator categories, video/audio/image studios, and dark theme speed.';
+    ? 'WORLD CALCULATOR के सुरक्षित पार्सर, 21 श्रेणियों के 1,398+ टूल, टाइपिंग मास्टर, YouTube/PDF/WhatsApp टूल और लाइट/डार्क मोड के बारे में जानें।'
+    : 'Explore WORLD CALCULATOR’s safe expression parser, 1,398+ tools across 21 categories, Typing Master, media studios, and Light Theme speed.';
   const featPath = buildLocalizedPath('/features', locale);
 
   useSeoHead({
@@ -613,13 +613,13 @@ export const FeaturesPage: React.FC<StaticPageProps> = ({ locale, dict }) => {
 
   const items = isHi
     ? [
-        { icon: Sparkles, title: '1,320+ कार्यात्मक टूल', desc: 'वित्त, कर, इंजीनियरिंग, रसायन, निर्माण, स्वास्थ्य, गणित, सांख्यिकी, रंग, इमेज, फ़ाइल और डेवलपर SEO टूल।' },
+        { icon: Sparkles, title: '1,398+ कार्यात्मक टूल', desc: 'वित्त, कर, इंजीनियरिंग, स्वास्थ्य, गणित, टाइपिंग मास्टर, YouTube, Word/PDF, WhatsApp, Username और मीडिया स्टूडियो।' },
         { icon: ShieldCheck, title: 'शून्य eval() सुरक्षा', desc: 'सुरक्षित रिकर्सिव-डिसेंट गणित इंजन के साथ ब्राउज़र-लोकल Web Crypto हैशिंग और Canvas प्रोसेसिंग।' },
         { icon: FileCode2, title: 'चरण-दर-चरण पारदर्शिता', desc: 'हर टूल पृष्ठ पर सूत्र, मान प्रतिस्थापन, ब्रेकडाउन, उदाहरण और व्यावहारिक सीमाएँ।' },
         { icon: FolderTree, title: 'मल्टी-साइटमैप SEO संरचना', desc: 'विभाजित XML साइटमैप (<= 500 URL/फ़ाइल), Schema.org JSON-LD और सटीक hreflang टैग।' },
       ]
     : [
-        { icon: Sparkles, title: '1,320+ Functional Tools', desc: 'Finance, Tax, Engineering, Chemistry, Construction, Health, Math, Statistics, Color, Image, File, Media, and Developer SEO tools.' },
+        { icon: Sparkles, title: '1,398+ Functional Tools', desc: 'Finance, Tax, Engineering, Health, Math, Typing Master, YouTube Creator, Word/PDF, WhatsApp, Username, Media & Dev SEO tools.' },
         { icon: ShieldCheck, title: 'Zero eval() Security', desc: 'Deterministic recursive-descent math engine plus client-only Web Crypto hashing and Canvas processing.' },
         { icon: FileCode2, title: 'Step-by-Step Transparency', desc: 'Formulas, substituted numbers, breakdowns, worked examples, and clinical/financial limitations on every tool page.' },
         { icon: FolderTree, title: 'Multi-Sitemap SEO Architecture', desc: 'Chunked XML sitemaps (<= 500 URLs/file), JSON-LD Schema.org graphs, and strict hreflang validation.' },
@@ -679,22 +679,22 @@ export const WhyChooseUsPage: React.FC<StaticPageProps> = ({ locale, dict }) => 
         ['गोपनीयता और शून्य ट्रैकिंग', 'बिना किसी विज्ञापन ट्रैकर या इनपुट लॉगिंग के 100% ब्राउज़र-लोकल निष्पादन।'],
         ['सत्यापित परीक्षण कवरेज', 'स्वचालित रजिस्ट्री सत्यापन हर डिफ़ॉल्ट और उदाहरण गणना की पुष्टि करता है।'],
         ['मोबाइल-फ़र्स्ट डिज़ाइन', 'सिंगल-कॉलम रिस्पॉन्सिव कार्ड, 44px टच बटन और तेज़ नेविगेशन।'],
-        ['हिन्दी भाषा समर्थन', '1,320+ टूल में हिन्दी नेविगेशन, त्रुटि संदेश और टूल शीर्षक व सारांश।'],
+        ['हिन्दी भाषा समर्थन', '1,398+ टूल में हिन्दी नेविगेशन, त्रुटि संदेश और टूल शीर्षक व सारांश।'],
       ]
     : [
         ['Privacy & Zero Tracking', '100% browser-local execution with zero ad-tech pixels or input logging.'],
         ['Verified Test Coverage', 'Automated registry validation verifies every single default and worked example output.'],
         ['Mobile-First Responsive Design', 'Single-column responsive cards, 44px touch targets, and bottom quick bar without horizontal overflow.'],
-        ['Hindi Accessibility', 'Native Hindi interface navigation and localized titles/summaries across 1,320+ tools.'],
+        ['Hindi Accessibility', 'Native Hindi interface navigation and localized titles/summaries across 1,398+ tools.'],
       ];
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <header className="space-y-2">
-        <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">
+        <h1 className="font-display text-3xl font-bold text-[#38678B] dark:text-white">
           {isHi ? `${dict.siteName} क्यों चुनें` : `Why Choose ${dict.siteName}`}
         </h1>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+        <p className="text-sm sm:text-base text-[#38678B]/85 dark:text-slate-300">
           {isHi
             ? 'मोबाइल और डेस्कटॉप पर गति, संख्यात्मक सत्यापन और दैनिक उपयोगिता के लिए निर्मित।'
             : 'Designed for speed, numerical auditability, and everyday usability on mobile and desktop.'}
@@ -702,11 +702,11 @@ export const WhyChooseUsPage: React.FC<StaticPageProps> = ({ locale, dict }) => 
       </header>
       <div className="space-y-3">
         {rows.map(([title, desc]) => (
-          <div key={title} className="rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 flex items-start gap-3">
+          <div key={title} className="rounded-2xl border border-[#4C95D5]/30 dark:border-slate-700 bg-[#FFFFFF] dark:bg-slate-900 p-5 flex items-start gap-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
             <div>
-              <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">{title}</h2>
-              <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-1">{desc}</p>
+              <h2 className="font-display text-base font-bold text-[#38678B] dark:text-white">{title}</h2>
+              <p className="text-xs sm:text-sm text-[#38678B]/85 dark:text-slate-300 mt-1">{desc}</p>
             </div>
           </div>
         ))}
@@ -733,8 +733,8 @@ export const HtmlSitemapPage: React.FC<StaticPageProps> = ({ locale, dict, navig
 
   const sitemapTitle = isHi ? `HTML साइटमैप और निर्देशिका सूची | ${dict.siteName}` : `HTML Sitemap & Directory Index | ${dict.siteName}`;
   const sitemapDesc = isHi
-    ? `WORLD CALCULATOR के सभी स्टैटिक पेज, 16 श्रेणियाँ, ${published.length} टूल और विभाजित XML साइटमैप लिंक की संपूर्ण HTML साइटमैप सूची।`
-    : `Complete WORLD CALCULATOR HTML sitemap covering all static pages, 16 categories, ${published.length} tools, and chunked XML sitemap links.`;
+    ? `WORLD CALCULATOR के सभी स्टैटिक पेज, ${CATEGORIES.length} श्रेणियाँ, ${published.length} टूल और विभाजित XML साइटमैप लिंक की संपूर्ण HTML साइटमैप सूची।`
+    : `Complete WORLD CALCULATOR HTML sitemap covering all static pages, ${CATEGORIES.length} categories, ${published.length} tools, and chunked XML sitemap links.`;
   const sitemapPath = buildLocalizedPath('/sitemap', locale);
 
   useSeoHead({
@@ -955,19 +955,19 @@ export const NotFoundPage: React.FC<StaticPageProps> = ({ locale, dict, navigate
             e.preventDefault();
             navigate('/');
           }}
-          className="min-h-[44px] px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold inline-flex items-center"
+          className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#4C95D5] hover:bg-[#38678B] text-white text-sm font-semibold inline-flex items-center"
         >
           {isHi ? 'होमपेज पर जाएँ' : 'Back to Home'}
         </a>
         <a
-          href="/audio-tools/hd-song-editor"
+          href="/typing-master"
           onClick={(e) => {
             e.preventDefault();
-            navigate('/audio-tools/hd-song-editor');
+            navigate('/typing-master');
           }}
-          className="min-h-[44px] px-5 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 text-sm font-semibold inline-flex items-center hover:border-sky-500"
+          className="min-h-[44px] px-5 py-2.5 rounded-xl border border-[#4C95D5]/40 dark:border-zinc-700 text-[#38678B] dark:text-zinc-200 text-sm font-semibold inline-flex items-center hover:border-[#4C95D5]"
         >
-          {isHi ? 'ऑडियो स्टूडियो खोलें' : 'Open Audio Studio'}
+          {isHi ? 'टाइपिंग मास्टर खोलें' : 'Open Typing Master'}
         </a>
         <a
           href="/calculators"
@@ -975,7 +975,7 @@ export const NotFoundPage: React.FC<StaticPageProps> = ({ locale, dict, navigate
             e.preventDefault();
             navigate('/calculators');
           }}
-          className="min-h-[44px] px-5 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 text-sm font-semibold inline-flex items-center hover:border-sky-500"
+          className="min-h-[44px] px-5 py-2.5 rounded-xl border border-[#4C95D5]/40 dark:border-zinc-700 text-[#38678B] dark:text-zinc-200 text-sm font-semibold inline-flex items-center hover:border-[#4C95D5]"
         >
           {isHi ? 'सभी टूल देखें' : 'Browse All Tools'}
         </a>

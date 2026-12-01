@@ -153,38 +153,38 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category, allTools, 
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300">
-        <a href="/" onClick={(e) => handleNav(e, '/')} className="hover:text-blue-700 dark:hover:text-blue-400 font-medium">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-[#38678B]/85 dark:text-slate-300">
+        <a href="/" onClick={(e) => handleNav(e, '/')} className="hover:text-[#4C95D5] font-medium">
           {locale === 'hi' ? 'होम' : 'Home'}
         </a>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
+        <ChevronRight className="w-3.5 h-3.5 text-[#4C95D5]" aria-hidden="true" />
         <button
           type="button"
           onClick={() => handleSelectSubcategory('all')}
-          className={`hover:text-blue-700 dark:hover:text-blue-400 ${
-            selectedSubcategory === 'all' ? 'font-semibold text-slate-950 dark:text-white' : 'font-medium'
+          className={`hover:text-[#4C95D5] ${
+            selectedSubcategory === 'all' ? 'font-semibold text-[#38678B] dark:text-white' : 'font-medium'
           }`}
         >
           {catTitle}
         </button>
         {selectedSubcategory !== 'all' && (
           <>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
-            <span className="font-semibold text-slate-950 dark:text-white">{selectedSubcategory}</span>
+            <ChevronRight className="w-3.5 h-3.5 text-[#4C95D5]" aria-hidden="true" />
+            <span className="font-semibold text-[#38678B] dark:text-white">{selectedSubcategory}</span>
           </>
         )}
       </nav>
 
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2 max-w-3xl">
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#38678B] dark:text-white">
             {catTitle}
             {selectedSubcategory !== 'all' ? ` — ${selectedSubcategory}` : ''}
           </h1>
-          <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          <p className="text-sm sm:text-base text-[#38678B]/90 dark:text-slate-300">
             {locale === 'hi' ? catDescHi : category.description}
           </p>
-          <div className="text-xs font-mono font-medium text-slate-700 dark:text-slate-300">
+          <div className="text-xs font-mono font-medium text-[#4C95D5] dark:text-slate-300">
             {locale === 'hi'
               ? `${tools.length} प्रकाशित टूल (${subcategoryCounts.length} उप-श्रेणियाँ)`
               : `${tools.length} matching tool(s) across ${subcategoryCounts.length} subcategories`}
@@ -203,10 +203,38 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category, allTools, 
               setPage(1);
             }}
             placeholder={locale === 'hi' ? `${catTitle} में खोजें...` : `Search in ${catTitle}...`}
-            className="w-full min-h-[42px] px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-950 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400"
+            className="w-full min-h-[42px] px-3 py-2 rounded-lg border border-[#4C95D5]/35 dark:border-slate-700 bg-[#FFFFFF] dark:bg-slate-900 text-sm text-[#38678B] dark:text-white placeholder:text-[#38678B]/60 dark:placeholder:text-slate-400"
           />
         </div>
       </header>
+
+      {category.id === 'pdf-word-tools' && (
+        <div className="rounded-xl border border-[#4C95D5]/35 bg-[#EAF5FA] dark:bg-slate-900 p-4 text-xs sm:text-sm text-[#38678B] dark:text-slate-200 space-y-2">
+          <div className="font-semibold">
+            {locale === 'hi'
+              ? 'अन्य मौजूदा PDF यूटिलिटी (PDF Merge, Split, Rotate, Watermark, Page Numbers):'
+              : 'Also available in File & PDF Utilities (zero-duplicate unified directory):'}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { label: 'PDF Merger & Organizer', path: '/tools/pdf-merger-organizer' },
+              { label: 'PDF Page Splitter', path: '/tools/pdf-page-splitter-extractor' },
+              { label: 'PDF Page Rotator', path: '/tools/pdf-page-rotator' },
+              { label: 'PDF Watermark Stamper', path: '/tools/pdf-watermark-stamper' },
+              { label: 'PDF Page Numberer', path: '/tools/pdf-page-numberer' },
+            ].map((lnk) => (
+              <a
+                key={lnk.path}
+                href={lnk.path}
+                onClick={(e) => handleNav(e, lnk.path)}
+                className="px-2.5 py-1 rounded-lg bg-[#FFFFFF] dark:bg-slate-800 border border-[#4C95D5]/30 text-xs font-semibold text-[#38678B] dark:text-slate-200 hover:border-[#4C95D5] hover:text-[#4C95D5]"
+              >
+                {lnk.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Switch category bar */}
       <div className="flex flex-wrap gap-2">
@@ -217,8 +245,8 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category, allTools, 
             onClick={(e) => handleNav(e, `/category/${c.slug}`)}
             className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center transition-colors ${
               c.id === category.id
-                ? 'bg-blue-700 text-white'
-                : 'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-blue-600'
+                ? 'bg-[#4C95D5] text-white'
+                : 'border border-[#4C95D5]/30 dark:border-slate-700 bg-[#FFFFFF] dark:bg-slate-900 text-[#38678B] dark:text-slate-200 hover:border-[#4C95D5]'
             }`}
           >
             {dict.categories[c.id]}
@@ -231,9 +259,9 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category, allTools, 
         <div
           role="tablist"
           aria-label="Subcategories"
-          className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-slate-300 dark:border-slate-700"
+          className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-[#4C95D5]/25 dark:border-slate-700"
         >
-          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 mr-1">
+          <span className="text-xs font-semibold text-[#38678B] dark:text-slate-300 mr-1">
             {locale === 'hi' ? 'उप-श्रेणी:' : 'Subcategory:'}
           </span>
           <button
@@ -243,8 +271,8 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category, allTools, 
             onClick={() => handleSelectSubcategory('all')}
             className={`min-h-[34px] px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
               selectedSubcategory === 'all'
-                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950'
-                : 'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-blue-500'
+                ? 'bg-[#38678B] text-white dark:bg-white dark:text-slate-950'
+                : 'border border-[#4C95D5]/30 dark:border-slate-700 bg-[#FFFFFF] dark:bg-slate-900 text-[#38678B] dark:text-slate-200 hover:border-[#4C95D5]'
             }`}
           >
             {locale === 'hi' ? `सभी (${catTools.length})` : `All (${catTools.length})`}
@@ -258,8 +286,8 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category, allTools, 
               onClick={() => handleSelectSubcategory(subName)}
               className={`min-h-[34px] px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
                 selectedSubcategory === subName
-                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950'
-                  : 'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-blue-500'
+                  ? 'bg-[#38678B] text-white dark:bg-white dark:text-slate-950'
+                  : 'border border-[#4C95D5]/30 dark:border-slate-700 bg-[#FFFFFF] dark:bg-slate-900 text-[#38678B] dark:text-slate-200 hover:border-[#4C95D5]'
               }`}
             >
               {subName} ({cnt})
@@ -282,19 +310,19 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ category, allTools, 
                   key={tool.id}
                   href={tool.canonicalUrl}
                   onClick={(e) => handleNav(e, tool.canonicalUrl)}
-                  className="rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 shadow-xs hover:border-blue-600 dark:hover:border-blue-400 transition-colors flex flex-col justify-between gap-3 group"
+                  className="rounded-2xl border border-[#4C95D5]/30 dark:border-slate-700 bg-[#FFFFFF] dark:bg-slate-900 p-5 shadow-xs hover:border-[#4C95D5] hover:bg-[#EAF5FA]/40 transition-colors flex flex-col justify-between gap-3 group"
                 >
                   <div className="space-y-1.5">
-                    <div className="text-xs font-medium text-slate-700 dark:text-slate-300">{tool.subcategory}</div>
-                    <h2 className="font-display text-base font-bold text-slate-950 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400">
+                    <div className="text-xs font-medium text-[#4C95D5] dark:text-slate-300">{tool.subcategory}</div>
+                    <h2 className="font-display text-base font-bold text-[#38678B] dark:text-white group-hover:text-[#4C95D5]">
                       {loc.name}
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed line-clamp-2">
+                    <p className="text-xs sm:text-sm text-[#38678B]/85 dark:text-slate-300 leading-relaxed line-clamp-2">
                       {loc.shortDescription}
                     </p>
                   </div>
-                  <div className="text-xs font-semibold text-blue-700 dark:text-blue-400 inline-flex items-center gap-1">
-                    <span>{locale === 'hi' ? 'कैलकुलेटर खोलें' : 'Open Calculator'}</span>
+                  <div className="text-xs font-semibold text-[#4C95D5] inline-flex items-center gap-1">
+                    <span>{locale === 'hi' ? 'टूल खोलें' : 'Open Tool'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </a>
@@ -402,15 +430,15 @@ export const AllCalculatorsPage: React.FC<AllCalculatorsPageProps> = ({ allTools
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       <header className="space-y-2">
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#38678B] dark:text-white">
           {locale === 'hi'
             ? `सभी कैलकुलेटर और उपयोगिताएँ (${published.length.toLocaleString('en-US')})`
             : `All Calculators & Utilities (${published.length.toLocaleString('en-US')})`}
         </h1>
-        <p className="text-sm text-slate-700 dark:text-slate-300">
+        <p className="text-sm text-[#38678B]/90 dark:text-slate-300">
           {locale === 'hi'
-            ? 'किसी भी टूल को तुरंत खोलने के लिए सभी 16 श्रेणियों में फ़िल्टर करें या कीवर्ड से खोजें।'
-            : 'Filter across all 16 categories or search by keyword to launch any tool.'}
+            ? `किसी भी टूल को तुरंत खोलने के लिए सभी ${activeCategories.length} श्रेणियों में फ़िल्टर करें या कीवर्ड से खोजें।`
+            : `Filter across all ${activeCategories.length} categories or search by keyword to launch any tool.`}
         </p>
       </header>
 
@@ -432,13 +460,13 @@ export const AllCalculatorsPage: React.FC<AllCalculatorsPageProps> = ({ allTools
               }}
               placeholder={
                 locale === 'hi'
-                  ? '1,200+ टूल खोजें (जैसे EMI, BMI, binary, contrast, psi)...'
-                  : 'Filter 1,200+ tools (e.g. mortgage, binary, contrast, psi)...'
+                  ? `${published.length.toLocaleString('en-US')} टूल खोजें (जैसे EMI, typing, whatsapp, pdf, psi)...`
+                  : `Filter ${published.length.toLocaleString('en-US')} tools (e.g. mortgage, typing, whatsapp, pdf, psi)...`
               }
-              className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-950 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400"
+              className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-[#4C95D5]/35 dark:border-slate-700 bg-[#FFFFFF] dark:bg-slate-900 text-sm text-[#38678B] dark:text-white placeholder:text-[#38678B]/60 dark:placeholder:text-slate-400"
             />
           </div>
-          <div className="text-xs font-medium text-slate-700 dark:text-slate-300 font-mono tabular-nums">
+          <div className="text-xs font-medium text-[#38678B] dark:text-slate-300 font-mono tabular-nums">
             {locale === 'hi'
               ? `${filtered.length.toLocaleString('en-US')} टूल उपलब्ध`
               : `${filtered.length.toLocaleString('en-US')} matching tool(s)`}
@@ -455,8 +483,8 @@ export const AllCalculatorsPage: React.FC<AllCalculatorsPageProps> = ({ allTools
             }}
             className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
               selectedCategory === 'all'
-                ? 'bg-blue-700 text-white'
-                : 'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-blue-600'
+                ? 'bg-[#4C95D5] text-white'
+                : 'border border-[#4C95D5]/30 dark:border-slate-700 bg-[#FFFFFF] dark:bg-slate-900 text-[#38678B] dark:text-slate-200 hover:border-[#4C95D5]'
             }`}
           >
             {locale === 'hi' ? `सभी (${published.length})` : `All (${published.length})`}
@@ -474,8 +502,8 @@ export const AllCalculatorsPage: React.FC<AllCalculatorsPageProps> = ({ allTools
                 }}
                 className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
                   selectedCategory === c.id
-                    ? 'bg-blue-700 text-white'
-                    : 'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-blue-600'
+                    ? 'bg-[#4C95D5] text-white'
+                    : 'border border-[#4C95D5]/30 dark:border-slate-700 bg-[#FFFFFF] dark:bg-slate-900 text-[#38678B] dark:text-slate-200 hover:border-[#4C95D5]'
                 }`}
               >
                 {dict.categories[c.id]} ({count})
@@ -486,7 +514,7 @@ export const AllCalculatorsPage: React.FC<AllCalculatorsPageProps> = ({ allTools
       </div>
 
       {visible.length === 0 ? (
-        <div className="p-8 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-center text-sm font-medium text-slate-700 dark:text-slate-300">
+        <div className="p-8 rounded-2xl border border-[#4C95D5]/30 dark:border-slate-700 bg-[#FFFFFF] dark:bg-slate-900 text-center text-sm font-medium text-[#38678B] dark:text-slate-300">
           {locale === 'hi' ? 'आपके फ़िल्टर से मेल खाने वाला कोई टूल नहीं मिला।' : 'No tools matched your filter.'}
         </div>
       ) : (
@@ -499,16 +527,16 @@ export const AllCalculatorsPage: React.FC<AllCalculatorsPageProps> = ({ allTools
                   key={tool.id}
                   href={tool.canonicalUrl}
                   onClick={(e) => handleNav(e, tool.canonicalUrl)}
-                  className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 shadow-xs hover:border-blue-600 dark:hover:border-blue-400 transition-colors flex flex-col justify-between gap-2"
+                  className="rounded-xl border border-[#4C95D5]/30 dark:border-slate-700 bg-[#FFFFFF] dark:bg-slate-900 p-4 shadow-xs hover:border-[#4C95D5] hover:bg-[#EAF5FA]/40 transition-colors flex flex-col justify-between gap-2"
                 >
                   <div>
-                    <div className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <div className="text-xs font-medium text-[#4C95D5] dark:text-slate-300">
                       {dict.categories[tool.category]} · {tool.subcategory}
                     </div>
-                    <h2 className="font-display text-base font-bold text-slate-950 dark:text-white mt-0.5">{loc.name}</h2>
-                    <p className="text-xs text-slate-700 dark:text-slate-300 mt-1 line-clamp-2">{loc.shortDescription}</p>
+                    <h2 className="font-display text-base font-bold text-[#38678B] dark:text-white mt-0.5">{loc.name}</h2>
+                    <p className="text-xs text-[#38678B]/85 dark:text-slate-300 mt-1 line-clamp-2">{loc.shortDescription}</p>
                   </div>
-                  <div className="text-xs font-semibold text-blue-700 dark:text-blue-400 inline-flex items-center gap-1">
+                  <div className="text-xs font-semibold text-[#4C95D5] inline-flex items-center gap-1">
                     <span>{locale === 'hi' ? 'खोलें' : 'Open'}</span>
                     <ArrowRight className="w-3 h-3" />
                   </div>

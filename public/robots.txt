@@ -3,5 +3,5 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://ais-dev-l3oghzowys7qiovhtsvwjw-20605361064.asia-east1.run.app/sitemap-index.xml
-Sitemap: https://ais-dev-l3oghzowys7qiovhtsvwjw-20605361064.asia-east1.run.app/sitemap.xml
+Sitemap: https://world-calculator.aakashsuryavanshi834.workers.dev/sitemap-index.xml
+Sitemap: https://world-calculator.aakashsuryavanshi834.workers.dev/sitemap.xml

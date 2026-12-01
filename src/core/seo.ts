@@ -44,16 +44,22 @@ export function buildLocalizedPath(path: string, locale: Locale): string {
 }
 
 export const SITE_BRAND_NAME = 'WORLD CALCULATOR';
-export const DEFAULT_PRODUCTION_SITE_URL = 'https://ais-pre-l3oghzowys7qiovhtsvwjw-20605361064.asia-east1.run.app';
+export const DEFAULT_PRODUCTION_SITE_URL = 'https://world-calculator.aakashsuryavanshi834.workers.dev';
 
 export function getSiteDomain(): string {
   if (typeof process !== 'undefined' && process.env) {
-    if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, '');
-    if (process.env.VITE_SITE_URL) return process.env.VITE_SITE_URL.replace(/\/+$/, '');
-    if (process.env.APP_URL) return process.env.APP_URL.replace(/\/+$/, '');
+    const nextUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+    if (nextUrl && !nextUrl.includes('run.app')) return nextUrl.replace(/\/+$/, '');
+    const viteUrl = process.env.VITE_SITE_URL?.trim();
+    if (viteUrl && !viteUrl.includes('run.app')) return viteUrl.replace(/\/+$/, '');
+    const appUrl = process.env.APP_URL?.trim();
+    if (appUrl && !appUrl.includes('run.app') && !appUrl.includes('localhost')) return appUrl.replace(/\/+$/, '');
   }
   if (typeof window !== 'undefined' && window.location?.origin) {
-    return window.location.origin;
+    const origin = window.location.origin;
+    if (!origin.includes('localhost') && !origin.includes('127.0.0.1') && !origin.includes('run.app')) {
+      return origin.replace(/\/+$/, '');
+    }
   }
   return DEFAULT_PRODUCTION_SITE_URL;
 }
@@ -283,12 +289,18 @@ function renderUrlSet(paths: string[], domain: string, lastMod: string): string 
   const urlNodes = paths
     .map((path) => {
       const loc = buildCanonicalUrl(path, domain);
+      const isCategoryPage = path.startsWith('/category/');
+      const isStaticPage = STATIC_PUBLIC_PATHS.includes(path);
       const isToolPage =
-        path.startsWith('/tools/') ||
-        path.startsWith('/video-tools/') ||
-        path.startsWith('/audio-tools/') ||
-        path.startsWith('/image-tools/');
-      const priority = path === '/' ? '1.0' : isToolPage ? '0.9' : path.startsWith('/category/') ? '0.8' : '0.6';
+        path !== '/' &&
+        !isCategoryPage &&
+        !isStaticPage &&
+        (path.startsWith('/tools/') ||
+          path.startsWith('/video-tools/') ||
+          path.startsWith('/audio-tools/') ||
+          path.startsWith('/image-tools/') ||
+          path.startsWith('/typing-master'));
+      const priority = path === '/' ? '1.0' : isToolPage ? '0.9' : isCategoryPage ? '0.8' : '0.6';
       const alternates = buildHreflangLinks(path, domain)
         .map((alt) => `    <xhtml:link rel="alternate" hreflang="${alt.hrefLang}" href="${alt.href}" />`)
         .join('\n');

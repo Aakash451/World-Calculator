@@ -35,7 +35,12 @@ export function classifyToolKind(tool: ToolDefinition): 'calculator' | 'utility'
     tool.category === 'developer-utilities' ||
     tool.category === 'image-utilities' ||
     tool.category === 'file-utilities' ||
-    tool.category === 'color-utilities'
+    tool.category === 'color-utilities' ||
+    tool.category === 'typing-master' ||
+    tool.category === 'youtube-tools' ||
+    tool.category === 'pdf-word-tools' ||
+    tool.category === 'whatsapp-tools' ||
+    tool.category === 'username-tools'
   ) {
     return 'utility';
   }

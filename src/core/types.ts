@@ -31,7 +31,12 @@ export type ToolCategoryId =
   | 'construction'
   | 'education'
   | 'color-utilities'
-  | 'everyday-lifestyle';
+  | 'everyday-lifestyle'
+  | 'typing-master'
+  | 'youtube-tools'
+  | 'pdf-word-tools'
+  | 'whatsapp-tools'
+  | 'username-tools';
 
 export type ResultLayoutCategory =
   | 'financial'
@@ -170,7 +175,12 @@ export interface DetailedCalculationResult {
     | 'expanded-utility-studio'
     | 'omni-video-downloader'
     | 'omni-audio-studio'
-    | 'omni-image-studio';
+    | 'omni-image-studio'
+    | 'typing-master'
+    | 'youtube-studio'
+    | 'pdf-word-studio'
+    | 'whatsapp-studio'
+    | 'username-studio';
   interactivePreset?: string;
 }
 

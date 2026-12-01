@@ -111,7 +111,7 @@ export default function App() {
     if (typeof document !== 'undefined') {
       return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
     }
-    return 'dark';
+    return 'light';
   });
 
   const [overridesData, setOverridesData] = useState<OverridesPayload>({ overrides: {}, customTools: [] });
@@ -325,24 +325,28 @@ export default function App() {
         />
       </Suspense>
     );
-  } else if (
-    cleanPath.startsWith('/tools/') ||
-    cleanPath.startsWith('/video-tools/') ||
-    cleanPath.startsWith('/audio-tools/') ||
-    cleanPath.startsWith('/image-tools/')
-  ) {
+  } else if (cleanPath.startsWith('/category/')) {
+    const slug = cleanPath.slice('/category/'.length);
+    const cat = getCategoryBySlug(slug);
+    content = cat ? (
+      <CategoryPage category={cat} allTools={effectiveTools} locale={locale} dict={dict} navigate={navigate} />
+    ) : (
+      <NotFoundPage allTools={effectiveTools} locale={locale} dict={dict} navigate={navigate} />
+    );
+  } else {
     const tool = getToolByPath(cleanPath, effectiveTools);
-    const ov = tool ? overridesData.overrides[tool.id] : undefined;
-    const customSpec = tool ? overridesData.customTools.find((c) => c.id === tool.id) : undefined;
-    const adminHiOverride = ov || customSpec
-      ? {
-          name: ov?.hiName || customSpec?.hiName,
-          shortDescription: ov?.hiShortDescription || customSpec?.hiShortDescription,
-        }
-      : undefined;
+    if (tool && tool.status === 'published') {
+      const ov = overridesData.overrides[tool.id];
+      const customSpec = overridesData.customTools.find((c) => c.id === tool.id);
+      const adminHiOverride =
+        ov || customSpec
+          ? {
+              name: ov?.hiName || customSpec?.hiName,
+              shortDescription: ov?.hiShortDescription || customSpec?.hiShortDescription,
+            }
+          : undefined;
 
-    content =
-      tool && tool.status === 'published' ? (
+      content = (
         <ToolPage
           tool={tool}
           allTools={effectiveTools}
@@ -354,23 +358,22 @@ export default function App() {
           navigate={navigate}
           adminHiOverride={adminHiOverride}
         />
-      ) : !overridesLoaded ? (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center text-sm text-slate-500">
-          Loading calculator...
-        </div>
-      ) : (
-        <NotFoundPage allTools={effectiveTools} locale={locale} dict={dict} navigate={navigate} />
       );
-  } else if (cleanPath.startsWith('/category/')) {
-    const slug = cleanPath.slice('/category/'.length);
-    const cat = getCategoryBySlug(slug);
-    content = cat ? (
-      <CategoryPage category={cat} allTools={effectiveTools} locale={locale} dict={dict} navigate={navigate} />
-    ) : (
-      <NotFoundPage allTools={effectiveTools} locale={locale} dict={dict} navigate={navigate} />
-    );
-  } else {
-    content = <NotFoundPage allTools={effectiveTools} locale={locale} dict={dict} navigate={navigate} />;
+    } else if (
+      !overridesLoaded &&
+      (cleanPath.startsWith('/tools/') ||
+        cleanPath.startsWith('/video-tools/') ||
+        cleanPath.startsWith('/audio-tools/') ||
+        cleanPath.startsWith('/image-tools/'))
+    ) {
+      content = (
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center text-sm text-[#38678B]">
+          Loading tool...
+        </div>
+      );
+    } else {
+      content = <NotFoundPage allTools={effectiveTools} locale={locale} dict={dict} navigate={navigate} />;
+    }
   }
 
   return (

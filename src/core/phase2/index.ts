@@ -20,6 +20,11 @@ import { buildVideoPart1Tools } from './domainVideoPart1Tools';
 import { buildEssentialCalcExpansionTools } from './domainEssentialCalcExpansion';
 import { buildMissingMediaAndUtilityTools } from './domainMissingMediaAndUtilityTools';
 import { buildOmniStudioTools } from './domainOmniStudioTools';
+import { buildTypingMasterTools } from './domainTypingMasterTools';
+import { buildYoutubeCreatorTools } from './domainYoutubeCreatorTools';
+import { buildPdfWordTools } from './domainPdfWordTools';
+import { buildWhatsappTools } from './domainWhatsappTools';
+import { buildUsernameTools } from './domainUsernameTools';
 
 interface Phase2Bundle {
   tools: ToolDefinition[];
@@ -48,6 +53,11 @@ const bundles: Phase2Bundle[] = [
   buildEssentialCalcExpansionTools(),
   buildMissingMediaAndUtilityTools(),
   buildOmniStudioTools(),
+  buildTypingMasterTools(),
+  buildYoutubeCreatorTools(),
+  buildPdfWordTools(),
+  buildWhatsappTools(),
+  buildUsernameTools(),
 ];
 
 export const PHASE2_TOOLS: ToolDefinition[] = bundles.flatMap((b) => b.tools);

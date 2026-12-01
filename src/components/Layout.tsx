@@ -9,6 +9,7 @@ import {
   Grid,
   Home,
   Image as ImageIcon,
+  Keyboard,
   Menu,
   Moon,
   Music,
@@ -44,7 +45,7 @@ interface LayoutProps {
 }
 
 interface StudioNavSection {
-  id: 'video' | 'audio' | 'effects' | 'image';
+  id: 'video' | 'audio' | 'effects' | 'image' | 'creator';
   titleEn: string;
   titleHi: string;
   icon: React.ComponentType<{ className?: string }>;
@@ -124,6 +125,19 @@ const STUDIO_SIDEBAR_SECTIONS: StudioNavSection[] = [
       { label: 'Unsharp Image Enhancer', hiLabel: 'इमेज एन्हांसर', path: '/image-tools/image-enhancer' },
     ],
   },
+  {
+    id: 'creator',
+    titleEn: 'Typing, YouTube, PDF & Social',
+    titleHi: 'टाइपिंग, YouTube, PDF व सोशल',
+    icon: Keyboard,
+    items: [
+      { label: 'Typing Master Studio', hiLabel: 'टाइपिंग मास्टर स्टूडियो', path: '/typing-master' },
+      { label: 'YouTube Creator Tools (35)', hiLabel: 'YouTube क्रिएटर टूल (35)', path: '/category/youtube-tools' },
+      { label: 'Word & PDF Converters (9)', hiLabel: 'Word व PDF कन्वर्टर (9)', path: '/category/pdf-word-tools' },
+      { label: 'WhatsApp Links & QR (14)', hiLabel: 'WhatsApp लिंक व QR (14)', path: '/category/whatsapp-tools' },
+      { label: 'Username & Social (18)', hiLabel: 'यूज़रनेम व सोशल (18)', path: '/category/username-tools' },
+    ],
+  },
 ];
 
 export const Layout: React.FC<LayoutProps> = ({
@@ -148,10 +162,11 @@ export const Layout: React.FC<LayoutProps> = ({
   const [searchFocused, setSearchFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
+    creator: true,
     video: true,
-    audio: true,
-    effects: true,
-    image: true,
+    audio: false,
+    effects: false,
+    image: false,
     calculators: false,
   });
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -209,6 +224,7 @@ export const Layout: React.FC<LayoutProps> = ({
   };
 
   const navItems = [
+    { label: locale === 'hi' ? 'टाइपिंग मास्टर' : 'Typing Master', path: '/typing-master' },
     { label: locale === 'hi' ? 'वीडियो टूल' : 'Video Tools', path: '/video-tools/youtube-downloader' },
     { label: locale === 'hi' ? 'ऑडियो स्टूडियो' : 'Audio Studio', path: '/audio-tools/hd-song-editor' },
     { label: locale === 'hi' ? 'इमेज स्टूडियो' : 'Image Studio', path: '/image-tools/background-remover' },
@@ -222,23 +238,23 @@ export const Layout: React.FC<LayoutProps> = ({
         const Icon = sec.icon;
         const isOpen = compact ? true : Boolean(openGroups[sec.id]);
         return (
-          <div key={sec.id} className="rounded-xl border border-slate-200 dark:border-zinc-800/90 bg-slate-50/70 dark:bg-[#0a0c12] overflow-hidden">
+          <div key={sec.id} className="rounded-xl border border-[#4C95D5]/25 dark:border-zinc-800/90 bg-[#EAF5FA]/70 dark:bg-[#0a0c12] overflow-hidden">
             <button
               type="button"
               onClick={() => toggleGroup(sec.id)}
               aria-expanded={isOpen}
-              className="w-full px-3 py-2.5 flex items-center justify-between gap-2 text-left text-xs font-bold text-slate-900 dark:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-900/80 transition-colors"
+              className="w-full px-3 py-2.5 flex items-center justify-between gap-2 text-left text-xs font-bold text-[#38678B] dark:text-zinc-100 hover:bg-[#EAF5FA] dark:hover:bg-zinc-900/80 transition-colors"
             >
               <span className="inline-flex items-center gap-2 truncate">
-                <Icon className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+                <Icon className="w-3.5 h-3.5 text-[#4C95D5] shrink-0" />
                 <span className="truncate">{locale === 'hi' ? sec.titleHi : sec.titleEn}</span>
               </span>
               {!compact && (
-                isOpen ? <ChevronDown className="w-3.5 h-3.5 text-zinc-500 shrink-0" /> : <ChevronRight className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
+                isOpen ? <ChevronDown className="w-3.5 h-3.5 text-[#38678B]/70 dark:text-zinc-500 shrink-0" /> : <ChevronRight className="w-3.5 h-3.5 text-[#38678B]/70 dark:text-zinc-500 shrink-0" />
               )}
             </button>
             {isOpen && (
-              <ul className="border-t border-slate-200 dark:border-zinc-800/80 divide-y divide-slate-200/50 dark:divide-zinc-900">
+              <ul className="border-t border-[#4C95D5]/20 dark:border-zinc-800/80 divide-y divide-[#4C95D5]/10 dark:divide-zinc-900 bg-[#FFFFFF]/80 dark:bg-transparent">
                 {sec.items.map((item) => {
                   const active = currentPath === item.path;
                   return (
@@ -248,8 +264,8 @@ export const Layout: React.FC<LayoutProps> = ({
                         onClick={(e) => handleNav(e, item.path)}
                         className={`block px-3 py-2 text-xs truncate transition-colors ${
                           active
-                            ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 font-semibold'
-                            : 'text-slate-700 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-900 hover:text-slate-950 dark:hover:text-zinc-100'
+                            ? 'bg-[#4C95D5] text-white font-semibold'
+                            : 'text-[#38678B] dark:text-zinc-400 hover:bg-[#EAF5FA] dark:hover:bg-zinc-900 hover:text-[#232428] dark:hover:text-zinc-100'
                         }`}
                       >
                         {locale === 'hi' ? item.hiLabel : item.label}
@@ -263,28 +279,28 @@ export const Layout: React.FC<LayoutProps> = ({
         );
       })}
 
-      {/* Collapsible 16 Calculator Categories */}
-      <div className="rounded-xl border border-slate-200 dark:border-zinc-800/90 bg-slate-50/70 dark:bg-[#0a0c12] overflow-hidden">
+      {/* Collapsible Tool Categories */}
+      <div className="rounded-xl border border-[#4C95D5]/25 dark:border-zinc-800/90 bg-[#EAF5FA]/70 dark:bg-[#0a0c12] overflow-hidden">
         <button
           type="button"
           onClick={() => toggleGroup('calculators')}
           aria-expanded={Boolean(openGroups.calculators)}
-          className="w-full px-3 py-2.5 flex items-center justify-between gap-2 text-left text-xs font-bold text-slate-900 dark:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-900/80 transition-colors"
+          className="w-full px-3 py-2.5 flex items-center justify-between gap-2 text-left text-xs font-bold text-[#38678B] dark:text-zinc-100 hover:bg-[#EAF5FA] dark:hover:bg-zinc-900/80 transition-colors"
         >
           <span className="inline-flex items-center gap-2 truncate">
-            <Calculator className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+            <Calculator className="w-3.5 h-3.5 text-[#4C95D5] shrink-0" />
             <span className="truncate">
-              {locale === 'hi' ? '16 कैलकुलेटर श्रेणियाँ' : '16 Calculator Categories'}
+              {locale === 'hi' ? `${visibleCategories.length} टूल श्रेणियाँ` : `${visibleCategories.length} Tool Categories`}
             </span>
           </span>
           {openGroups.calculators ? (
-            <ChevronDown className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
+            <ChevronDown className="w-3.5 h-3.5 text-[#38678B]/70 dark:text-zinc-500 shrink-0" />
           ) : (
-            <ChevronRight className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
+            <ChevronRight className="w-3.5 h-3.5 text-[#38678B]/70 dark:text-zinc-500 shrink-0" />
           )}
         </button>
         {openGroups.calculators && (
-          <ul className="border-t border-slate-200 dark:border-zinc-800/80 divide-y divide-slate-200/50 dark:divide-zinc-900 max-h-72 overflow-y-auto">
+          <ul className="border-t border-[#4C95D5]/20 dark:border-zinc-800/80 divide-y divide-[#4C95D5]/10 dark:divide-zinc-900 max-h-72 overflow-y-auto bg-[#FFFFFF]/80 dark:bg-transparent">
             {visibleCategories.map((cat) => {
               const catPath = `/category/${cat.slug}`;
               const active = currentPath === catPath;
@@ -295,8 +311,8 @@ export const Layout: React.FC<LayoutProps> = ({
                     onClick={(e) => handleNav(e, catPath)}
                     className={`block px-3 py-2 text-xs truncate transition-colors ${
                       active
-                        ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 font-semibold'
-                        : 'text-slate-700 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-900 hover:text-slate-950 dark:hover:text-zinc-100'
+                        ? 'bg-[#4C95D5] text-white font-semibold'
+                        : 'text-[#38678B] dark:text-zinc-400 hover:bg-[#EAF5FA] dark:hover:bg-zinc-900 hover:text-[#232428] dark:hover:text-zinc-100'
                     }`}
                   >
                     {getCategoryTitle(cat.id)}
@@ -311,30 +327,30 @@ export const Layout: React.FC<LayoutProps> = ({
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f4f6f9] text-slate-950 dark:bg-[#06070a] dark:text-zinc-100 pb-16 md:pb-0">
-      {/* 3-Zone Top Bar */}
-      <header className="sticky top-0 z-40 h-14 md:h-16 bg-white/95 dark:bg-[#0a0c12]/95 backdrop-blur-md border-b border-slate-300 dark:border-zinc-800">
-        <div className="max-w-[1440px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-6">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#38678B] dark:bg-[#0d1117] dark:text-zinc-100 pb-16 md:pb-0">
+      {/* Charcoal Top Browser-Style Header Bar (#232428) */}
+      <header className="sticky top-0 z-40 h-14 md:h-16 bg-[#232428] text-white border-b border-[#38678B]/40 shadow-sm">
+        <div className="max-w-[1440px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
           <a
             href={localizeHref('/')}
             onClick={(e) => handleNav(e, '/')}
-            className="font-display text-lg sm:text-xl font-bold tracking-tight text-slate-950 dark:text-white whitespace-nowrap shrink-0 inline-flex items-center gap-2.5"
+            className="font-display text-lg sm:text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0 inline-flex items-center gap-2.5"
           >
             <svg viewBox="0 0 64 64" className="w-7 h-7 shrink-0" aria-hidden="true" fill="none">
-              <rect width="64" height="64" rx="14" fill="#06070a" />
-              <rect x="2" y="2" width="60" height="60" rx="12" stroke="#1e293b" strokeWidth="2.5" />
-              <circle cx="32" cy="32" r="20" stroke="#0ea5e9" strokeWidth="3" />
-              <ellipse cx="32" cy="32" rx="10" ry="20" stroke="#38bdf8" strokeWidth="2.2" />
-              <line x1="12" y1="32" x2="52" y2="32" stroke="#38bdf8" strokeWidth="2.2" />
-              <rect x="23" y="22" width="18" height="6" rx="2" fill="#e0f2fe" />
-              <circle cx="26" cy="39" r="2.2" fill="#38bdf8" />
-              <circle cx="32" cy="39" r="2.2" fill="#e0f2fe" />
-              <circle cx="38" cy="39" r="2.2" fill="#8b5cf6" />
+              <rect width="64" height="64" rx="14" fill="#FFFFFF" />
+              <rect x="2" y="2" width="60" height="60" rx="12" stroke="#4C95D5" strokeWidth="2.5" />
+              <circle cx="32" cy="32" r="20" stroke="#38678B" strokeWidth="3" />
+              <ellipse cx="32" cy="32" rx="10" ry="20" stroke="#4C95D5" strokeWidth="2.2" />
+              <line x1="12" y1="32" x2="52" y2="32" stroke="#4C95D5" strokeWidth="2.2" />
+              <rect x="23" y="22" width="18" height="6" rx="2" fill="#EAF5FA" stroke="#38678B" strokeWidth="1.2" />
+              <circle cx="26" cy="39" r="2.3" fill="#4C95D5" />
+              <circle cx="32" cy="39" r="2.3" fill="#38678B" />
+              <circle cx="38" cy="39" r="2.3" fill="#F5B82E" />
             </svg>
             <span>{displaySiteName}</span>
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700 dark:text-zinc-300">
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5 text-sm font-semibold text-white/90">
             {navItems.map((item) => {
               const active = currentPath === item.path;
               return (
@@ -342,8 +358,8 @@ export const Layout: React.FC<LayoutProps> = ({
                   key={item.path}
                   href={localizeHref(item.path)}
                   onClick={(e) => handleNav(e, item.path)}
-                  className={`whitespace-nowrap shrink-0 transition-colors hover:text-sky-600 dark:hover:text-sky-400 ${
-                    active ? 'text-sky-600 dark:text-sky-400 underline underline-offset-4' : ''
+                  className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#F5B82E] ${
+                    active ? 'text-[#F5B82E] underline underline-offset-4' : ''
                   }`}
                 >
                   {item.label}
@@ -356,7 +372,7 @@ export const Layout: React.FC<LayoutProps> = ({
             <a
               href={localizeHref('/calculators')}
               onClick={(e) => handleNav(e, '/calculators')}
-              className="hidden sm:inline-flex items-center justify-center min-h-[38px] px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+              className="hidden sm:inline-flex items-center justify-center min-h-[38px] px-4 py-1.5 rounded-lg bg-[#4C95D5] hover:bg-[#38678B] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
             >
               {dict.nav.browseAll} ({published.length.toLocaleString('en-US')})
             </a>
@@ -365,7 +381,7 @@ export const Layout: React.FC<LayoutProps> = ({
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? 'Close studio navigation menu' : 'Open studio navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden min-h-[42px] min-w-[42px] inline-flex items-center justify-center rounded-lg border border-slate-300 dark:border-zinc-700 text-slate-900 dark:text-zinc-100"
+              className="lg:hidden min-h-[42px] min-w-[42px] inline-flex items-center justify-center rounded-lg border border-white/25 text-white hover:bg-white/10"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -373,15 +389,15 @@ export const Layout: React.FC<LayoutProps> = ({
         </div>
       </header>
 
-      {/* Workspace Utility Strip: Search + 105+ Languages + 36 Currencies + Light/Dark Theme */}
-      <div className="bg-white dark:bg-[#0b0d14] border-b border-slate-300 dark:border-zinc-800/90">
+      {/* Workspace Utility Strip: Search + Languages + Currencies + Theme */}
+      <div className="bg-[#EAF5FA] dark:bg-[#0b0d14] border-b border-[#4C95D5]/25 dark:border-zinc-800/90">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div ref={searchContainerRef} className="relative flex-1 max-w-xl">
             <label htmlFor="global-tool-search" className="sr-only">
               Search studio tools and calculators
             </label>
             <div className="relative flex items-center">
-              <Search className="w-4 h-4 text-slate-600 dark:text-zinc-400 absolute left-3 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#38678B] dark:text-zinc-400 absolute left-3 pointer-events-none" />
               <input
                 ref={searchInputRef}
                 id="global-tool-search"
@@ -393,7 +409,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   setSearchFocused(true);
                 }}
                 placeholder={dict.home.searchPlaceholder}
-                className="w-full min-h-[40px] pl-9 pr-3 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-800 bg-white dark:bg-[#06070a] text-sm text-slate-950 dark:text-zinc-100 placeholder:text-slate-500 dark:placeholder:text-zinc-500 focus:border-sky-500 focus:outline-none"
+                className="w-full min-h-[40px] pl-9 pr-3 py-1.5 rounded-lg border border-[#4C95D5]/35 dark:border-zinc-800 bg-[#FFFFFF] dark:bg-[#06070a] text-sm text-[#38678B] dark:text-zinc-100 placeholder:text-[#38678B]/60 dark:placeholder:text-zinc-500 focus:border-[#4C95D5] focus:outline-none"
               />
             </div>
 
@@ -476,7 +492,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
           <div className="flex flex-wrap items-center justify-between md:justify-end gap-2.5 shrink-0">
             <div className="flex items-center gap-1.5">
-              <Globe className="w-4 h-4 text-slate-700 dark:text-zinc-400 shrink-0" aria-hidden="true" />
+              <Globe className="w-4 h-4 text-[#38678B] dark:text-zinc-400 shrink-0" aria-hidden="true" />
               <label htmlFor="language-selector" className="sr-only">
                 {dict.language.label} ({SUPPORTED_LANGUAGES.length} languages)
               </label>
@@ -484,7 +500,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 id="language-selector"
                 value={activeLangCode}
                 onChange={(e) => handleLanguageSelect(e.target.value)}
-                className="min-h-[38px] max-w-[165px] sm:max-w-[195px] px-2.5 py-1 rounded-lg border border-slate-300 dark:border-zinc-800 bg-white dark:bg-[#06070a] text-xs font-semibold text-slate-900 dark:text-zinc-100"
+                className="min-h-[38px] max-w-[165px] sm:max-w-[195px] px-2.5 py-1 rounded-lg border border-[#4C95D5]/35 dark:border-zinc-800 bg-[#FFFFFF] dark:bg-[#06070a] text-xs font-semibold text-[#38678B] dark:text-zinc-100"
               >
                 <optgroup label={`Verified & UI Packs (${primaryLanguages.length})`}>
                   {primaryLanguages.map((l) => (
@@ -505,7 +521,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
             {onCurrencyChange && (
               <div className="flex items-center gap-1.5">
-                <Coins className="w-4 h-4 text-slate-700 dark:text-zinc-400 shrink-0" aria-hidden="true" />
+                <Coins className="w-4 h-4 text-[#38678B] dark:text-zinc-400 shrink-0" aria-hidden="true" />
                 <label htmlFor="currency-selector" className="sr-only">
                   Display Currency (36 currencies)
                 </label>
@@ -513,7 +529,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   id="currency-selector"
                   value={currencyCode}
                   onChange={(e) => onCurrencyChange(e.target.value)}
-                  className="min-h-[38px] max-w-[135px] sm:max-w-[175px] px-2 py-1 rounded-lg border border-slate-300 dark:border-zinc-800 bg-white dark:bg-[#06070a] text-xs font-semibold text-slate-900 dark:text-zinc-100"
+                  className="min-h-[38px] max-w-[135px] sm:max-w-[175px] px-2 py-1 rounded-lg border border-[#4C95D5]/35 dark:border-zinc-800 bg-[#FFFFFF] dark:bg-[#06070a] text-xs font-semibold text-[#38678B] dark:text-zinc-100"
                 >
                   {WORLD_CURRENCIES.map((c) => (
                     <option key={c.code} value={c.code}>
@@ -528,9 +544,9 @@ export const Layout: React.FC<LayoutProps> = ({
               type="button"
               onClick={onToggleTheme}
               aria-label={theme === 'dark' ? dict.theme.switchToLight : dict.theme.switchToDark}
-              className="min-h-[38px] px-3 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-800 bg-white dark:bg-[#06070a] hover:bg-slate-100 dark:hover:bg-zinc-900 text-xs font-semibold text-slate-900 dark:text-zinc-100 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+              className="min-h-[38px] px-3 py-1.5 rounded-lg border border-[#4C95D5]/35 dark:border-zinc-800 bg-[#FFFFFF] dark:bg-[#06070a] hover:bg-[#4C95D5]/10 dark:hover:bg-zinc-900 text-xs font-semibold text-[#38678B] dark:text-zinc-100 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-[#F5B82E]" /> : <Moon className="w-4 h-4 text-[#38678B]" />}
               <span>{theme === 'dark' ? dict.theme.light : dict.theme.dark}</span>
             </button>
           </div>
@@ -538,8 +554,8 @@ export const Layout: React.FC<LayoutProps> = ({
       </div>
 
       {ownerNotice && ownerNotice.trim().length > 0 && (
-        <div className="bg-sky-50 dark:bg-sky-950/40 border-b border-sky-200 dark:border-sky-900">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-2 text-xs text-sky-900 dark:text-sky-200">
+        <div className="bg-[#EAF5FA] dark:bg-sky-950/40 border-b border-[#F5B82E]/60 dark:border-sky-900">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-2 text-xs font-medium text-[#38678B] dark:text-sky-200">
             {ownerNotice}
           </div>
         </div>
@@ -547,7 +563,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
       {/* Mobile Drawer with Studio Sidebar + Navigation */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#0a0c12] px-4 py-4 space-y-4 max-h-[80vh] overflow-y-auto">
+        <div className="lg:hidden border-b border-[#4C95D5]/25 dark:border-zinc-800 bg-[#FFFFFF] dark:bg-[#0a0c12] px-4 py-4 space-y-4 max-h-[80vh] overflow-y-auto">
           <div className="grid grid-cols-2 gap-2">
             {[
               ...navItems,
@@ -559,7 +575,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 key={item.path}
                 href={localizeHref(item.path)}
                 onClick={(e) => handleNav(e, item.path)}
-                className="min-h-[42px] px-3 flex items-center rounded-lg border border-slate-200 dark:border-zinc-800 text-xs font-semibold text-slate-800 dark:text-zinc-200"
+                className="min-h-[42px] px-3 flex items-center rounded-lg border border-[#4C95D5]/25 dark:border-zinc-800 bg-[#EAF5FA]/60 dark:bg-transparent text-xs font-semibold text-[#38678B] dark:text-zinc-200"
               >
                 {item.label}
               </a>
@@ -575,12 +591,12 @@ export const Layout: React.FC<LayoutProps> = ({
           aria-label={locale === 'hi' ? 'स्टूडियो साइडबार नेविगेशन' : 'Studio Sidebar Navigation'}
           className="hidden lg:block w-[260px] shrink-0 sticky top-[76px] max-h-[calc(100vh-88px)] overflow-y-auto py-6 pr-1"
         >
-          <div className="pb-2 mb-3 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+          <div className="pb-2 mb-3 border-b border-[#4C95D5]/25 dark:border-zinc-800 flex items-center justify-between">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#38678B] dark:text-zinc-400">
               {locale === 'hi' ? 'स्टूडियो वर्कस्पेस' : 'Studio Sidebar'}
             </span>
-            <span className="text-[11px] font-mono text-sky-600 dark:text-sky-400">
-              40 Media
+            <span className="text-[11px] font-mono font-semibold text-[#4C95D5] dark:text-sky-400">
+              {published.length.toLocaleString('en-US')} Tools
             </span>
           </div>
           {renderSidebarContent(false)}
@@ -590,76 +606,76 @@ export const Layout: React.FC<LayoutProps> = ({
       </div>
 
       {/* Complete Footer with all Information, Support & Legal Pages */}
-      <footer className="mt-16 border-t border-slate-300 dark:border-zinc-800 bg-white dark:bg-[#0a0c12]">
+      <footer className="mt-16 border-t border-[#4C95D5]/30 dark:border-zinc-800 bg-[#EAF5FA] dark:bg-[#0a0c12]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-6 gap-8 text-sm">
           <div className="md:col-span-2 space-y-2">
-            <div className="font-display text-base font-bold text-slate-950 dark:text-white inline-flex items-center gap-2">
+            <div className="font-display text-base font-bold text-[#38678B] dark:text-white inline-flex items-center gap-2">
               <svg viewBox="0 0 64 64" className="w-5 h-5 shrink-0" aria-hidden="true" fill="none">
-                <rect width="64" height="64" rx="14" fill="#06070a" />
-                <circle cx="32" cy="32" r="20" stroke="#0ea5e9" strokeWidth="3.2" />
-                <ellipse cx="32" cy="32" rx="10" ry="20" stroke="#38bdf8" strokeWidth="2.4" />
-                <line x1="12" y1="32" x2="52" y2="32" stroke="#38bdf8" strokeWidth="2.4" />
-                <rect x="23" y="22" width="18" height="6" rx="2" fill="#e0f2fe" />
+                <rect width="64" height="64" rx="14" fill="#FFFFFF" stroke="#4C95D5" strokeWidth="3" />
+                <circle cx="32" cy="32" r="20" stroke="#38678B" strokeWidth="3.2" />
+                <ellipse cx="32" cy="32" rx="10" ry="20" stroke="#4C95D5" strokeWidth="2.4" />
+                <line x1="12" y1="32" x2="52" y2="32" stroke="#4C95D5" strokeWidth="2.4" />
+                <rect x="23" y="22" width="18" height="6" rx="2" fill="#EAF5FA" stroke="#38678B" strokeWidth="1.2" />
               </svg>
               <span>{displaySiteName}</span>
             </div>
-            <p className="text-xs leading-relaxed text-slate-700 dark:text-zinc-400 max-w-md">{dict.tagline}</p>
-            <p className="text-xs text-slate-600 dark:text-zinc-500 pt-2">
+            <p className="text-xs leading-relaxed text-[#38678B]/90 dark:text-zinc-400 max-w-md">{dict.tagline}</p>
+            <p className="text-xs text-[#38678B]/80 dark:text-zinc-500 pt-2">
               &copy; {new Date().getFullYear()} {dict.footer.copyright}
             </p>
           </div>
 
           <div>
-            <h3 className="text-xs font-bold text-slate-950 dark:text-white mb-2.5">
-              {locale === 'hi' ? 'मीडिया स्टूडियो' : 'Media Studios'}
+            <h3 className="text-xs font-bold text-[#38678B] dark:text-white mb-2.5">
+              {locale === 'hi' ? 'क्रिएटर व मीडिया स्टूडियो' : 'Creator & Media Studios'}
             </h3>
-            <ul className="space-y-1.5 text-xs text-slate-700 dark:text-zinc-400">
-              <li><a href={localizeHref('/video-tools/youtube-downloader')} onClick={(e) => handleNav(e, '/video-tools/youtube-downloader')} className="hover:text-sky-500">YouTube Video Downloader</a></li>
-              <li><a href={localizeHref('/video-tools/public-video-downloader')} onClick={(e) => handleNav(e, '/video-tools/public-video-downloader')} className="hover:text-sky-500">Public Direct Video URLs</a></li>
-              <li><a href={localizeHref('/audio-tools/hd-song-editor')} onClick={(e) => handleNav(e, '/audio-tools/hd-song-editor')} className="hover:text-sky-500">HD Song Editor</a></li>
-              <li><a href={localizeHref('/audio-tools/8d-audio-editor')} onClick={(e) => handleNav(e, '/audio-tools/8d-audio-editor')} className="hover:text-sky-500">8D Audio Orbit Studio</a></li>
-              <li><a href={localizeHref('/audio-tools/vocal-remover')} onClick={(e) => handleNav(e, '/audio-tools/vocal-remover')} className="hover:text-sky-500">Vocal Remover (Mid/Side)</a></li>
-              <li><a href={localizeHref('/image-tools/background-remover')} onClick={(e) => handleNav(e, '/image-tools/background-remover')} className="hover:text-sky-500">Background Remover</a></li>
-              <li><a href={localizeHref('/image-tools/watermark-editor')} onClick={(e) => handleNav(e, '/image-tools/watermark-editor')} className="hover:text-sky-500">Watermark &amp; Logo Editor</a></li>
-              <li><a href={localizeHref('/image-tools/image-enhancer')} onClick={(e) => handleNav(e, '/image-tools/image-enhancer')} className="hover:text-sky-500">Image Clarity Enhancer</a></li>
+            <ul className="space-y-1.5 text-xs text-[#38678B]/90 dark:text-zinc-400">
+              <li><a href={localizeHref('/typing-master')} onClick={(e) => handleNav(e, '/typing-master')} className="hover:text-[#4C95D5] font-semibold">Typing Master Studio</a></li>
+              <li><a href={localizeHref('/category/youtube-tools')} onClick={(e) => handleNav(e, '/category/youtube-tools')} className="hover:text-[#4C95D5]">YouTube Creator Tools (35)</a></li>
+              <li><a href={localizeHref('/category/pdf-word-tools')} onClick={(e) => handleNav(e, '/category/pdf-word-tools')} className="hover:text-[#4C95D5]">Word &amp; PDF Converters</a></li>
+              <li><a href={localizeHref('/category/whatsapp-tools')} onClick={(e) => handleNav(e, '/category/whatsapp-tools')} className="hover:text-[#4C95D5]">WhatsApp Links &amp; QR (14)</a></li>
+              <li><a href={localizeHref('/category/username-tools')} onClick={(e) => handleNav(e, '/category/username-tools')} className="hover:text-[#4C95D5]">Username &amp; Social (18)</a></li>
+              <li><a href={localizeHref('/video-tools/youtube-downloader')} onClick={(e) => handleNav(e, '/video-tools/youtube-downloader')} className="hover:text-[#4C95D5]">YouTube Video Downloader</a></li>
+              <li><a href={localizeHref('/audio-tools/hd-song-editor')} onClick={(e) => handleNav(e, '/audio-tools/hd-song-editor')} className="hover:text-[#4C95D5]">HD Song Editor</a></li>
+              <li><a href={localizeHref('/image-tools/background-remover')} onClick={(e) => handleNav(e, '/image-tools/background-remover')} className="hover:text-[#4C95D5]">Background Remover</a></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-xs font-bold text-slate-950 dark:text-white mb-2.5">
+            <h3 className="text-xs font-bold text-[#38678B] dark:text-white mb-2.5">
               {locale === 'hi' ? 'प्लेटफ़ॉर्म और सहायता' : 'Platform & Help'}
             </h3>
-            <ul className="space-y-1.5 text-xs text-slate-700 dark:text-zinc-400">
-              <li><a href={localizeHref('/about')} onClick={(e) => handleNav(e, '/about')} className="hover:text-sky-500">{dict.nav.about}</a></li>
-              <li><a href={localizeHref('/how-to-use')} onClick={(e) => handleNav(e, '/how-to-use')} className="hover:text-sky-500">{dict.nav.howToUse}</a></li>
-              <li><a href={localizeHref('/features')} onClick={(e) => handleNav(e, '/features')} className="hover:text-sky-500">{dict.nav.features}</a></li>
-              <li><a href={localizeHref('/why-choose-us')} onClick={(e) => handleNav(e, '/why-choose-us')} className="hover:text-sky-500">{dict.footer.whyChooseUs}</a></li>
-              <li><a href={localizeHref('/faq')} onClick={(e) => handleNav(e, '/faq')} className="hover:text-sky-500">{dict.nav.faq}</a></li>
-              <li><a href={localizeHref('/sitemap')} onClick={(e) => handleNav(e, '/sitemap')} className="hover:text-sky-500">{dict.footer.sitemap}</a></li>
-              <li><a href={localizeHref('/suggest-tool')} onClick={(e) => handleNav(e, '/suggest-tool')} className="hover:text-sky-500">{dict.nav.suggestTool}</a></li>
-              <li><a href={localizeHref('/contact')} onClick={(e) => handleNav(e, '/contact')} className="hover:text-sky-500">{dict.nav.contact}</a></li>
-              <li><a href={localizeHref('/customer-care')} onClick={(e) => handleNav(e, '/customer-care')} className="hover:text-sky-500">{dict.footer.customerCare}</a></li>
-              <li><a href={localizeHref('/report-problem')} onClick={(e) => handleNav(e, '/report-problem')} className="hover:text-sky-500">{dict.nav.reportProblem}</a></li>
+            <ul className="space-y-1.5 text-xs text-[#38678B]/90 dark:text-zinc-400">
+              <li><a href={localizeHref('/about')} onClick={(e) => handleNav(e, '/about')} className="hover:text-[#4C95D5]">{dict.nav.about}</a></li>
+              <li><a href={localizeHref('/how-to-use')} onClick={(e) => handleNav(e, '/how-to-use')} className="hover:text-[#4C95D5]">{dict.nav.howToUse}</a></li>
+              <li><a href={localizeHref('/features')} onClick={(e) => handleNav(e, '/features')} className="hover:text-[#4C95D5]">{dict.nav.features}</a></li>
+              <li><a href={localizeHref('/why-choose-us')} onClick={(e) => handleNav(e, '/why-choose-us')} className="hover:text-[#4C95D5]">{dict.footer.whyChooseUs}</a></li>
+              <li><a href={localizeHref('/faq')} onClick={(e) => handleNav(e, '/faq')} className="hover:text-[#4C95D5]">{dict.nav.faq}</a></li>
+              <li><a href={localizeHref('/sitemap')} onClick={(e) => handleNav(e, '/sitemap')} className="hover:text-[#4C95D5]">{dict.footer.sitemap}</a></li>
+              <li><a href={localizeHref('/suggest-tool')} onClick={(e) => handleNav(e, '/suggest-tool')} className="hover:text-[#4C95D5]">{dict.nav.suggestTool}</a></li>
+              <li><a href={localizeHref('/contact')} onClick={(e) => handleNav(e, '/contact')} className="hover:text-[#4C95D5]">{dict.nav.contact}</a></li>
+              <li><a href={localizeHref('/customer-care')} onClick={(e) => handleNav(e, '/customer-care')} className="hover:text-[#4C95D5]">{dict.footer.customerCare}</a></li>
+              <li><a href={localizeHref('/report-problem')} onClick={(e) => handleNav(e, '/report-problem')} className="hover:text-[#4C95D5]">{dict.nav.reportProblem}</a></li>
             </ul>
           </div>
 
           <div className="md:col-span-2">
-            <h3 className="text-xs font-bold text-slate-950 dark:text-white mb-2.5">
+            <h3 className="text-xs font-bold text-[#38678B] dark:text-white mb-2.5">
               {locale === 'hi' ? 'कानूनी एवं नीति केंद्र' : 'Legal, Safety & Governance'}
             </h3>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-slate-700 dark:text-zinc-400">
-              <li><a href={localizeHref('/privacy')} onClick={(e) => handleNav(e, '/privacy')} className="hover:text-sky-500">{dict.footer.privacy}</a></li>
-              <li><a href={localizeHref('/terms')} onClick={(e) => handleNav(e, '/terms')} className="hover:text-sky-500">{dict.footer.terms}</a></li>
-              <li><a href={localizeHref('/disclaimer')} onClick={(e) => handleNav(e, '/disclaimer')} className="hover:text-sky-500">{dict.footer.disclaimer}</a></li>
-              <li><a href={localizeHref('/cookies')} onClick={(e) => handleNav(e, '/cookies')} className="hover:text-sky-500">{dict.footer.cookies}</a></li>
-              <li><a href={localizeHref('/accessibility')} onClick={(e) => handleNav(e, '/accessibility')} className="hover:text-sky-500">{dict.footer.accessibility}</a></li>
-              <li><a href={localizeHref('/copyright-dmca')} onClick={(e) => handleNav(e, '/copyright-dmca')} className="hover:text-sky-500">{dict.footer.copyrightDmca}</a></li>
-              <li><a href={localizeHref('/acceptable-use')} onClick={(e) => handleNav(e, '/acceptable-use')} className="hover:text-sky-500">{dict.footer.acceptableUse}</a></li>
-              <li><a href={localizeHref('/security-policy')} onClick={(e) => handleNav(e, '/security-policy')} className="hover:text-sky-500">{dict.footer.securityPolicy}</a></li>
-              <li><a href={localizeHref('/tool-guidelines')} onClick={(e) => handleNav(e, '/tool-guidelines')} className="hover:text-sky-500">{dict.footer.toolGuidelines}</a></li>
-              <li><a href={localizeHref('/content-removal')} onClick={(e) => handleNav(e, '/content-removal')} className="hover:text-sky-500">{dict.footer.contentRemoval}</a></li>
-              <li><a href={localizeHref('/disclosures')} onClick={(e) => handleNav(e, '/disclosures')} className="hover:text-sky-500">{dict.footer.disclosures}</a></li>
-              <li><a href="/admin" onClick={(e) => handleNav(e, '/admin')} className="hover:text-sky-500 font-semibold">Owner Console</a></li>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-[#38678B]/90 dark:text-zinc-400">
+              <li><a href={localizeHref('/privacy')} onClick={(e) => handleNav(e, '/privacy')} className="hover:text-[#4C95D5]">{dict.footer.privacy}</a></li>
+              <li><a href={localizeHref('/terms')} onClick={(e) => handleNav(e, '/terms')} className="hover:text-[#4C95D5]">{dict.footer.terms}</a></li>
+              <li><a href={localizeHref('/disclaimer')} onClick={(e) => handleNav(e, '/disclaimer')} className="hover:text-[#4C95D5]">{dict.footer.disclaimer}</a></li>
+              <li><a href={localizeHref('/cookies')} onClick={(e) => handleNav(e, '/cookies')} className="hover:text-[#4C95D5]">{dict.footer.cookies}</a></li>
+              <li><a href={localizeHref('/accessibility')} onClick={(e) => handleNav(e, '/accessibility')} className="hover:text-[#4C95D5]">{dict.footer.accessibility}</a></li>
+              <li><a href={localizeHref('/copyright-dmca')} onClick={(e) => handleNav(e, '/copyright-dmca')} className="hover:text-[#4C95D5]">{dict.footer.copyrightDmca}</a></li>
+              <li><a href={localizeHref('/acceptable-use')} onClick={(e) => handleNav(e, '/acceptable-use')} className="hover:text-[#4C95D5]">{dict.footer.acceptableUse}</a></li>
+              <li><a href={localizeHref('/security-policy')} onClick={(e) => handleNav(e, '/security-policy')} className="hover:text-[#4C95D5]">{dict.footer.securityPolicy}</a></li>
+              <li><a href={localizeHref('/tool-guidelines')} onClick={(e) => handleNav(e, '/tool-guidelines')} className="hover:text-[#4C95D5]">{dict.footer.toolGuidelines}</a></li>
+              <li><a href={localizeHref('/content-removal')} onClick={(e) => handleNav(e, '/content-removal')} className="hover:text-[#4C95D5]">{dict.footer.contentRemoval}</a></li>
+              <li><a href={localizeHref('/disclosures')} onClick={(e) => handleNav(e, '/disclosures')} className="hover:text-[#4C95D5]">{dict.footer.disclosures}</a></li>
+              <li><a href="/admin" onClick={(e) => handleNav(e, '/admin')} className="hover:text-[#4C95D5] font-semibold">Owner Console</a></li>
             </ul>
           </div>
         </div>
@@ -668,27 +684,27 @@ export const Layout: React.FC<LayoutProps> = ({
       {/* Mobile Bottom Thumb Bar */}
       <nav
         aria-label="Mobile quick navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-white/95 dark:bg-[#0a0c12]/95 backdrop-blur-md border-t border-slate-300 dark:border-zinc-800 grid grid-cols-4 items-center"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-[#FFFFFF]/95 dark:bg-[#0a0c12]/95 backdrop-blur-md border-t border-[#4C95D5]/30 dark:border-zinc-800 grid grid-cols-4 items-center"
       >
         <a
           href={localizeHref('/')}
           onClick={(e) => handleNav(e, '/')}
           className={`flex flex-col items-center justify-center h-full text-[11px] font-semibold ${
-            currentPath === '/' ? 'text-sky-600 dark:text-sky-400' : 'text-slate-700 dark:text-zinc-300'
+            currentPath === '/' ? 'text-[#4C95D5]' : 'text-[#38678B] dark:text-zinc-300'
           }`}
         >
           <Home className="w-5 h-5" />
           <span>{locale === 'hi' ? 'होम' : 'Home'}</span>
         </a>
         <a
-          href={localizeHref('/video-tools/youtube-downloader')}
-          onClick={(e) => handleNav(e, '/video-tools/youtube-downloader')}
+          href={localizeHref('/typing-master')}
+          onClick={(e) => handleNav(e, '/typing-master')}
           className={`flex flex-col items-center justify-center h-full text-[11px] font-semibold ${
-            currentPath.startsWith('/video-tools/') ? 'text-sky-600 dark:text-sky-400' : 'text-slate-700 dark:text-zinc-300'
+            currentPath === '/typing-master' ? 'text-[#4C95D5]' : 'text-[#38678B] dark:text-zinc-300'
           }`}
         >
-          <Film className="w-5 h-5" />
-          <span>{locale === 'hi' ? 'वीडियो' : 'Video'}</span>
+          <Keyboard className="w-5 h-5" />
+          <span>{locale === 'hi' ? 'टाइपिंग' : 'Typing'}</span>
         </a>
         <button
           type="button"
@@ -696,7 +712,7 @@ export const Layout: React.FC<LayoutProps> = ({
             window.scrollTo({ top: 0, behavior: 'smooth' });
             searchInputRef.current?.focus();
           }}
-          className="flex flex-col items-center justify-center h-full text-[11px] font-semibold text-slate-700 dark:text-zinc-300"
+          className="flex flex-col items-center justify-center h-full text-[11px] font-semibold text-[#38678B] dark:text-zinc-300"
         >
           <Search className="w-5 h-5" />
           <span>{locale === 'hi' ? 'खोजें' : 'Search'}</span>
@@ -704,7 +720,7 @@ export const Layout: React.FC<LayoutProps> = ({
         <button
           type="button"
           onClick={() => setMobileMenuOpen((v) => !v)}
-          className="flex flex-col items-center justify-center h-full text-[11px] font-semibold text-slate-700 dark:text-zinc-300"
+          className="flex flex-col items-center justify-center h-full text-[11px] font-semibold text-[#38678B] dark:text-zinc-300"
         >
           <Grid className="w-5 h-5" />
           <span>{locale === 'hi' ? 'स्टूडियो' : 'Studios'}</span>
